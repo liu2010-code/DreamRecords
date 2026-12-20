@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:echo_shard"
+    },
+    [
+      {
+        "item": "dreamrecords:raw_ling_stone"
+      },
+      {
+        "item": "dreamrecords:ling_stone"
+      }
+    ]
+  ],
+  "result": {
+    "id": "dreamrecords:spatial_spirit_stone",
+    "count": 1
+  }
+}

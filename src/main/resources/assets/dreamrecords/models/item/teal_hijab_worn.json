@@ -1,0 +1,68 @@
+{
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "cloth": "dreamrecords:item/teal_hijab_worn",
+    "particle": "#cloth"
+  },
+  "elements": [
+    {
+      "from": [
+        0.65,
+        -3,
+        0.65
+      ],
+      "to": [
+        15.35,
+        15.35,
+        15.35
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0.0,
+            0.0,
+            4.0,
+            5.0
+          ],
+          "texture": "#cloth"
+        },
+        "east": {
+          "uv": [
+            4.0,
+            0.0,
+            8.0,
+            5.0
+          ],
+          "texture": "#cloth"
+        },
+        "west": {
+          "uv": [
+            8.0,
+            0.0,
+            12.0,
+            5.0
+          ],
+          "texture": "#cloth"
+        },
+        "south": {
+          "uv": [
+            12.0,
+            0.0,
+            16.0,
+            5.0
+          ],
+          "texture": "#cloth"
+        },
+        "up": {
+          "uv": [
+            0.0,
+            5.0,
+            4.0,
+            9.0
+          ],
+          "texture": "#cloth"
+        }
+      }
+    }
+  ]
+}

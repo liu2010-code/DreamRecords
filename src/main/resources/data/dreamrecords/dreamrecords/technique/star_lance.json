@@ -1,0 +1,12 @@
+{
+  "category": "spell",
+  "quality": "rare",
+  "rank": "spirit_transformation_early",
+  "qi": 26,
+  "cooldown_ticks": 110,
+  "effect": "bolt",
+  "power": 22,
+  "duration_ticks": 60,
+  "icon": "dreamrecords:textures/gui/technique/thunder_finger.png",
+  "book_model": 2
+}

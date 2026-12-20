@@ -1,0 +1,1 @@
+{"textures":{"stone":"dreamrecords:block/laojunyan","particle":"#stone"},"elements":[{"from":[0,0,14],"to":[2,2,16],"faces":{"north":{"texture":"#stone","uv":[12.015625,11.609375,12.046875,11.640625]},"east":{"texture":"#stone","uv":[12.953125,11.609375,12.984375,11.640625]},"up":{"texture":"#stone","uv":[2.453125,4.046875,2.484375,4.078125]}}}]}

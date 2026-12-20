@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "  L",
+    " I ",
+    "S  "
+  ],
+  "key": {
+    "L": {
+      "item": "dreamrecords:raw_ling_stone"
+    },
+    "I": {
+      "item": "minecraft:iron_ingot"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "dreamrecords:jade_flying_sword"
+  }
+}

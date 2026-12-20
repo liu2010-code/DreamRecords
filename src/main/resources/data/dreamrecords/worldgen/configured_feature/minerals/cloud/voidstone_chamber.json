@@ -1,0 +1,19 @@
+{
+  "type": "dreamrecords:dream_deposit",
+  "config": {
+    "shape": "chamber",
+    "biomes": "dreamrecords:minerals/cloud",
+    "hosts": "dreamrecords:minerals/cloud/rock",
+    "ore": {
+      "Name": "dreamrecords:voidstone_ore"
+    },
+    "lining": {
+      "Name": "minecraft:smooth_basalt"
+    },
+    "min_y": -40,
+    "max_y": 8,
+    "size": 3,
+    "radius": 3,
+    "chamber_ore_chance": 2
+  }
+}

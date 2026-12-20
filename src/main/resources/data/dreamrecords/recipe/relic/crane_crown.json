@@ -1,0 +1,25 @@
+{
+  "type": "dreamrecords:quality_crafting",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "dreamrecords:raw_ling_stone"
+    },
+    {
+      "item": "dreamrecords:abyss_core"
+    },
+    {
+      "item": "dreamrecords:moon_jade"
+    }
+  ],
+  "result": {
+    "id": "dreamrecords:relic_vessel",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "relic": "dreamrecords:crane_crown"
+      },
+      "minecraft:custom_model_data": 7
+    }
+  }
+}

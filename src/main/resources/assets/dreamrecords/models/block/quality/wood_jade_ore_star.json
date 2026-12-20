@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "dreamrecords:block/quality/wood_jade_ore_star"
+  }
+}

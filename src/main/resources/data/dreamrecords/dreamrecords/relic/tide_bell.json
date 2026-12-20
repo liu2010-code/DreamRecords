@@ -1,0 +1,23 @@
+{
+  "rank": "nascent_soul_early",
+  "category": "special",
+  "quality": "rare",
+  "skill": "toll",
+  "power": 7,
+  "qi": 16,
+  "cooldown": 300,
+  "durability": 40,
+  "passive": "toughness",
+  "bonus": 2,
+  "links": [
+    {
+      "with": "dreamrecords:iron_frame",
+      "qi_discount": 4,
+      "power_bonus": 5
+    }
+  ],
+  "icon": "dreamrecords:textures/item/relic/tide_bell.png",
+  "model": 4,
+  "particle": "dreamrecords:relic_tide_bell",
+  "sound": "dreamrecords:relic_tide_bell"
+}

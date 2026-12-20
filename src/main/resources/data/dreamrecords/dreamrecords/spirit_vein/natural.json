@@ -1,0 +1,14 @@
+{
+  "enabled": true,
+  "spacing_chunks": 8,
+  "attempts": 6,
+  "min_cover": 7,
+  "lightning_percent": 30,
+  "fire_percent": 75,
+  "tiers": [
+    { "weight": 70, "radius": 16, "length": 4,  "arms": 2 },
+    { "weight": 23, "radius": 28, "length": 7,  "arms": 3 },
+    { "weight": 6,  "radius": 44, "length": 11, "arms": 4 },
+    { "weight": 1,  "radius": 64, "length": 15, "arms": 4 }
+  ]
+}

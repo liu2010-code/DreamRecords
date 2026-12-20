@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "minecraft:gold_nugget"
+  },
+  "base": {
+    "item": "dreamrecords:jade_storage_ring"
+  },
+  "addition": {
+    "item": "dreamrecords:moon_jade"
+  },
+  "result": {
+    "id": "dreamrecords:cosmos_ring"
+  }
+}

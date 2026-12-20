@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "ripe=true": {
+      "model": "dreamrecords:block/seven_leaf"
+    },
+    "ripe=false": {
+      "model": "dreamrecords:block/seven_leaf_young"
+    }
+  }
+}

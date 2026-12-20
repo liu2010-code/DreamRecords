@@ -1,0 +1,23 @@
+{
+  "rank": "qi_condensation_early",
+  "category": "attack",
+  "quality": "common",
+  "skill": "needle",
+  "power": 5,
+  "qi": 4,
+  "cooldown": 60,
+  "durability": 24,
+  "passive": "damage",
+  "bonus": 1,
+  "links": [
+    {
+      "with": "dreamrecords:thunder_finger",
+      "qi_discount": 1,
+      "power_bonus": 2
+    }
+  ],
+  "icon": "dreamrecords:textures/item/relic/tide_needle.png",
+  "model": 1,
+  "particle": "dreamrecords:relic_tide_needle",
+  "sound": "dreamrecords:relic_tide_needle"
+}

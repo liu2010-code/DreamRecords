@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "dreamrecords:item/bafang_cloud_compass",
+    "layer1": "dreamrecords:item/bafang_cloud_compass_heart",
+    "layer2": "dreamrecords:item/bafang_cloud_compass_needle_6"
+  }
+}

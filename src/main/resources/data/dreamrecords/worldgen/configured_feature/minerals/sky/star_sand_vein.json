@@ -1,0 +1,18 @@
+{
+  "type": "dreamrecords:dream_deposit",
+  "config": {
+    "shape": "vein",
+    "biomes": "dreamrecords:minerals/sky",
+    "hosts": "dreamrecords:minerals/sky/rock",
+    "ore": {
+      "Name": "dreamrecords:star_sand_ore"
+    },
+    "lining": {
+      "Name": "minecraft:calcite"
+    },
+    "min_y": 168,
+    "max_y": 224,
+    "size": 5,
+    "radius": 3
+  }
+}

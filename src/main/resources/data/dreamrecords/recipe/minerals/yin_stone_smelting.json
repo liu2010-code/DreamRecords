@@ -1,0 +1,12 @@
+{
+  "type": "dreamrecords:quality_smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "dreamrecords:raw_yin_stone"
+  },
+  "result": {
+    "id": "dreamrecords:yin_stone"
+  },
+  "experience": 0.7,
+  "cookingtime": 200
+}

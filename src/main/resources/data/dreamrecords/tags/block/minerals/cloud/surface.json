@@ -1,0 +1,12 @@
+{
+  "replace": false,
+  "values": [
+    "dreamrecords:ling_stone",
+    "minecraft:deepslate",
+    "dreamrecords:ling_grass_block",
+    "dreamrecords:ling_soil",
+    "minecraft:gravel",
+    "minecraft:clay",
+    "minecraft:snow_block"
+  ]
+}

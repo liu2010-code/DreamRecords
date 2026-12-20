@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "minecraft:gold_nugget"
+  },
+  "base": {
+    "item": "dreamrecords:cosmos_ring"
+  },
+  "addition": {
+    "item": "dreamrecords:voidstone"
+  },
+  "result": {
+    "id": "dreamrecords:void_storage_ring"
+  }
+}

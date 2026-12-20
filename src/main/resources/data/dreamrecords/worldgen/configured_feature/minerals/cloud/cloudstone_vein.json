@@ -1,0 +1,18 @@
+{
+  "type": "dreamrecords:dream_deposit",
+  "config": {
+    "shape": "vein",
+    "biomes": "dreamrecords:minerals/cloud",
+    "hosts": "dreamrecords:minerals/cloud/rock",
+    "ore": {
+      "Name": "dreamrecords:cloudstone_ore"
+    },
+    "lining": {
+      "Name": "minecraft:smooth_basalt"
+    },
+    "min_y": 12,
+    "max_y": 136,
+    "size": 10,
+    "radius": 3
+  }
+}

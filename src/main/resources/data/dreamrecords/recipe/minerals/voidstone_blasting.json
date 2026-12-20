@@ -1,0 +1,12 @@
+{
+  "type": "dreamrecords:quality_blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "dreamrecords:raw_voidstone"
+  },
+  "result": {
+    "id": "dreamrecords:voidstone"
+  },
+  "experience": 0.7,
+  "cookingtime": 100
+}

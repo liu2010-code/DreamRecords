@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "dreamrecords:block/ling_grass_top",
+    "bottom": "dreamrecords:block/ling_soil",
+    "side": "dreamrecords:block/ling_soil"
+  }
+}

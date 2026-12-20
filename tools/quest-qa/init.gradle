@@ -1,0 +1,10 @@
+allprojects {
+    afterEvaluate {
+        sourceSets.main.java.srcDir('tools/quest-qa/java')
+        neoForge.runs.server {
+            gameDirectory = file(providers.gradleProperty('questTestDir').get())
+            jvmArgument '-Xmx3G'
+        }
+    }
+}
+

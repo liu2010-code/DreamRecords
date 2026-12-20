@@ -1,0 +1,18 @@
+{
+  "type": "dreamrecords:dream_deposit",
+  "config": {
+    "shape": "chamber",
+    "biomes": "dreamrecords:minerals/abyss",
+    "hosts": "dreamrecords:minerals/abyss/rock",
+    "ore": {
+      "Name": "dreamrecords:abyss_core_ore"
+    },
+    "lining": {
+      "Name": "minecraft:polished_blackstone"
+    },
+    "min_y": -48,
+    "max_y": 2,
+    "size": 2,
+    "radius": 4
+  }
+}

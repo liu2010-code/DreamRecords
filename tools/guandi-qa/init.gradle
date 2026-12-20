@@ -1,0 +1,4 @@
+allprojects { afterEvaluate {
+    sourceSets.main.java.srcDir('tools/guandi-qa/java')
+    neoForge.runs.server { gameDirectory = project.file('build/compact-guandi-qa/run'); jvmArgument '-Xmx4G' }
+} }

@@ -1,0 +1,16 @@
+{
+  "feature": "dreamrecords:minerals/snow/frost_marrow_chamber",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 1
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 12
+    },
+    {
+      "type": "minecraft:in_square"
+    }
+  ]
+}

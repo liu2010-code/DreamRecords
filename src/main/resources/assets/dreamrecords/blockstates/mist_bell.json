@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "ripe=true": {
+      "model": "dreamrecords:block/mist_bell"
+    },
+    "ripe=false": {
+      "model": "dreamrecords:block/mist_bell_young"
+    }
+  }
+}

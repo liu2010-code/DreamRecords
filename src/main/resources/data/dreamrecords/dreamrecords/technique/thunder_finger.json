@@ -1,0 +1,19 @@
+{
+  "category": "spell",
+  "quality": "fine",
+  "rank": "qi_condensation_early",
+  "qi": 9,
+  "cooldown_ticks": 80,
+  "effect": "bolt",
+  "power": 5,
+  "duration_ticks": 100,
+  "icon": "dreamrecords:textures/gui/technique/thunder_finger.png",
+  "book_model": 2,
+  "links": [
+    {
+      "with": "dreamrecords:jade_breath",
+      "qi_discount": 2,
+      "power_bonus": 2
+    }
+  ]
+}

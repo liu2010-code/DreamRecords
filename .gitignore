@@ -1,0 +1,60 @@
+### Gradle ###
+.gradle
+build/
+!gradle/wrapper/gradle-wrapper.jar
+!**/src/**/build/
+
+### IntelliJ IDEA ###
+.idea/
+*.iws
+*.iml
+*.ipr
+out/
+!**/src/**/out/
+
+.run/
+
+### Eclipse ###
+.apt_generated
+.classpath
+.eclipse/
+.factorypath
+.project
+.settings
+.springBeans
+.sts4-cache
+bin/
+!**/src/**/bin/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
+
+### Minecraft Modding ###
+run/
+!**/src/**/run/
+**/src/generated/**/.cache/
+repo/
+!**/src/**/repo/
+
+# Local development tools and credentials
+/.claude/
+/.mcp.json
+.env
+.env.*
+*.pem
+*.key
+__pycache__/
+node_modules/
+/tools/blender-mcp/
+/tools/BlockBenchMCP/
+
+# Local test data, temporary files and duplicate archives
+/qa-results/
+/tmp_level.dat
+/泉州开元寺建筑包_v1.0.zip
+/b1b45a76-da81-4d2c-af5a-f1f56823fe34.png
+*.log
+*.blend1

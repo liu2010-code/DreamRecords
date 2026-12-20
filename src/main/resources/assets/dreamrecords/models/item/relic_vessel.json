@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "dreamrecords:item/relic/tide_needle"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "dreamrecords:item/relic/tide_needle"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "dreamrecords:item/relic/tortoise_mirror"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "dreamrecords:item/relic/lotus_lamp"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "dreamrecords:item/relic/tide_bell"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 5
+      },
+      "model": "dreamrecords:item/relic/storm_fan"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 6
+      },
+      "model": "dreamrecords:item/relic/sun_dial"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 7
+      },
+      "model": "dreamrecords:item/relic/crane_crown"
+    },
+    {
+      "predicate": { "custom_model_data": 8 },
+      "model": "dreamrecords:item/armillary_sphere"
+    }
+  ]
+}

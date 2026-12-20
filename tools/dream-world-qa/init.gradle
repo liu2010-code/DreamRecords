@@ -1,0 +1,10 @@
+allprojects {
+    layout.buildDirectory.set(file('build/dream-world-qa/gradle'))
+    afterEvaluate {
+        sourceSets.main.java.srcDir('tools/dream-world-qa/java')
+        neoForge.runs.server {
+            gameDirectory = file(providers.gradleProperty('dreamQaDir').get())
+            jvmArgument '-Xmx3G'
+        }
+    }
+}

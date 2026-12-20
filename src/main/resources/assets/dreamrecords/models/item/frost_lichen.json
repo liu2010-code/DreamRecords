@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "dreamrecords:item/expeditions/frost_lichen"
+  }
+}

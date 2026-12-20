@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": {
+    "item": "minecraft:gold_nugget"
+  },
+  "base": {
+    "item": "dreamrecords:void_storage_ring"
+  },
+  "addition": {
+    "item": "dreamrecords:abyss_core"
+  },
+  "result": {
+    "id": "dreamrecords:sumeru_ring"
+  }
+}

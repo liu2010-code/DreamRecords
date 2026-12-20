@@ -1,0 +1,11 @@
+allprojects {
+    afterEvaluate {
+        sourceSets.main.java.srcDir('tools/quest-qa/client')
+        neoForge.runs.client {
+            gameDirectory = file(providers.gradleProperty('questClientDir').get())
+            programArguments.addAll '--quickPlaySingleplayer', 'voyage', '--width', '960', '--height', '640'
+            jvmArgument '-Xmx3G'
+        }
+    }
+}
+

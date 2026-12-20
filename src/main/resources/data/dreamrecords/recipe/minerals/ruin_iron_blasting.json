@@ -1,0 +1,12 @@
+{
+  "type": "dreamrecords:quality_blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "dreamrecords:raw_ruin_iron"
+  },
+  "result": {
+    "id": "dreamrecords:ruin_iron"
+  },
+  "experience": 0.7,
+  "cookingtime": 100
+}

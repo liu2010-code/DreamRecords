@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "dreamrecords:block/quality/star_sand_ore_joined"
+  }
+}

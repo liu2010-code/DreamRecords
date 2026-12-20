@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "dreamrecords:item/stellar_iron",
+    "layer1": "dreamrecords:item/quality/joined"
+  }
+}

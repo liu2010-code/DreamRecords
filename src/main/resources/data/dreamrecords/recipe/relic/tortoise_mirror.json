@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "dreamrecords:raw_ling_stone"
+    },
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:turtle_scute"
+    }
+  ],
+  "result": {
+    "id": "dreamrecords:relic_vessel",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "relic": "dreamrecords:tortoise_mirror"
+      },
+      "minecraft:custom_model_data": 2
+    }
+  }
+}

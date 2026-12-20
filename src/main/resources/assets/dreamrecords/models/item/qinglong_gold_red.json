@@ -1,0 +1,7 @@
+{
+  "parent": "dreamrecords:item/qinglong_handheld",
+  "textures": {
+    "layer1": "dreamrecords:item/qinglong_lightning_gold",
+    "layer2": "dreamrecords:item/qinglong_lightning_red"
+  }
+}

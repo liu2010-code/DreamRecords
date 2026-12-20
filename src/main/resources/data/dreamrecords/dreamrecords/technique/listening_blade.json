@@ -1,0 +1,12 @@
+{
+  "category": "spell",
+  "quality": "fine",
+  "rank": "qi_condensation_early",
+  "qi": 8,
+  "cooldown_ticks": 60,
+  "effect": "bolt",
+  "power": 6,
+  "duration_ticks": 100,
+  "icon": "dreamrecords:textures/gui/technique/thunder_finger.png",
+  "book_model": 2
+}

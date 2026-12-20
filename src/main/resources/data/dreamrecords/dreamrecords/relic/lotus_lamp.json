@@ -1,0 +1,23 @@
+{
+  "rank": "golden_core_early",
+  "category": "support",
+  "quality": "rare",
+  "skill": "bloom",
+  "power": 6,
+  "qi": 14,
+  "cooldown": 180,
+  "durability": 36,
+  "passive": "health",
+  "bonus": 4,
+  "links": [
+    {
+      "with": "dreamrecords:restoring_circle",
+      "qi_discount": 4,
+      "power_bonus": 3
+    }
+  ],
+  "icon": "dreamrecords:textures/item/relic/lotus_lamp.png",
+  "model": 3,
+  "particle": "dreamrecords:relic_lotus_lamp",
+  "sound": "dreamrecords:relic_lotus_lamp"
+}

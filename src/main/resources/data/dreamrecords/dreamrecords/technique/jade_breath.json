@@ -1,0 +1,12 @@
+{
+  "category": "heart",
+  "quality": "common",
+  "rank": "qi_condensation_early",
+  "qi": 6,
+  "cooldown_ticks": 100,
+  "effect": "mend",
+  "power": 3,
+  "duration_ticks": 100,
+  "icon": "dreamrecords:textures/gui/technique/jade_breath.png",
+  "book_model": 1
+}

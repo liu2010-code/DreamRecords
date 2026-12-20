@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "dreamrecords:item/ember_crystal",
+    "layer1": "dreamrecords:item/quality/twin"
+  }
+}

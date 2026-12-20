@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "ripe=true": {
+      "model": "dreamrecords:block/frost_lichen"
+    },
+    "ripe=false": {
+      "model": "dreamrecords:block/frost_lichen_young"
+    }
+  }
+}

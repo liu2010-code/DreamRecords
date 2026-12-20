@@ -1,0 +1,82 @@
+# 泉州开元寺 - 天王殿 WorldEdit 脚本
+
+# ========== 台基 ==========
+//pos1
+//pos2 ~35 ~2 ~25
+//set red_sandstone
+//expand 0 1 0
+//move 1 up
+//set smooth_red_sandstone
+
+# ========== 立柱 (前排5根) ==========
+//cyl stripped_dark_oak_log 1 9
+//move 7 0 0
+//paste -a
+//move 7 0 0
+//paste -a
+//move 7 0 0
+//paste -a
+//move 7 0 0
+//paste -a
+
+# 中排立柱
+//move 0 0 12
+//paste -a
+//move -7 0 0
+//paste -a
+//move -7 0 0
+//paste -a
+//move -7 0 0
+//paste -a
+//move -7 0 0
+//paste -a
+
+# 后排立柱
+//move 0 0 12
+//paste -a
+//move -7 0 0
+//paste -a
+//move -7 0 0
+//paste -a
+//move -7 0 0
+//paste -a
+//move -7 0 0
+//paste -a
+
+# ========== 墙体 ==========
+//pos1 ~1 ~3 ~1
+//pos2 ~34 ~10 ~24
+//walls red_nether_bricks
+
+# 门洞 (正中)
+//pos1 ~15 ~3 ~0
+//pos2 ~20 ~7 ~1
+//set air
+
+# 窗户
+//pos1 ~5 ~5 ~0
+//pos2 ~10 ~7 ~0
+//set glass_pane
+
+//pos1 ~25 ~5 ~0
+//pos2 ~30 ~7 ~0
+//set glass_pane
+
+# ========== 屋顶框架 ==========
+//move 11 up
+//pos1
+//pos2 ~35 ~0 ~25
+//set dark_oak_planks
+//expand 2 0 2
+//set dark_oak_stairs[facing=north]
+
+# 第二层屋檐
+//move 1 up
+//expand 1 0 1
+//set dark_oak_stairs
+
+# 屋脊
+//move 2 up
+//pos1 ~1 ~0 ~1
+//pos2 ~34 ~0 ~24
+//set brick_stairs

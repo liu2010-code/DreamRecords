@@ -1,0 +1,31 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "com.example.examplemod.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": [
+    "CreativeRingMixin",
+    "RingSaveMixin",
+    "RingBatchMixin",
+    "RingCursorMixin",
+    "RingCloneMixin",
+    "QinglongArmorMixin",
+    "QingyuanMountainMixin",
+    "QingyuanDecorationMixin",
+    "TreeGrowerMixin",
+    "GoldenBellMovementMixin",
+    "GoldenBellInstantEffectMixin",
+    "WispLightEngineMixin",
+    "AzaleaBlockMixin"
+  ],
+  "client": [
+    "RingOwnerMixin",
+    "QinglongBladePoseMixin",
+    "WeaponLightningMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
+
+

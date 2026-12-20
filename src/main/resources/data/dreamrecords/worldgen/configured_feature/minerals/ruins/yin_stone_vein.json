@@ -1,0 +1,18 @@
+{
+  "type": "dreamrecords:dream_deposit",
+  "config": {
+    "shape": "vein",
+    "biomes": "dreamrecords:minerals/ruins",
+    "hosts": "dreamrecords:minerals/ruins/rock",
+    "ore": {
+      "Name": "dreamrecords:yin_stone_ore"
+    },
+    "lining": {
+      "Name": "minecraft:calcite"
+    },
+    "min_y": -45,
+    "max_y": 24,
+    "size": 5,
+    "radius": 3
+  }
+}

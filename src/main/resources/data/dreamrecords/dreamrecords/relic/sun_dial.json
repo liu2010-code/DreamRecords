@@ -1,0 +1,23 @@
+{
+  "rank": "infant_transformation_early",
+  "category": "support",
+  "quality": "epic",
+  "skill": "dawn",
+  "power": 10,
+  "qi": 28,
+  "cooldown": 480,
+  "durability": 52,
+  "passive": "health",
+  "bonus": 6,
+  "links": [
+    {
+      "with": "dreamrecords:jade_breath",
+      "qi_discount": 6,
+      "power_bonus": 6
+    }
+  ],
+  "icon": "dreamrecords:textures/item/relic/sun_dial.png",
+  "model": 6,
+  "particle": "dreamrecords:relic_sun_dial",
+  "sound": "dreamrecords:relic_sun_dial"
+}

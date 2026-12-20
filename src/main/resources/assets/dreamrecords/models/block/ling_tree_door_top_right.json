@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/door_top_right",
+  "textures": {
+    "bottom": "dreamrecords:block/ling_tree_door_bottom",
+    "top": "dreamrecords:block/ling_tree_door_top"
+  }
+}

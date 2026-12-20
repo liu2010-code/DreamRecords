@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "purity=0": {
+      "model": "dreamrecords:block/stellar_iron_ore"
+    },
+    "purity=1": {
+      "model": "dreamrecords:block/quality/stellar_iron_ore_joined"
+    },
+    "purity=2": {
+      "model": "dreamrecords:block/quality/stellar_iron_ore_twin"
+    },
+    "purity=3": {
+      "model": "dreamrecords:block/quality/stellar_iron_ore_star"
+    }
+  }
+}

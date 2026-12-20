@@ -1,0 +1,6 @@
+{
+  "name": "修行与器物",
+  "description": "功法、法宝、矿石和罗盘系统。",
+  "icon": "dreamrecords:bafang_cloud_compass",
+  "entries": ["dreamrecords:systems"]
+}

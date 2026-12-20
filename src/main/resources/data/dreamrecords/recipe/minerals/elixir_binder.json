@@ -1,0 +1,18 @@
+{
+  "type": "dreamrecords:quality_crafting",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "dreamrecords:wood_jade"
+    },
+    {
+      "item": "dreamrecords:frost_marrow"
+    },
+    {
+      "item": "dreamrecords:ember_crystal"
+    }
+  ],
+  "result": {
+    "id": "dreamrecords:elixir_binder"
+  }
+}

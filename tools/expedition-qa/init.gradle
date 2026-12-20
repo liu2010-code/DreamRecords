@@ -1,0 +1,9 @@
+allprojects { layout.buildDirectory.set(file('build/expedition-qa/gradle-server'))
+    afterEvaluate {
+    sourceSets.main.java.srcDir('tools/expedition-qa/java')
+    neoForge.runs.server {
+        gameDirectory = file(providers.gradleProperty('expeditionQaDir').get())
+        jvmArgument '-Xmx3G'
+    }
+} }
+

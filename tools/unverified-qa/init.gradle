@@ -1,0 +1,46 @@
+allprojects {
+    def suite = providers.gradleProperty('verifySuite').get()
+    layout.buildDirectory.set(file("build/unverified-qa/gradle-${suite}"))
+    afterEvaluate {
+        if (suite == 'risk') {
+            sourceSets.main.java.srcDir('tools/unverified-qa/risk')
+        } else if (suite == 'owner') {
+            sourceSets.main.java.srcDir('tools/unverified-qa/owner')
+            neoForge.runs.client {
+                gameDirectory = file(providers.gradleProperty('verifyDir').get())
+                programArguments.addAll '--quickPlaySingleplayer', 'ring-test', '--width', '854', '--height', '480', '--username', 'RingOwner'
+                jvmArgument '-Xmx3G'
+            }
+        } else if (suite == 'relogin') {
+            sourceSets.main.java.srcDir('tools/unverified-qa/relogin')
+        } else if (suite == 'balance') {
+            sourceSets.main.java.srcDir('tools/unverified-qa/balance')
+        } else if (suite == 'soak') {
+            def probe = tasks.register('copySoakProbe', Copy) {
+                from 'tools/network-qa/SoakProbe.java'
+                into layout.buildDirectory.dir('probe')
+            }
+            sourceSets.main.java.srcDir(probe)
+        } else if (suite == 'anchors' || suite == 'story') {
+            sourceSets.main.java.srcDir('tools/quest-qa/java')
+        } else if (suite == 'expedition') {
+            sourceSets.main.java.srcDir('tools/expedition-qa/java')
+        } else {
+            sourceSets.main.java.srcDir('tools/unverified-qa/java')
+        }
+        if (suite == 'geo-off') {
+            tasks.named('processResources') { exclude 'data/dreamingofvisitingcoraltrees/dimension/citong_dream.json' }
+        }
+        neoForge.runs.server {
+            gameDirectory = file(providers.gradleProperty('verifyDir').get())
+            jvmArgument '-Xmx3G'
+            if (suite.startsWith('geo-') && providers.gradleProperty('serialGeo').isPresent()) {
+                jvmArgument '-XX:ActiveProcessorCount=2'
+                jvmArgument '-Dmax.bg.threads=1'
+            }
+            if (suite == 'soak') {
+                systemProperty 'qa.soakTicks', '2400'
+            }
+        }
+    }
+}

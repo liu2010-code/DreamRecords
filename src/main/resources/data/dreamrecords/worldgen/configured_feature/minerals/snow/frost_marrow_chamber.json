@@ -1,0 +1,18 @@
+{
+  "type": "dreamrecords:dream_deposit",
+  "config": {
+    "shape": "chamber",
+    "biomes": "dreamrecords:minerals/snow",
+    "hosts": "dreamrecords:minerals/snow/rock",
+    "ore": {
+      "Name": "dreamrecords:frost_marrow_ore"
+    },
+    "lining": {
+      "Name": "minecraft:packed_ice"
+    },
+    "min_y": 104,
+    "max_y": 160,
+    "size": 6,
+    "radius": 3
+  }
+}

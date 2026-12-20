@@ -1,0 +1,12 @@
+{
+  "category": "array",
+  "quality": "fine",
+  "rank": "qi_condensation_early",
+  "qi": 8,
+  "cooldown_ticks": 180,
+  "effect": "align",
+  "power": 6,
+  "duration_ticks": 160,
+  "icon": "dreamrecords:textures/gui/technique/restoring_circle.png",
+  "book_model": 5
+}

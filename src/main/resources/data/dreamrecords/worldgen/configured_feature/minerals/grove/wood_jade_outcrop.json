@@ -1,0 +1,18 @@
+{
+  "type": "dreamrecords:dream_deposit",
+  "config": {
+    "shape": "outcrop",
+    "biomes": "dreamrecords:minerals/grove",
+    "hosts": "dreamrecords:minerals/grove/surface",
+    "ore": {
+      "Name": "dreamrecords:wood_jade_ore"
+    },
+    "lining": {
+      "Name": "minecraft:calcite"
+    },
+    "min_y": 65,
+    "max_y": 148,
+    "size": 4,
+    "radius": 3
+  }
+}

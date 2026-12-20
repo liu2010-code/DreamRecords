@@ -1,0 +1,23 @@
+{
+  "rank": "ascension_early",
+  "category": "special",
+  "quality": "legendary",
+  "skill": "soar",
+  "power": 12,
+  "qi": 32,
+  "cooldown": 360,
+  "durability": 64,
+  "passive": "speed",
+  "bonus": 0.025,
+  "links": [
+    {
+      "with": "dreamrecords:wind_step",
+      "qi_discount": 8,
+      "power_bonus": 8
+    }
+  ],
+  "icon": "dreamrecords:textures/item/relic/crane_crown.png",
+  "model": 7,
+  "particle": "dreamrecords:relic_crane_crown",
+  "sound": "dreamrecords:relic_crane_crown"
+}

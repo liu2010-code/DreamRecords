@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/cube_column",
+  "textures": {
+    "end": "dreamrecords:block/ling_tree_log_top",
+    "side": "dreamrecords:block/ling_tree_log"
+  }
+}

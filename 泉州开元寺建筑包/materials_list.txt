@@ -1,0 +1,123 @@
+# 泉州开元寺完整建造材料清单
+# 更新日期: 2026-11-21
+# 适用版本: Minecraft 1.21.0
+
+## ========== 石材类 ==========
+红砂岩系列:
+  - smooth_red_sandstone: 12,000
+  - red_sandstone: 8,000
+  - chiseled_red_sandstone: 3,500
+  - red_sandstone_stairs: 2,000
+  - red_sandstone_slab: 1,500
+
+石砖系列:
+  - stone_bricks: 18,000
+  - smooth_stone: 6,000
+  - chiseled_stone_bricks: 4,000
+  - stone_brick_stairs: 3,000
+  - polished_granite: 2,500
+
+安山岩系列 (西塔):
+  - polished_andesite: 8,000
+  - andesite: 5,000
+  - chiseled_polished_blackstone: 3,000
+  - andesite_stairs: 2,000
+  - polished_blackstone: 1,500
+
+## ========== 木材类 ==========
+深色橡木系列:
+  - dark_oak_log: 4,000
+  - stripped_dark_oak_log: 3,500
+  - dark_oak_planks: 6,000
+  - dark_oak_stairs: 4,000
+  - dark_oak_slab: 2,500
+  - dark_oak_fence: 800
+  - dark_oak_door: 50
+  - dark_oak_trapdoor: 100
+
+其他木材:
+  - oak_log: 1,000
+  - bamboo: 200 (竹林装饰)
+
+## ========== 红砖类 ==========
+- red_nether_bricks: 12,000
+- red_nether_brick_wall: 2,000
+- red_nether_brick_stairs: 1,500
+- nether_brick_fence: 1,000
+- brick_stairs: 3,000
+- brick_slab: 1,000
+
+## ========== 玻璃类 ==========
+- glass_pane: 600
+- orange_stained_glass_pane: 200 (窗户装饰)
+- yellow_stained_glass_pane: 150
+
+## ========== 金属与宝石类 ==========
+- gold_block: 80 (塔刹、装饰)
+- iron_block: 60 (塔刹、栏杆)
+- iron_bars: 300 (栏杆)
+- end_rod: 150 (塔刹、装饰尖顶)
+- lightning_rod: 20
+- chain: 100 (悬挂装饰)
+
+## ========== 照明类 ==========
+- glowstone: 200
+- lantern: 150
+- campfire: 30 (香炉)
+- torch: 300
+- soul_lantern: 50
+
+## ========== 绿化类 ==========
+树木植被:
+  - dark_oak_leaves: 2,000
+  - oak_leaves: 1,500
+  - flowering_azalea_leaves: 800 (樱花效果)
+  - azalea: 100
+
+地面植被:
+  - grass_block: 5,000
+  - dirt: 3,000
+  - moss_block: 500
+  - lily_pad: 50
+
+花卉装饰:
+  - peony: 80
+  - rose_bush: 60
+  - lilac: 50
+  - orange_tulip: 40
+  - poppy: 40
+
+## ========== 特殊装饰 ==========
+- bell: 3 (钟楼)
+- barrel: 2 (鼓楼-鼓)
+- cauldron: 5 (香炉)
+- dragon_head: 8 (屋脊装饰)
+- player_head: 12 (垂脊走兽)
+- armor_stand: 20 (雕像支架)
+
+## ========== 功能性方块 ==========
+- water: 200 (水池)
+- smooth_stone_slab: 800 (地面)
+- polished_granite_slab: 500
+- cyan_concrete: 150 (彩画)
+- red_concrete: 100 (彩画)
+- yellow_concrete: 80 (彩画)
+
+## ========== 告示牌 ==========
+- dark_oak_sign: 10
+- dark_oak_wall_sign: 15
+- dark_oak_hanging_sign: 5
+
+## ========== 总计估算 ==========
+总方块数: 约 165,000 方块
+主要材质种类: 68 种
+建造时间估计:
+  - 使用WorldEdit: 2-3 小时
+  - 纯手工建造: 40-60 小时
+
+## ========== 获取建议 ==========
+1. 石材类: 挖掘沙漠/山地生物群系
+2. 木材类: 种植深色橡木林场
+3. 下界材料: 建立下界堡垒农场
+4. 稀有装饰: 使用村民交易或刷怪塔
+5. 绿化植物: 使用骨粉快速生长

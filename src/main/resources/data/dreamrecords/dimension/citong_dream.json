@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:overworld",
+  "generator": {
+    "type": "dreamrecords:dream_basin",
+    "atlas": {
+      "landscapes": {
+        "cloud_peaks": "dreamrecords:cloud_peaks",
+        "mist_meadow": "dreamrecords:mist_meadow",
+        "pine_ridge": "dreamrecords:pine_ridge",
+        "jade_bamboo": "dreamrecords:jade_bamboo",
+        "herbal_creek": "dreamrecords:herbal_creek",
+        "spirit_forest": "dreamrecords:spirit_forest",
+        "ancient_snowpeaks": "dreamrecords:ancient_snowpeaks",
+        "glacial_grotto": "dreamrecords:glacial_grotto",
+        "sunken_port": "dreamrecords:sunken_port",
+        "withered_woods": "dreamrecords:withered_woods",
+        "deep_necropolis": "dreamrecords:deep_necropolis",
+        "celestial_terrace": "dreamrecords:celestial_terrace",
+        "star_tarn": "dreamrecords:star_tarn",
+        "last_tide": "dreamrecords:last_tide",
+        "chaos_rift": "dreamrecords:chaos_rift"
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+# 泉州开元寺 - 东塔(镇国塔) WorldEdit 脚本
+# 五层八角石塔,高度约48米(MC中48格)
+
+# ========== 第一层塔基 ==========
+//cyl smooth_stone 12 3
+//expand 0 3 0
+//set air
+//expand 0 -3 0
+//cyl smooth_stone 12 3 true
+
+# 第一层塔身 (八角形)
+//pos1
+//pos2 ~24 ~10 ~24
+//set smooth_stone
+//replace smooth_stone air
+//walls smooth_stone
+
+# 雕刻装饰
+//replace smooth_stone[facing=north] chiseled_stone_bricks[facing=north]
+//replace smooth_stone[facing=south] chiseled_stone_bricks[facing=south]
+
+# 第一层塔檐
+//cyl stone_brick_stairs 13 1
+//expand 0 1 0
+//move 1 up
+//cyl stone_brick_stairs 14 1
+
+# ========== 第二层 ==========
+//move 12 up
+//cyl smooth_stone 10 8
+//expand 0 8 0
+//set air
+//expand 0 -8 0
+//walls chiseled_stone_bricks
+
+# 第二层塔檐
+//cyl stone_brick_stairs 11 1
+//expand 0 1 0
+//move 1 up
+//cyl stone_brick_stairs 12 1
+
+# ========== 第三层 ==========
+//move 10 up
+//cyl smooth_stone 8 7
+//walls chiseled_stone_bricks
+
+# 第三层塔檐
+//cyl stone_brick_stairs 9 1
+//move 1 up
+//cyl stone_brick_stairs 10 1
+
+# ========== 第四层 ==========
+//move 9 up
+//cyl smooth_stone 6 6
+//walls chiseled_stone_bricks
+//cyl stone_brick_stairs 7 1
+//move 1 up
+//cyl stone_brick_stairs 8 1
+
+# ========== 第五层 ==========
+//move 8 up
+//cyl smooth_stone 5 5
+//walls chiseled_stone_bricks
+//cyl stone_brick_stairs 6 1
+
+# ========== 塔刹 ==========
+//move 6 up
+//cyl gold_block 1 8
+//move 8 up
+//set end_rod

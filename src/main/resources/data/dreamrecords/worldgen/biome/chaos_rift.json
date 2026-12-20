@@ -1,0 +1,68 @@
+{
+  "temperature": 0.08,
+  "downfall": 0.22,
+  "has_precipitation": true,
+  "effects": {
+    "fog_color": 12638463,
+    "mood_sound": {
+      "block_search_extent": 8,
+      "offset": 2.0,
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000
+    },
+    "music": {
+      "max_delay": 24000,
+      "min_delay": 12000,
+      "replace_current_music": false,
+      "sound": "minecraft:music.overworld.deep_dark"
+    },
+    "sky_color": 6773637,
+    "water_color": 4159204,
+    "water_fog_color": 329011,
+    "foliage_color": 7957634,
+    "grass_color": 7957634
+  },
+  "carvers": {},
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "dreamrecords:dream/ore_coal_upper",
+      "dreamrecords:dream/ore_iron_upper",
+      "dreamrecords:dream/ore_iron_middle",
+      "dreamrecords:dream/ore_copper",
+      "dreamrecords:minerals/abyss/abyss_core_chamber",
+      "dreamrecords:minerals/abyss/yin_stone_vein"
+    ],
+    [
+      "dreamrecords:underground_fixtures"
+    ],
+    [],
+    [
+      "minecraft:glow_lichen"
+    ],
+    []
+  ],
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [
+      {
+        "type": "minecraft:wither_skeleton",
+        "maxCount": 2,
+        "minCount": 1,
+        "weight": 55
+      }
+    ],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "spawn_costs": {}
+}

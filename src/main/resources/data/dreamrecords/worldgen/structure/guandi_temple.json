@@ -1,0 +1,7 @@
+{
+  "type": "dreamrecords:guandi_temple",
+  "biomes": "#dreamrecords:has_guandi_temple",
+  "step": "top_layer_modification",
+  "terrain_adaptation": "none",
+  "spawn_overrides": {}
+}

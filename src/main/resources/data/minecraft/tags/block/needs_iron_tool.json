@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "dreamrecords:cloudstone_ore",
+    "dreamrecords:wood_jade_ore",
+    "dreamrecords:frost_marrow_ore",
+    "dreamrecords:ruin_iron_ore",
+    "dreamrecords:ember_crystal_ore",
+    "dreamrecords:thunderstone_ore",
+    "dreamrecords:moon_jade_ore",
+    "dreamrecords:yin_stone_ore"
+  ]
+}

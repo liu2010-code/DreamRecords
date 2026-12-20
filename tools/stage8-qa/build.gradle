@@ -1,0 +1,31 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+def instance = file(providers.gradleProperty('instance').get())
+neoForge {
+    version = project.neo_version
+    parchment {
+        mappingsVersion = project.parchment_mappings_version
+        minecraftVersion = project.parchment_minecraft_version
+    }
+    runs {
+        client {
+            client()
+            programArguments.addAll '--quickPlaySingleplayer','stage8','--username','Stage8Owner','--width','960','--height','540'
+        }
+        server { server(); programArgument '--nogui' }
+        gameTestServer { type = 'gameTestServer'; systemProperty 'neoforge.enabledGameTestNamespaces', 'minecraft,dreamingofvisitingcoraltrees' }
+        configureEach {
+            gameDirectory = instance
+            jvmArgument '-Xmx3G'
+            systemProperty 'stage8.phase', providers.gradleProperty('phase').get()
+            systemProperty 'stage8.combo', providers.gradleProperty('combo').get()
+            systemProperty 'stage8.hash', providers.gradleProperty('hash').get()
+        }
+    }
+    mods { stage8qa { sourceSet sourceSets.main } }
+}
+dependencies { compileOnly files("../../build/libs/${mod_id}-${mod_version}.jar") }
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }

@@ -1,0 +1,23 @@
+{
+  "parent": "dreamrecords:block/moon_jade_ore",
+  "overrides": [
+    {
+      "predicate": {
+        "dreamrecords:purity": 1
+      },
+      "model": "dreamrecords:block/quality/moon_jade_ore_joined"
+    },
+    {
+      "predicate": {
+        "dreamrecords:purity": 2
+      },
+      "model": "dreamrecords:block/quality/moon_jade_ore_twin"
+    },
+    {
+      "predicate": {
+        "dreamrecords:purity": 3
+      },
+      "model": "dreamrecords:block/quality/moon_jade_ore_star"
+    }
+  ]
+}

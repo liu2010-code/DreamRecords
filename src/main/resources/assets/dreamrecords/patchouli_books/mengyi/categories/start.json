@@ -1,0 +1,6 @@
+{
+  "name": "初入刺桐",
+  "description": "从正常生存开始，制作罗盘并踏上探险。",
+  "icon": "minecraft:compass",
+  "entries": ["dreamrecords:start"]
+}

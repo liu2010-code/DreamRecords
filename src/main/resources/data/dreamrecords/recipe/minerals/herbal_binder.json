@@ -1,0 +1,10 @@
+{
+  "type": "dreamrecords:quality_crafting",
+  "category": "misc",
+  "ingredients": [
+    { "item": "dreamrecords:seven_leaf" },
+    { "item": "dreamrecords:seven_leaf" },
+    { "item": "dreamrecords:raw_wood_jade" }
+  ],
+  "result": { "id": "dreamrecords:elixir_binder" }
+}

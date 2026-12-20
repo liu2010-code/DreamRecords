@@ -1,0 +1,41 @@
+{
+  "parent": "dreamrecords:item/qinglong_handheld",
+  "overrides": [
+    {
+      "predicate": {
+        "dreamrecords:crystal_infusions": 1
+      },
+      "model": "dreamrecords:item/qinglong_gold"
+    },
+    {
+      "predicate": {
+        "dreamrecords:crystal_infusions": 2
+      },
+      "model": "dreamrecords:item/qinglong_red"
+    },
+    {
+      "predicate": {
+        "dreamrecords:crystal_infusions": 3
+      },
+      "model": "dreamrecords:item/qinglong_gold_red"
+    },
+    {
+      "predicate": {
+        "dreamrecords:crystal_infusions": 4
+      },
+      "model": "dreamrecords:item/qinglong_green"
+    },
+    {
+      "predicate": {
+        "dreamrecords:crystal_infusions": 5
+      },
+      "model": "dreamrecords:item/qinglong_gold_green"
+    },
+    {
+      "predicate": {
+        "dreamrecords:crystal_infusions": 6
+      },
+      "model": "dreamrecords:item/qinglong_red_green"
+    }
+  ]
+}

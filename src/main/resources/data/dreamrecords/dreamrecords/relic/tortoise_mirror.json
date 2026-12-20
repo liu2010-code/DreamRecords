@@ -1,0 +1,23 @@
+{
+  "rank": "foundation_early",
+  "category": "defense",
+  "quality": "fine",
+  "skill": "ward",
+  "power": 5,
+  "qi": 9,
+  "cooldown": 240,
+  "durability": 32,
+  "passive": "armor",
+  "bonus": 3,
+  "links": [
+    {
+      "with": "dreamrecords:iron_frame",
+      "qi_discount": 3,
+      "power_bonus": 4
+    }
+  ],
+  "icon": "dreamrecords:textures/item/relic/tortoise_mirror.png",
+  "model": 2,
+  "particle": "dreamrecords:relic_tortoise_mirror",
+  "sound": "dreamrecords:relic_tortoise_mirror"
+}

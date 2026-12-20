@@ -1,0 +1,63 @@
+# 泉州开元寺 - 大雄宝殿主体建筑 WorldEdit 脚本
+# 使用方法: 在游戏中复制粘贴每行命令执行
+# 建议先设置起始点: //pos1 和 //pos2
+
+# ========== 第一步: 地基与台基 ==========
+//set smooth_red_sandstone
+//expand 50 0 40
+//move 1 up
+
+# 台基底座 (3层递进)
+//pos1
+//pos2 ~50 ~0 ~40
+//set smooth_red_sandstone
+//expand 0 1 0
+//move 1 up
+
+//contract 2 2
+//set polished_granite
+//expand 0 1 0
+//move 1 up
+
+//contract 2 2
+//set chiseled_red_sandstone
+//expand 0 2 0
+
+# ========== 第二步: 主殿立柱 ==========
+# 前排立柱 (共8根)
+//cyl dark_oak_log 1.5 12
+//move 6 0 0
+//paste -a
+//move 6 0 0
+//paste -a
+//move 6 0 0
+//paste -a
+//move 6 0 0
+//paste -a
+//move 6 0 0
+//paste -a
+//move 6 0 0
+//paste -a
+//move 6 0 0
+//paste -a
+
+# 中排立柱 (8根)
+//move 0 0 15
+//paste -a
+//move -6 0 0
+//paste -a
+//move -6 0 0
+//paste -a
+//move -6 0 0
+//paste -a
+//move -6 0 0
+//paste -a
+//move -6 0 0
+//paste -a
+//move -6 0 0
+//paste -a
+//move -6 0 0
+//paste -a
+
+# 后排立柱 (8根)
+//move 0 0 15

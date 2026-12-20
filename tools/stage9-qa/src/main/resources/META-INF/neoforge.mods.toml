@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+[[mods]]
+modId="survivalqa"
+version="1.0"
+displayName="Survival local QA"
+[[dependencies.survivalqa]]
+modId="dreamingofvisitingcoraltrees"
+type="required"
+versionRange="[1.0.0]"
+ordering="AFTER"
+side="BOTH"

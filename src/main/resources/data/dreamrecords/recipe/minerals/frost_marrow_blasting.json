@@ -1,0 +1,12 @@
+{
+  "type": "dreamrecords:quality_blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "dreamrecords:raw_frost_marrow"
+  },
+  "result": {
+    "id": "dreamrecords:frost_marrow"
+  },
+  "experience": 0.7,
+  "cookingtime": 100
+}

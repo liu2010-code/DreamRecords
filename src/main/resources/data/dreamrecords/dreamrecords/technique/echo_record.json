@@ -1,0 +1,12 @@
+{
+  "category": "secret",
+  "quality": "fine",
+  "rank": "qi_condensation_early",
+  "qi": 7,
+  "cooldown_ticks": 220,
+  "effect": "recall",
+  "power": 5,
+  "duration_ticks": 500,
+  "icon": "dreamrecords:textures/gui/technique/wind_step.png",
+  "book_model": 4
+}

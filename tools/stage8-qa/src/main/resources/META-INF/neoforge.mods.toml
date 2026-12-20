@@ -1,0 +1,13 @@
+modLoader="javafml"
+loaderVersion="[1,)"
+license="All Rights Reserved"
+[[mods]]
+modId="stage8qa"
+version="1.0"
+displayName="Stage 8 local QA"
+[[dependencies.stage8qa]]
+modId="dreamingofvisitingcoraltrees"
+type="required"
+versionRange="[1.0.0]"
+ordering="AFTER"
+side="BOTH"

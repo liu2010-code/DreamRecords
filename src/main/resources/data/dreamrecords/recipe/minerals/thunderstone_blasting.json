@@ -1,0 +1,12 @@
+{
+  "type": "dreamrecords:quality_blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "dreamrecords:raw_thunderstone"
+  },
+  "result": {
+    "id": "dreamrecords:thunderstone"
+  },
+  "experience": 0.7,
+  "cookingtime": 100
+}

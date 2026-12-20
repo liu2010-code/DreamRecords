@@ -1,0 +1,18 @@
+{
+  "type": "dreamrecords:dream_deposit",
+  "config": {
+    "shape": "vein",
+    "biomes": "dreamrecords:minerals/ruins",
+    "hosts": "dreamrecords:minerals/ruins/rock",
+    "ore": {
+      "Name": "dreamrecords:ember_crystal_ore"
+    },
+    "lining": {
+      "Name": "minecraft:calcite"
+    },
+    "min_y": -52,
+    "max_y": -12,
+    "size": 6,
+    "radius": 3
+  }
+}

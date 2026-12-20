@@ -1,0 +1,10 @@
+{
+  "loader": "neoforge:obj",
+  "model": "dreamrecords:models/block/laojunyan/part_105.obj",
+  "automatic_culling": false,
+  "flip_v": true,
+  "emissive_ambient": false,
+  "textures": {
+    "particle": "dreamrecords:block/laojunyan"
+  }
+}

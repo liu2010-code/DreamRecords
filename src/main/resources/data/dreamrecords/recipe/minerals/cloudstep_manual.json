@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "dreamrecords:cloudstone"
+    },
+    {
+      "item": "dreamrecords:thunderstone"
+    },
+    {
+      "item": "minecraft:book"
+    }
+  ],
+  "result": {
+    "id": "dreamrecords:cloudstep_manual"
+  }
+}

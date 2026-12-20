@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "minecraft:wheat_seeds"
+    }
+  ],
+  "result": {
+    "id": "dreamrecords:technique_manual",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "technique": "dreamrecords:jade_breath"
+      },
+      "minecraft:custom_model_data": 1
+    }
+  }
+}

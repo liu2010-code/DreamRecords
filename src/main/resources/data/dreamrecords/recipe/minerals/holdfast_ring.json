@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "dreamrecords:voidstone"
+    },
+    {
+      "item": "dreamrecords:voidstone"
+    },
+    {
+      "item": "dreamrecords:moon_jade"
+    },
+    {
+      "item": "dreamrecords:ruin_iron"
+    }
+  ],
+  "result": {
+    "id": "dreamrecords:holdfast_ring"
+  }
+}

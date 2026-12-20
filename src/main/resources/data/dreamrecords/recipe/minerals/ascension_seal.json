@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "dreamrecords:sidereal_seal"
+    },
+    {
+      "item": "dreamrecords:abyss_core"
+    },
+    {
+      "item": "dreamrecords:abyss_core"
+    },
+    {
+      "item": "dreamrecords:thunderstone"
+    },
+    {
+      "item": "dreamrecords:yin_stone"
+    }
+  ],
+  "result": {
+    "id": "dreamrecords:ascension_seal"
+  }
+}

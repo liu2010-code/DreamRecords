@@ -1,0 +1,21 @@
+{
+  "type": "dreamrecords:quality_crafting",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "dreamrecords:ruin_iron"
+    },
+    {
+      "item": "dreamrecords:yin_stone"
+    },
+    {
+      "item": "dreamrecords:cloudstone"
+    },
+    {
+      "item": "minecraft:quartz"
+    }
+  ],
+  "result": {
+    "id": "dreamrecords:ward_array"
+  }
+}

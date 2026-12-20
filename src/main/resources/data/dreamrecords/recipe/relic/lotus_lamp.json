@@ -1,0 +1,25 @@
+{
+  "type": "dreamrecords:quality_crafting",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "dreamrecords:raw_ling_stone"
+    },
+    {
+      "item": "dreamrecords:wood_jade"
+    },
+    {
+      "item": "minecraft:glow_berries"
+    }
+  ],
+  "result": {
+    "id": "dreamrecords:relic_vessel",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "relic": "dreamrecords:lotus_lamp"
+      },
+      "minecraft:custom_model_data": 3
+    }
+  }
+}

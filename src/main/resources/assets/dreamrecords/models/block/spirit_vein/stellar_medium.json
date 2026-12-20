@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "dreamrecords:block/spirit_vein/stellar_medium"
+  }
+}

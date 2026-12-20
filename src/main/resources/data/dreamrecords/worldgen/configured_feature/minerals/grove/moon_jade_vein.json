@@ -1,0 +1,18 @@
+{
+  "type": "dreamrecords:dream_deposit",
+  "config": {
+    "shape": "vein",
+    "biomes": "dreamrecords:minerals/grove",
+    "hosts": "dreamrecords:minerals/grove/rock",
+    "ore": {
+      "Name": "dreamrecords:moon_jade_ore"
+    },
+    "lining": {
+      "Name": "minecraft:calcite"
+    },
+    "min_y": -16,
+    "max_y": 50,
+    "size": 5,
+    "radius": 3
+  }
+}

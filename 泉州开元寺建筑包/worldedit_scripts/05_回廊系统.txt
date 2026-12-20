@@ -1,0 +1,121 @@
+# 泉州开元寺 - 东西回廊系统
+
+# ========== 东回廊 (连接东塔与主殿) ==========
+# 起点: 主殿东侧
+//pos1 25,73,-10
+//pos2 35,73,30
+//set red_nether_bricks
+
+# 回廊立柱 (每隔5格一根)
+//pos1 26,73,0
+//cyl stripped_dark_oak_log 0.8 7
+//move 0 0 5
+//paste -a
+//move 0 0 5
+//paste -a
+//move 0 0 5
+//paste -a
+//move 0 0 5
+//paste -a
+//move 0 0 5
+//paste -a
+
+# 回廊屋顶
+//pos1 24,80,-10
+//pos2 36,80,30
+//set dark_oak_planks
+
+//pos1 23,81,-11
+//pos2 37,81,31
+//set dark_oak_stairs[facing=east]
+
+//pos1 24,82,-10
+//pos2 36,82,30
+//set brick_stairs
+
+# 回廊内侧墙
+//pos1 27,73,0
+//pos2 27,78,30
+//walls red_nether_brick_wall
+
+# 回廊外侧栏杆
+//pos1 34,73,0
+//pos2 34,75,30
+//set nether_brick_fence
+
+# ========== 西回廊 (镜像对称) ==========
+//pos1 -35,73,-10
+//pos2 -25,73,30
+//set red_nether_bricks
+
+# 西侧立柱
+//pos1 -26,73,0
+//cyl stripped_dark_oak_log 0.8 7
+//move 0 0 5
+//paste -a
+//move 0 0 5
+//paste -a
+//move 0 0 5
+//paste -a
+//move 0 0 5
+//paste -a
+//move 0 0 5
+//paste -a
+
+# 西回廊屋顶
+//pos1 -36,80,-10
+//pos2 -24,80,30
+//set dark_oak_planks
+
+//pos1 -37,81,-11
+//pos2 -23,81,31
+//set dark_oak_stairs[facing=west]
+
+//pos1 -36,82,-10
+//pos2 -24,82,30
+//set brick_stairs
+
+# 西回廊墙体
+//pos1 -27,73,0
+//pos2 -27,78,30
+//walls red_nether_brick_wall
+
+# 西侧栏杆
+//pos1 -34,73,0
+//pos2 -34,75,30
+//set nether_brick_fence
+
+# ========== 北回廊 (连接两塔后部) ==========
+//pos1 -35,73,30
+//pos2 35,73,35
+//set red_nether_bricks
+
+# 北回廊立柱
+//pos1 -30,73,32
+//cyl stripped_dark_oak_log 0.8 7
+//move 10 0 0
+//paste -a
+//move 10 0 0
+//paste -a
+//move 10 0 0
+//paste -a
+//move 10 0 0
+//paste -a
+//move 10 0 0
+//paste -a
+//move 10 0 0
+//paste -a
+
+# 北回廊屋顶
+//pos1 -35,80,29
+//pos2 35,80,36
+//set dark_oak_planks
+
+//pos1 -36,81,28
+//pos2 36,81,37
+//set dark_oak_stairs
+
+# 北回廊栏杆
+//pos1 -35,73,34
+//pos2 35,73,34
+//set nether_brick_fence

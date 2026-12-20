@@ -1,0 +1,8 @@
+allprojects {
+    def output = providers.gradleProperty('ringBuild').getOrElse('game-build')
+    layout.buildDirectory.set(file("build/ring06/${output}"))
+    afterEvaluate {
+        neoForge.runs.gameTestServer { gameDirectory = file('build/ring06/games') }
+        tasks.named('prepareGameTestStructures') { into file('build/ring06/games/gameteststructures') }
+    }
+}

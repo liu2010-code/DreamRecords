@@ -1,0 +1,26 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "dreamrecords:item/raw_star_sand"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "dreamrecords:purity": 1
+      },
+      "model": "dreamrecords:item/quality/raw_star_sand_joined"
+    },
+    {
+      "predicate": {
+        "dreamrecords:purity": 2
+      },
+      "model": "dreamrecords:item/quality/raw_star_sand_twin"
+    },
+    {
+      "predicate": {
+        "dreamrecords:purity": 3
+      },
+      "model": "dreamrecords:item/quality/raw_star_sand_star"
+    }
+  ]
+}

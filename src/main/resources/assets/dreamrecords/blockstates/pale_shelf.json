@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "ripe=true": {
+      "model": "dreamrecords:block/pale_shelf"
+    },
+    "ripe=false": {
+      "model": "dreamrecords:block/pale_shelf_young"
+    }
+  }
+}

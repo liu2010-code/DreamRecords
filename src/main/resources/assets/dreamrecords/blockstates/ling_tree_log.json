@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "axis=y": { "model": "dreamrecords:block/ling_tree_log" },
+    "axis=z": { "model": "dreamrecords:block/ling_tree_log_horizontal", "x": 90 },
+    "axis=x": { "model": "dreamrecords:block/ling_tree_log_horizontal", "x": 90, "y": 90 }
+  }
+}

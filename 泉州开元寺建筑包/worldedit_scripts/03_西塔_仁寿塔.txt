@@ -1,0 +1,62 @@
+# 泉州开元寺 - 西塔(仁寿塔) WorldEdit 脚本
+# 与东塔对称,五层八角石塔
+
+# ========== 第一层塔基 ==========
+//cyl andesite 12 3
+//expand 0 3 0
+//set air
+//expand 0 -3 0
+//cyl polished_andesite 12 3 true
+
+# 第一层塔身
+//move 3 up
+//cyl polished_andesite 11 10
+//walls polished_andesite
+//replace polished_andesite chiseled_polished_blackstone
+
+# 第一层塔檐
+//move 10 up
+//cyl andesite_stairs 12 1
+//move 1 up
+//cyl andesite_stairs 13 1
+
+# ========== 第二层 ==========
+//move 2 up
+//cyl polished_andesite 9 8
+//walls chiseled_polished_blackstone
+
+# 窗户开口
+//cyl air 7 6
+//move 8 up
+//cyl andesite_stairs 10 1
+//move 1 up
+//cyl andesite_stairs 11 1
+
+# ========== 第三层 ==========
+//move 2 up
+//cyl polished_andesite 7 7
+//walls chiseled_polished_blackstone
+//move 7 up
+//cyl andesite_stairs 8 1
+//move 1 up
+//cyl andesite_stairs 9 1
+
+# ========== 第四层 ==========
+//move 2 up
+//cyl polished_andesite 6 6
+//walls chiseled_polished_blackstone
+//move 6 up
+//cyl andesite_stairs 7 1
+
+# ========== 第五层 ==========
+//move 2 up
+//cyl polished_andesite 5 5
+//walls chiseled_polished_blackstone
+//move 5 up
+//cyl andesite_stairs 6 1
+
+# ========== 塔刹 ==========
+//move 2 up
+//cyl iron_block 1 8
+//move 8 up
+//set lightning_rod

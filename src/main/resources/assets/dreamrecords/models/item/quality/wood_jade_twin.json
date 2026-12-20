@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "dreamrecords:item/wood_jade",
+    "layer1": "dreamrecords:item/quality/twin"
+  }
+}

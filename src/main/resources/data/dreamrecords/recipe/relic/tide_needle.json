@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "dreamrecords:raw_ling_stone"
+    },
+    {
+      "item": "minecraft:copper_ingot"
+    },
+    {
+      "item": "minecraft:iron_nugget"
+    }
+  ],
+  "result": {
+    "id": "dreamrecords:relic_vessel",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "relic": "dreamrecords:tide_needle"
+      },
+      "minecraft:custom_model_data": 1
+    }
+  }
+}

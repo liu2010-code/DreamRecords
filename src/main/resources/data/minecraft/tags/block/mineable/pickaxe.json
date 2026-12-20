@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "dreamrecords:raw_ling_stone",
+    "dreamrecords:ling_stone",
+    "dreamrecords:cloudstone_ore",
+    "dreamrecords:wood_jade_ore",
+    "dreamrecords:frost_marrow_ore",
+    "dreamrecords:ruin_iron_ore",
+    "dreamrecords:star_sand_ore",
+    "dreamrecords:abyss_core_ore",
+    "dreamrecords:ember_crystal_ore",
+    "dreamrecords:thunderstone_ore",
+    "dreamrecords:moon_jade_ore",
+    "dreamrecords:voidstone_ore",
+    "dreamrecords:stellar_iron_ore",
+    "dreamrecords:yin_stone_ore",
+    "dreamrecords:spirit_vein_core",
+    "dreamrecords:spirit_vein_trace"
+  ]
+}

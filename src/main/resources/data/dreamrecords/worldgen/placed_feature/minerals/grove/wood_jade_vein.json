@@ -1,0 +1,16 @@
+{
+  "feature": "dreamrecords:minerals/grove/wood_jade_vein",
+  "placement": [
+    {
+      "type": "minecraft:count",
+      "count": 4
+    },
+    {
+      "type": "minecraft:rarity_filter",
+      "chance": 1
+    },
+    {
+      "type": "minecraft:in_square"
+    }
+  ]
+}

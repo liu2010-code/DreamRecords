@@ -1,0 +1,12 @@
+{
+  "type": "dreamrecords:quality_blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "dreamrecords:raw_abyss_core"
+  },
+  "result": {
+    "id": "dreamrecords:abyss_core"
+  },
+  "experience": 0.7,
+  "cookingtime": 100
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "dreamrecords:block/quality/frost_marrow_ore_joined"
+  }
+}

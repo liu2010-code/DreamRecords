@@ -1,0 +1,25 @@
+{
+  "type": "dreamrecords:quality_crafting",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "dreamrecords:raw_ling_stone"
+    },
+    {
+      "item": "dreamrecords:thunderstone"
+    },
+    {
+      "item": "minecraft:feather"
+    }
+  ],
+  "result": {
+    "id": "dreamrecords:relic_vessel",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "relic": "dreamrecords:storm_fan"
+      },
+      "minecraft:custom_model_data": 5
+    }
+  }
+}

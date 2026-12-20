@@ -1,0 +1,23 @@
+{
+  "rank": "spirit_transformation_early",
+  "category": "support",
+  "quality": "epic",
+  "skill": "dawn",
+  "power": 9,
+  "qi": 26,
+  "cooldown": 300,
+  "durability": 48,
+  "passive": "toughness",
+  "bonus": 2,
+  "links": [
+    {
+      "with": "dreamrecords:star_lance",
+      "qi_discount": 5,
+      "power_bonus": 3
+    }
+  ],
+  "icon": "dreamrecords:textures/item/expeditions/armillary_sphere.png",
+  "model": 8,
+  "particle": "dreamrecords:relic_sun_dial",
+  "sound": "dreamrecords:relic_sun_dial"
+}

@@ -1,0 +1,12 @@
+{
+  "type": "dreamrecords:quality_blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "dreamrecords:raw_wood_jade"
+  },
+  "result": {
+    "id": "dreamrecords:wood_jade"
+  },
+  "experience": 0.7,
+  "cookingtime": 100
+}

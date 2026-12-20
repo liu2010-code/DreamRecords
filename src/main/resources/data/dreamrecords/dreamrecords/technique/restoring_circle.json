@@ -1,0 +1,19 @@
+{
+  "category": "array",
+  "quality": "rare",
+  "rank": "qi_condensation_late",
+  "qi": 16,
+  "cooldown_ticks": 300,
+  "effect": "sanctuary",
+  "power": 2,
+  "duration_ticks": 100,
+  "icon": "dreamrecords:textures/gui/technique/restoring_circle.png",
+  "book_model": 5,
+  "links": [
+    {
+      "with": "dreamrecords:jade_breath",
+      "qi_discount": 3,
+      "power_bonus": 0
+    }
+  ]
+}

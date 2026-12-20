@@ -1,0 +1,11 @@
+allprojects {
+    layout.buildDirectory.set(file('build/spirit-veins/gradle'))
+    afterEvaluate {
+        sourceSets.main.java.srcDir('tools/spirit-vein-qa/java')
+        neoForge.runs.server {
+            gameDirectory = file(providers.gradleProperty('surveyDir').get())
+            jvmArgument '-Xmx2200m'
+            jvmArgument '-XX:ActiveProcessorCount=4'
+        }
+    }
+}

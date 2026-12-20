@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "dreamrecords:star_sand"
+    },
+    {
+      "item": "dreamrecords:star_sand"
+    },
+    {
+      "item": "dreamrecords:stellar_iron"
+    },
+    {
+      "item": "dreamrecords:moon_jade"
+    }
+  ],
+  "result": {
+    "id": "dreamrecords:sidereal_seal"
+  }
+}

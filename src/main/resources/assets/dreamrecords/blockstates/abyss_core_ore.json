@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "purity=0": {
+      "model": "dreamrecords:block/abyss_core_ore"
+    },
+    "purity=1": {
+      "model": "dreamrecords:block/quality/abyss_core_ore_joined"
+    },
+    "purity=2": {
+      "model": "dreamrecords:block/quality/abyss_core_ore_twin"
+    },
+    "purity=3": {
+      "model": "dreamrecords:block/quality/abyss_core_ore_star"
+    }
+  }
+}

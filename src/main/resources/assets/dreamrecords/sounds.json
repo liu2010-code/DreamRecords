@@ -1,0 +1,44 @@
+{
+  "relic_tide_needle": {
+    "subtitle": "relic.sound.tide_needle",
+    "sounds": [
+      "dreamrecords:relic/tide_needle"
+    ]
+  },
+  "relic_tortoise_mirror": {
+    "subtitle": "relic.sound.tortoise_mirror",
+    "sounds": [
+      "dreamrecords:relic/tortoise_mirror"
+    ]
+  },
+  "relic_lotus_lamp": {
+    "subtitle": "relic.sound.lotus_lamp",
+    "sounds": [
+      "dreamrecords:relic/lotus_lamp"
+    ]
+  },
+  "relic_tide_bell": {
+    "subtitle": "relic.sound.tide_bell",
+    "sounds": [
+      "dreamrecords:relic/tide_bell"
+    ]
+  },
+  "relic_storm_fan": {
+    "subtitle": "relic.sound.storm_fan",
+    "sounds": [
+      "dreamrecords:relic/storm_fan"
+    ]
+  },
+  "relic_sun_dial": {
+    "subtitle": "relic.sound.sun_dial",
+    "sounds": [
+      "dreamrecords:relic/sun_dial"
+    ]
+  },
+  "relic_crane_crown": {
+    "subtitle": "relic.sound.crane_crown",
+    "sounds": [
+      "dreamrecords:relic/crane_crown"
+    ]
+  }
+}

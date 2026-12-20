@@ -1,0 +1,25 @@
+{
+  "type": "dreamrecords:quality_crafting",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "dreamrecords:raw_ling_stone"
+    },
+    {
+      "item": "dreamrecords:moon_jade"
+    },
+    {
+      "item": "minecraft:bell"
+    }
+  ],
+  "result": {
+    "id": "dreamrecords:relic_vessel",
+    "count": 1,
+    "components": {
+      "minecraft:custom_data": {
+        "relic": "dreamrecords:tide_bell"
+      },
+      "minecraft:custom_model_data": 4
+    }
+  }
+}

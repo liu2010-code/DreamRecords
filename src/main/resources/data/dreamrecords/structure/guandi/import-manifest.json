@@ -1,0 +1,28 @@
+{
+  "source": "model",
+  "source_grid_sha256": "b62d092989aa0fbc2a40161d899dacfe6507d66e90a4f1f900e7b8e86436f157",
+  "source_palette_sha256": "9a110d791b88b5947df989c1cc2eae40123fcb41649b409561ca06fdf5ebe658",
+  "source_size": [
+    288,
+    96,
+    304
+  ],
+  "crop_origin": [
+    8,
+    0,
+    15
+  ],
+  "size": [
+    272,
+    74,
+    272
+  ],
+  "tiles": 81,
+  "blocks": 443827,
+  "trimmed_peripheral_leaves": 349,
+  "data_version": 3955,
+  "signs": 7,
+  "material_compatibility": {
+    "minecraft:andesite": "minecraft:polished_andesite"
+  }
+}

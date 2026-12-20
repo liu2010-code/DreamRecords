@@ -1,0 +1,12 @@
+{
+  "category": "array",
+  "quality": "rare",
+  "rank": "infant_transformation_late",
+  "qi": 34,
+  "cooldown_ticks": 320,
+  "effect": "sanctuary",
+  "power": 10,
+  "duration_ticks": 200,
+  "icon": "dreamrecords:textures/gui/technique/restoring_circle.png",
+  "book_model": 5
+}

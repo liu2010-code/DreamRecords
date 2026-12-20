@@ -1,0 +1,12 @@
+{
+  "type": "dreamrecords:quality_blasting",
+  "category": "misc",
+  "ingredient": {
+    "item": "dreamrecords:raw_ember_crystal"
+  },
+  "result": {
+    "id": "dreamrecords:ember_crystal"
+  },
+  "experience": 0.7,
+  "cookingtime": 100
+}

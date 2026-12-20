@@ -1,0 +1,155 @@
+# 泉州开元寺 - 外围墙与山门
+
+# ========== 外围墙 ==========
+# 东墙
+//pos1 50,70,-80
+//pos2 52,75,-80
+//line red_nether_brick_wall
+
+//pos1 52,70,-80
+//pos2 52,75,55
+//line red_nether_brick_wall
+
+# 南墙 (保留山门入口)
+//pos1 -50,70,-82
+//pos2 -15,75,-82
+//line red_nether_brick_wall
+
+//pos1 15,70,-82
+//pos2 50,75,-82
+//line red_nether_brick_wall
+
+# 西墙
+//pos1 -52,70,-80
+//pos2 -52,75,55
+//line red_nether_brick_wall
+
+# 北墙
+//pos1 -52,70,55
+//pos2 52,75,55
+//line red_nether_brick_wall
+
+# ========== 山门 (正南入口) ==========
+# 山门基座
+//pos1 -15,70,-85
+//pos2 15,72,-80
+//set red_sandstone
+
+# 山门立柱 (4根)
+//pos1 -12,73,-84
+//cyl stripped_dark_oak_log 1 8
+
+//pos1 -4,73,-84
+//cyl stripped_dark_oak_log 1 8
+
+//pos1 4,73,-84
+//cyl stripped_dark_oak_log 1 8
+
+//pos1 12,73,-84
+//cyl stripped_dark_oak_log 1 8
+
+# 山门额坊 (横梁)
+//pos1 -13,80,-84
+//pos2 13,81,-82
+//set dark_oak_planks
+
+# 山门匾额
+//pos1 -6,79,-83
+//pos2 6,79,-83
+//set dark_oak_hanging_sign[text='开元禅寺']
+
+# 山门屋顶
+//pos1 -16,82,-86
+//pos2 16,82,-80
+//set brick_stairs[facing=south]
+
+//pos1 -17,83,-87
+//pos2 17,83,-79
+//set brick_stairs
+
+//pos1 -18,84,-88
+//pos2 18,84,-78
+//set brick_stairs
+
+# 屋脊
+//pos1 -18,85,-88
+//pos2 18,85,-78
+//set brick_slab[type=top]
+
+# 屋脊装饰 (龙头)
+//pos1 -18,86,-88
+//set end_rod[facing=up]
+
+//pos1 18,86,-88
+//set end_rod[facing=up]
+
+# ========== 钟楼 (东北角) ==========
+//pos1 45,70,45
+//pos2 50,70,50
+//set red_nether_bricks
+
+# 钟楼立柱
+//pos1 46,71,46
+//cyl dark_oak_log 0.8 10
+
+//pos1 46,71,49
+//cyl dark_oak_log 0.8 10
+
+//pos1 49,71,46
+//cyl dark_oak_log 0.8 10
+
+//pos1 49,71,49
+//cyl dark_oak_log 0.8 10
+
+# 钟楼屋顶
+//pos1 44,81,44
+//pos2 51,81,51
+//set dark_oak_stairs
+
+//pos1 45,82,45
+//pos2 50,82,50
+//set brick_stairs
+
+# 大钟
+//pos1 47,76,47
+//set bell[attachment=ceiling]
+
+# ========== 鼓楼 (西北角,镜像对称) ==========
+//pos1 -50,70,45
+//pos2 -45,70,50
+//set red_nether_bricks
+
+# 鼓楼立柱
+//pos1 -49,71,46
+//cyl dark_oak_log 0.8 10
+
+//pos1 -49,71,49
+//cyl dark_oak_log 0.8 10
+
+//pos1 -46,71,46
+//cyl dark_oak_log 0.8 10
+
+//pos1 -46,71,49
+//cyl dark_oak_log 0.8 10
+
+# 鼓楼屋顶
+//pos1 -51,81,44
+//pos2 -44,81,51
+//set dark_oak_stairs
+
+//pos1 -50,82,45
+//pos2 -45,82,50
+//set brick_stairs
+
+# 大鼓
+//pos1 -47,76,47
+//set barrel[facing=up]
+
+# ========== 照壁 (山门外) ==========
+//pos1 -10,70,-95
+//pos2 10,78,-94
+//set chiseled_red_sandstone
+
+# 照壁装饰文字
+//pos1 0,75,-94
+//set dark_oak_wall_sign[text1='紫云开元寺',text2='海滨邹鲁']

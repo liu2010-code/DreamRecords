@@ -1,0 +1,88 @@
+{
+  "variants": {
+    "element=neutral,grade=common": {
+      "model": "dreamrecords:block/spirit_vein/neutral_common"
+    },
+    "element=neutral,grade=medium": {
+      "model": "dreamrecords:block/spirit_vein/neutral_medium"
+    },
+    "element=neutral,grade=large": {
+      "model": "dreamrecords:block/spirit_vein/neutral_large"
+    },
+    "element=neutral,grade=supreme": {
+      "model": "dreamrecords:block/spirit_vein/neutral_supreme"
+    },
+    "element=wood,grade=common": {
+      "model": "dreamrecords:block/spirit_vein/wood_common"
+    },
+    "element=wood,grade=medium": {
+      "model": "dreamrecords:block/spirit_vein/wood_medium"
+    },
+    "element=wood,grade=large": {
+      "model": "dreamrecords:block/spirit_vein/wood_large"
+    },
+    "element=wood,grade=supreme": {
+      "model": "dreamrecords:block/spirit_vein/wood_supreme"
+    },
+    "element=cold,grade=common": {
+      "model": "dreamrecords:block/spirit_vein/cold_common"
+    },
+    "element=cold,grade=medium": {
+      "model": "dreamrecords:block/spirit_vein/cold_medium"
+    },
+    "element=cold,grade=large": {
+      "model": "dreamrecords:block/spirit_vein/cold_large"
+    },
+    "element=cold,grade=supreme": {
+      "model": "dreamrecords:block/spirit_vein/cold_supreme"
+    },
+    "element=fire,grade=common": {
+      "model": "dreamrecords:block/spirit_vein/fire_common"
+    },
+    "element=fire,grade=medium": {
+      "model": "dreamrecords:block/spirit_vein/fire_medium"
+    },
+    "element=fire,grade=large": {
+      "model": "dreamrecords:block/spirit_vein/fire_large"
+    },
+    "element=fire,grade=supreme": {
+      "model": "dreamrecords:block/spirit_vein/fire_supreme"
+    },
+    "element=lightning,grade=common": {
+      "model": "dreamrecords:block/spirit_vein/lightning_common"
+    },
+    "element=lightning,grade=medium": {
+      "model": "dreamrecords:block/spirit_vein/lightning_medium"
+    },
+    "element=lightning,grade=large": {
+      "model": "dreamrecords:block/spirit_vein/lightning_large"
+    },
+    "element=lightning,grade=supreme": {
+      "model": "dreamrecords:block/spirit_vein/lightning_supreme"
+    },
+    "element=stellar,grade=common": {
+      "model": "dreamrecords:block/spirit_vein/stellar_common"
+    },
+    "element=stellar,grade=medium": {
+      "model": "dreamrecords:block/spirit_vein/stellar_medium"
+    },
+    "element=stellar,grade=large": {
+      "model": "dreamrecords:block/spirit_vein/stellar_large"
+    },
+    "element=stellar,grade=supreme": {
+      "model": "dreamrecords:block/spirit_vein/stellar_supreme"
+    },
+    "element=chaos,grade=common": {
+      "model": "dreamrecords:block/spirit_vein/chaos_common"
+    },
+    "element=chaos,grade=medium": {
+      "model": "dreamrecords:block/spirit_vein/chaos_medium"
+    },
+    "element=chaos,grade=large": {
+      "model": "dreamrecords:block/spirit_vein/chaos_large"
+    },
+    "element=chaos,grade=supreme": {
+      "model": "dreamrecords:block/spirit_vein/chaos_supreme"
+    }
+  }
+}

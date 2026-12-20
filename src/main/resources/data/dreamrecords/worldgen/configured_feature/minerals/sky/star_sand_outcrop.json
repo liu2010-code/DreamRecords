@@ -1,0 +1,18 @@
+{
+  "type": "dreamrecords:dream_deposit",
+  "config": {
+    "shape": "outcrop",
+    "biomes": "dreamrecords:minerals/sky",
+    "hosts": "dreamrecords:minerals/sky/surface",
+    "ore": {
+      "Name": "dreamrecords:star_sand_ore"
+    },
+    "lining": {
+      "Name": "minecraft:calcite"
+    },
+    "min_y": 200,
+    "max_y": 266,
+    "size": 6,
+    "radius": 3
+  }
+}

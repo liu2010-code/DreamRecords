@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "purity=0": {
+      "model": "dreamrecords:block/wood_jade_ore"
+    },
+    "purity=1": {
+      "model": "dreamrecords:block/quality/wood_jade_ore_joined"
+    },
+    "purity=2": {
+      "model": "dreamrecords:block/quality/wood_jade_ore_twin"
+    },
+    "purity=3": {
+      "model": "dreamrecords:block/quality/wood_jade_ore_star"
+    }
+  }
+}

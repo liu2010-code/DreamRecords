@@ -1,0 +1,38 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "minecraft:item/book"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 1
+      },
+      "model": "dreamrecords:item/technique/jade_breath"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 2
+      },
+      "model": "dreamrecords:item/technique/thunder_finger"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 3
+      },
+      "model": "dreamrecords:item/technique/iron_frame"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 4
+      },
+      "model": "dreamrecords:item/technique/wind_step"
+    },
+    {
+      "predicate": {
+        "custom_model_data": 5
+      },
+      "model": "dreamrecords:item/technique/restoring_circle"
+    }
+  ]
+}

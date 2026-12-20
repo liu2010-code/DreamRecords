@@ -1,0 +1,23 @@
+{
+  "parent": "dreamrecords:block/thunderstone_ore",
+  "overrides": [
+    {
+      "predicate": {
+        "dreamrecords:purity": 1
+      },
+      "model": "dreamrecords:block/quality/thunderstone_ore_joined"
+    },
+    {
+      "predicate": {
+        "dreamrecords:purity": 2
+      },
+      "model": "dreamrecords:block/quality/thunderstone_ore_twin"
+    },
+    {
+      "predicate": {
+        "dreamrecords:purity": 3
+      },
+      "model": "dreamrecords:block/quality/thunderstone_ore_star"
+    }
+  ]
+}

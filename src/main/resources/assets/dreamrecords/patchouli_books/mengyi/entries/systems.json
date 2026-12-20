@@ -1,0 +1,12 @@
+{
+  "name": "功法、法宝与矿石",
+  "icon": "dreamrecords:spatial_spirit_stone",
+  "category": "dreamrecords:systems",
+  "pages": [
+    {"type":"patchouli:text","text":"功法通过功法手册学习，在问道录中查看修为、灵气和已学招式。法宝装入本命法宝界面后积累灵性，主动技能按说明施放。储物戒指提供独立的戒中空间。"},
+    {"type":"patchouli:text","text":"灵树木材可制作基础工具和建筑件。空间灵石用于罗盘跃迁。云髓石、月魄玉、星砂、天外陨铁、雷纹石、阴纹石、虚空石等矿石可通过挖掘、熔炼或爆炼获得，品质会影响炼制结果。"},
+    {"type":"patchouli:crafting","recipe":"dreamrecords:bafang_cloud_compass","text":"八方云界盘"},
+    {"type":"patchouli:crafting","recipe":"dreamrecords:spatial_spirit_stone","text":"空间灵石"},
+    {"type":"patchouli:text","text":"其余本模组物品的配方与获得方式可在配方书中按“梦录”分类查看。遗迹奖励、宗门委托、探险据点和器灵掉落也会解锁新的配方线索。"}
+  ]
+}

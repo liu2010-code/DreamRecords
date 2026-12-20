@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "ripe=true": {
+      "model": "dreamrecords:block/star_sedge"
+    },
+    "ripe=false": {
+      "model": "dreamrecords:block/star_sedge_young"
+    }
+  }
+}

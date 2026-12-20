@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "dreamrecords:item/yin_stone",
+    "layer1": "dreamrecords:item/quality/joined"
+  }
+}

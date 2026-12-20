@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "element=neutral": {
+      "model": "dreamrecords:block/spirit_vein/neutral_trace"
+    },
+    "element=wood": {
+      "model": "dreamrecords:block/spirit_vein/wood_trace"
+    },
+    "element=cold": {
+      "model": "dreamrecords:block/spirit_vein/cold_trace"
+    },
+    "element=fire": {
+      "model": "dreamrecords:block/spirit_vein/fire_trace"
+    },
+    "element=lightning": {
+      "model": "dreamrecords:block/spirit_vein/lightning_trace"
+    },
+    "element=stellar": {
+      "model": "dreamrecords:block/spirit_vein/stellar_trace"
+    },
+    "element=chaos": {
+      "model": "dreamrecords:block/spirit_vein/chaos_trace"
+    }
+  }
+}

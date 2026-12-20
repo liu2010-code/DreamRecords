@@ -1,0 +1,10 @@
+{
+  "replace": false,
+  "values": [
+    "dreamrecords:ling_stone",
+    "minecraft:deepslate",
+    "minecraft:blue_ice",
+    "minecraft:packed_ice",
+    "minecraft:stone"
+  ]
+}

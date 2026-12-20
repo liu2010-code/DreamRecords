@@ -1,0 +1,76 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "dreamrecords:item/qinglong_yanyuedao"
+  },
+  "display": {
+    "thirdperson_righthand": {
+      "rotation": [
+        -82,
+        0,
+        34
+      ],
+      "translation": [
+        -1.4,
+        -0.66,
+        4.98
+      ],
+      "scale": [
+        2.25,
+        2.25,
+        0.8
+      ]
+    },
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        -35,
+        10
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.7
+      ]
+    },
+    "thirdperson_lefthand": {
+      "rotation": [
+        -82,
+        180,
+        -34
+      ],
+      "translation": [
+        -1.4,
+        -0.66,
+        4.98
+      ],
+      "scale": [
+        2.25,
+        2.25,
+        0.8
+      ]
+    },
+    "firstperson_lefthand": {
+      "rotation": [
+        0,
+        145,
+        -10
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.95,
+        0.95,
+        0.7
+      ]
+    }
+  }
+}

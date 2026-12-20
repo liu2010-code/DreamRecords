@@ -1,0 +1,57 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "dreamrecords:item/bafang_cloud_compass",
+    "layer1": "dreamrecords:item/bafang_cloud_compass_heart"
+  },
+  "overrides": [
+    {
+      "predicate": {
+        "dreamrecords:cloud_bearing": 0.125
+      },
+      "model": "dreamrecords:item/bafang_cloud_compass_needle_0"
+    },
+    {
+      "predicate": {
+        "dreamrecords:cloud_bearing": 0.25
+      },
+      "model": "dreamrecords:item/bafang_cloud_compass_needle_1"
+    },
+    {
+      "predicate": {
+        "dreamrecords:cloud_bearing": 0.375
+      },
+      "model": "dreamrecords:item/bafang_cloud_compass_needle_2"
+    },
+    {
+      "predicate": {
+        "dreamrecords:cloud_bearing": 0.5
+      },
+      "model": "dreamrecords:item/bafang_cloud_compass_needle_3"
+    },
+    {
+      "predicate": {
+        "dreamrecords:cloud_bearing": 0.625
+      },
+      "model": "dreamrecords:item/bafang_cloud_compass_needle_4"
+    },
+    {
+      "predicate": {
+        "dreamrecords:cloud_bearing": 0.75
+      },
+      "model": "dreamrecords:item/bafang_cloud_compass_needle_5"
+    },
+    {
+      "predicate": {
+        "dreamrecords:cloud_bearing": 0.875
+      },
+      "model": "dreamrecords:item/bafang_cloud_compass_needle_6"
+    },
+    {
+      "predicate": {
+        "dreamrecords:cloud_bearing": 1.0
+      },
+      "model": "dreamrecords:item/bafang_cloud_compass_needle_7"
+    }
+  ]
+}

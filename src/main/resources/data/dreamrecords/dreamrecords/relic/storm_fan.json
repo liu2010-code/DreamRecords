@@ -1,0 +1,23 @@
+{
+  "rank": "spirit_transformation_early",
+  "category": "attack",
+  "quality": "epic",
+  "skill": "storm",
+  "power": 12,
+  "qi": 22,
+  "cooldown": 160,
+  "durability": 44,
+  "passive": "attack_speed",
+  "bonus": 0.5,
+  "links": [
+    {
+      "with": "dreamrecords:thunder_finger",
+      "qi_discount": 5,
+      "power_bonus": 4
+    }
+  ],
+  "icon": "dreamrecords:textures/item/relic/storm_fan.png",
+  "model": 5,
+  "particle": "dreamrecords:relic_storm_fan",
+  "sound": "dreamrecords:relic_storm_fan"
+}

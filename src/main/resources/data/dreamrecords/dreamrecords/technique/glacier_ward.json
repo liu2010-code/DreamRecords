@@ -1,0 +1,12 @@
+{
+  "category": "body",
+  "quality": "rare",
+  "rank": "golden_core_early",
+  "qi": 18,
+  "cooldown_ticks": 360,
+  "effect": "guard",
+  "power": 8,
+  "duration_ticks": 220,
+  "icon": "dreamrecords:textures/gui/technique/iron_frame.png",
+  "book_model": 3
+}

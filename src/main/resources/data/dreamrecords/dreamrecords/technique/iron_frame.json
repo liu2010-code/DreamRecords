@@ -1,0 +1,12 @@
+{
+  "category": "body",
+  "quality": "common",
+  "rank": "qi_condensation_early",
+  "qi": 7,
+  "cooldown_ticks": 200,
+  "effect": "guard",
+  "power": 3,
+  "duration_ticks": 90,
+  "icon": "dreamrecords:textures/gui/technique/iron_frame.png",
+  "book_model": 3
+}

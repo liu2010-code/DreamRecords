@@ -1,0 +1,13 @@
+{
+  "variants": {
+    "type=bottom": {
+      "model": "dreamrecords:block/ling_tree_slab"
+    },
+    "type=double": {
+      "model": "dreamrecords:block/ling_tree_planks"
+    },
+    "type=top": {
+      "model": "dreamrecords:block/ling_tree_slab_top"
+    }
+  }
+}

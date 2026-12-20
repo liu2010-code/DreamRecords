@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "dreamrecords:item/cloudstone",
+    "layer1": "dreamrecords:item/quality/star"
+  }
+}

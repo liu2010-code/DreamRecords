@@ -1,0 +1,12 @@
+allprojects {
+    layout.buildDirectory.set(file('build/vein-play/gradle'))
+    afterEvaluate {
+        sourceSets.main.java.srcDir('tools/vein-play-qa/java')
+        neoForge.runs.server {
+            gameDirectory = file(providers.gradleProperty('surveyDir').get())
+            jvmArgument '-Xmx2200m'
+            jvmArgument '-XX:ActiveProcessorCount=4'
+        }
+    }
+}
+

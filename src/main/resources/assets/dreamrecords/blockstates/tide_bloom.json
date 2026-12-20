@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "ripe=true": {
+      "model": "dreamrecords:block/tide_bloom"
+    },
+    "ripe=false": {
+      "model": "dreamrecords:block/tide_bloom_young"
+    }
+  }
+}

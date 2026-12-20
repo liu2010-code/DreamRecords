@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "dreamrecords:ling_stone",
+    "minecraft:deepslate",
+    "minecraft:blackstone",
+    "minecraft:basalt"
+  ]
+}

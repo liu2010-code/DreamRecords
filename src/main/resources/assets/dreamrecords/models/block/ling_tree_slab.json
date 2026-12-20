@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/slab",
+  "textures": {
+    "bottom": "dreamrecords:block/ling_tree_planks",
+    "side": "dreamrecords:block/ling_tree_planks",
+    "top": "dreamrecords:block/ling_tree_planks"
+  }
+}

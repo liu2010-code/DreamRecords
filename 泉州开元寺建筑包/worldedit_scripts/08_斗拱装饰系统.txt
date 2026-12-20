@@ -1,0 +1,206 @@
+# 泉州开元寺 - 斗拱与装饰细节
+# 使用较小方块模拟传统斗拱结构
+
+# ========== 大雄宝殿斗拱 (檐下装饰) ==========
+# 前檐斗拱 (每根立柱顶部)
+//pos1 -24,82,-12
+//cyl dark_oak_stairs[facing=north] 1 1
+//move 0 1 0
+//cyl dark_oak_slab[type=top] 1.5 1
+//move 0 1 0
+//cyl dark_oak_stairs[facing=south] 1 1
+
+# 沿前檐复制斗拱 (每隔6格)
+//move 6 0 0
+//paste -a
+//move 6 0 0
+//paste -a
+//move 6 0 0
+//paste -a
+//move 6 0 0
+//paste -a
+//move 6 0 0
+//paste -a
+//move 6 0 0
+//paste -a
+//move 6 0 0
+//paste -a
+
+# 侧檐斗拱 (东侧)
+//pos1 25,82,-10
+//cyl dark_oak_stairs[facing=east] 1 1
+//move 0 1 0
+//cyl dark_oak_slab 1.5 1
+//move 0 1 0
+//cyl dark_oak_stairs[facing=west] 1 1
+
+//move 0 0 5
+//paste -a
+//move 0 0 5
+//paste -a
+//move 0 0 5
+//paste -a
+//move 0 0 5
+//paste -a
+//move 0 0 5
+//paste -a
+//move 0 0 5
+//paste -a
+
+# 西侧斗拱 (镜像)
+//pos1 -25,82,-10
+//cyl dark_oak_stairs[facing=west] 1 1
+//move 0 1 0
+//cyl dark_oak_slab 1.5 1
+//move 0 1 0
+//cyl dark_oak_stairs[facing=east] 1 1
+
+//move 0 0 5
+//paste -a
+//move 0 0 5
+//paste -a
+//move 0 0 5
+//paste -a
+//move 0 0 5
+//paste -a
+//move 0 0 5
+//paste -a
+//move 0 0 5
+//paste -a
+
+# ========== 屋脊装饰 ==========
+# 正脊 (中央龙头)
+//pos1 0,90,-12
+//set end_rod[facing=up]
+//move 0 1 0
+//set dragon_head[facing=north]
+
+# 正脊两端 (鸱吻)
+//pos1 -25,90,-12
+//set end_rod[facing=up]
+//move 0 1 0
+//set dragon_head[facing=west]
+
+//pos1 25,90,-12
+//set end_rod[facing=up]
+//move 0 1 0
+//set dragon_head[facing=east]
+
+# 垂脊装饰 (四角)
+//pos1 -25,88,20
+//set end_rod[facing=up]
+//move 0 1 0
+//set player_head[facing=south]
+
+//pos1 25,88,20
+//set end_rod[facing=up]
+//move 0 1 0
+//set player_head[facing=south]
+
+//pos1 -25,88,-12
+//set end_rod[facing=up]
+//move 0 1 0
+//set player_head[facing=north]
+
+//pos1 25,88,-12
+//set end_rod[facing=up]
+//move 0 1 0
+//set player_head[facing=north]
+
+# ========== 彩画装饰 (檐下横梁) ==========
+# 使用彩色混凝土模拟彩画
+//pos1 -24,81,-11
+//pos2 24,81,-11
+//set cyan_concrete
+
+//pos1 -23,81,-11
+//pos2 -22,81,-11
+//set red_concrete
+
+//pos1 0,81,-11
+//pos2 1,81,-11
+//set red_concrete
+
+//pos1 22,81,-11
+//pos2 23,81,-11
+//set red_concrete
+
+# 金色装饰线条
+//pos1 -20,81,-11
+//set gold_block
+//pos1 20,81,-11
+//set gold_block
+
+# ========== 塔檐雕刻细节 ==========
+# 东塔第一层檐下雕刻
+//pos1 40,84,0
+//cyl chiseled_stone_bricks 13 1
+
+# 雕刻图案 (使用不同材质间隔)
+//cyl smooth_stone 12 1
+//replace smooth_stone[facing=north] polished_andesite
+//replace smooth_stone[facing=south] polished_andesite
+//replace smooth_stone[facing=east] polished_andesite
+//replace smooth_stone[facing=west] polished_andesite
+
+# 塔檐转角装饰
+//pos1 52,84,12
+//set end_rod[facing=east]
+
+//pos1 52,84,-12
+//set end_rod[facing=east]
+
+//pos1 28,84,12
+//set end_rod[facing=west]
+
+//pos1 28,84,-12
+//set end_rod[facing=west]
+
+# 西塔对称装饰
+//pos1 -40,84,0
+//cyl chiseled_polished_blackstone 13 1
+//cyl polished_blackstone 12 1
+
+//pos1 -52,84,12
+//set end_rod[facing=west]
+
+//pos1 -52,84,-12
+//set end_rod[facing=west]
+
+//pos1 -28,84,12
+//set end_rod[facing=east]
+
+//pos1 -28,84,-12
+//set end_rod[facing=east]
+
+# ========== 门窗雕花 ==========
+# 大雄宝殿主门雕花框
+//pos1 -3,73,-26
+//pos2 3,80,-26
+//walls dark_oak_fence
+
+# 门楣匾额
+//pos1 -5,80,-25
+//pos2 5,81,-25
+//set dark_oak_planks
+
+//pos1 0,80,-25
+//set dark_oak_wall_sign[text1='大雄宝殿',text2='佛光普照']
+
+# 窗格装饰 (镂空花窗)
+//pos1 -15,78,-26
+//pos2 -10,79,-26
+//set orange_stained_glass_pane
+
+//pos1 10,78,-26
+//pos2 15,79,-26
+//set orange_stained_glass_pane
+
+# ========== 天花藻井 (室内顶部装饰) ==========
+# 大殿正中藻井
+//pos1 0,86,5
+//cyl dark_oak_planks 3 1
+//move 0 -1 0
+//cyl gold_block 2 1
+//move 0 -1 0
+//cyl glowstone 1 1

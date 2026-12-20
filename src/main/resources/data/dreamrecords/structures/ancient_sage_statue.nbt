@@ -1,0 +1,16 @@
+{
+  "DataVersion": 3465,
+  "size": [11, 14, 11],
+  "palette": [
+    {"Name": "minecraft:stone"},
+    {"Name": "minecraft:andesite"},
+    {"Name": "minecraft:mossy_cobblestone"},
+    {"Name": "minecraft:air"},
+    {"Name": "minecraft:cobblestone_stairs", "Properties": {"facing": "north"}},
+    {"Name": "minecraft:cobblestone_stairs", "Properties": {"facing": "south"}},
+    {"Name": "minecraft:stone_bricks"},
+    {"Name": "minecraft:cracked_stone_bricks"},
+    {"Name": "minecraft:moss_carpet"}
+  ],
+  "blocks": []
+}

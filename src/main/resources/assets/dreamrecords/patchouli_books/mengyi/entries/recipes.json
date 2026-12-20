@@ -1,0 +1,336 @@
+{
+  "name": "配方与获得",
+  "icon": "minecraft:knowledge_book",
+  "category": "dreamrecords:recipes",
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "配方总表。以下页面对应本模组当前全部 65 个配方。矿石锭优先由对应矿石熔炼或爆炼获得，功法和封印通常来自遗迹、宗门委托或器灵奖励。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:bafang_cloud_compass",
+      "text": "bafang_cloud_compass"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:cosmos_ring",
+      "text": "cosmos_ring"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:crystal_smithing",
+      "text": "crystal_smithing"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:holding_ring",
+      "text": "holding_ring"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:jade_flying_sword",
+      "text": "jade_flying_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:jade_storage_ring",
+      "text": "jade_storage_ring"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_axe",
+      "text": "ling_tree_axe"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_door",
+      "text": "ling_tree_door"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_fence_gate",
+      "text": "ling_tree_fence_gate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_fence",
+      "text": "ling_tree_fence"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_hoe",
+      "text": "ling_tree_hoe"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_pickaxe",
+      "text": "ling_tree_pickaxe"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_planks",
+      "text": "ling_tree_planks"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_shovel",
+      "text": "ling_tree_shovel"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_slab",
+      "text": "ling_tree_slab"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_stairs",
+      "text": "ling_tree_stairs"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_stick",
+      "text": "ling_tree_stick"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_sword",
+      "text": "ling_tree_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_trapdoor",
+      "text": "ling_tree_trapdoor"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:spatial_spirit_stone",
+      "text": "spatial_spirit_stone"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:sumeru_ring",
+      "text": "sumeru_ring"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:void_storage_ring",
+      "text": "void_storage_ring"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/abyss_core_blasting",
+      "text": "minerals/abyss_core_blasting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/abyss_core_smelting",
+      "text": "minerals/abyss_core_smelting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/ascension_seal",
+      "text": "minerals/ascension_seal"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/cloudstep_manual",
+      "text": "minerals/cloudstep_manual"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/cloudstone_blasting",
+      "text": "minerals/cloudstone_blasting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/cloudstone_smelting",
+      "text": "minerals/cloudstone_smelting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/elixir_binder",
+      "text": "minerals/elixir_binder"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/ember_crystal_blasting",
+      "text": "minerals/ember_crystal_blasting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/ember_crystal_smelting",
+      "text": "minerals/ember_crystal_smelting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/frost_marrow_blasting",
+      "text": "minerals/frost_marrow_blasting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/frost_marrow_smelting",
+      "text": "minerals/frost_marrow_smelting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/herbal_binder",
+      "text": "minerals/herbal_binder"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/holdfast_ring",
+      "text": "minerals/holdfast_ring"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/moon_jade_blasting",
+      "text": "minerals/moon_jade_blasting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/moon_jade_smelting",
+      "text": "minerals/moon_jade_smelting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/ruin_iron_blasting",
+      "text": "minerals/ruin_iron_blasting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/ruin_iron_smelting",
+      "text": "minerals/ruin_iron_smelting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/sidereal_seal",
+      "text": "minerals/sidereal_seal"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/star_sand_blasting",
+      "text": "minerals/star_sand_blasting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/star_sand_smelting",
+      "text": "minerals/star_sand_smelting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/stellar_iron_blasting",
+      "text": "minerals/stellar_iron_blasting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/stellar_iron_smelting",
+      "text": "minerals/stellar_iron_smelting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/thunderstone_blasting",
+      "text": "minerals/thunderstone_blasting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/thunderstone_smelting",
+      "text": "minerals/thunderstone_smelting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/voidstone_blasting",
+      "text": "minerals/voidstone_blasting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/voidstone_smelting",
+      "text": "minerals/voidstone_smelting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/ward_array",
+      "text": "minerals/ward_array"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/wood_jade_blasting",
+      "text": "minerals/wood_jade_blasting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/wood_jade_smelting",
+      "text": "minerals/wood_jade_smelting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/yin_stone_blasting",
+      "text": "minerals/yin_stone_blasting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/yin_stone_smelting",
+      "text": "minerals/yin_stone_smelting"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:relic/crane_crown",
+      "text": "relic/crane_crown"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:relic/lotus_lamp",
+      "text": "relic/lotus_lamp"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:relic/storm_fan",
+      "text": "relic/storm_fan"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:relic/sun_dial",
+      "text": "relic/sun_dial"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:relic/tide_bell",
+      "text": "relic/tide_bell"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:relic/tide_needle",
+      "text": "relic/tide_needle"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:relic/tortoise_mirror",
+      "text": "relic/tortoise_mirror"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:technique/iron_frame",
+      "text": "technique/iron_frame"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:technique/jade_breath",
+      "text": "technique/jade_breath"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:technique/restoring_circle",
+      "text": "technique/restoring_circle"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:technique/thunder_finger",
+      "text": "technique/thunder_finger"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:technique/wind_step",
+      "text": "technique/wind_step"
+    }
+  ]
+}

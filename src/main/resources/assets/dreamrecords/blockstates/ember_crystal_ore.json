@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "purity=0": {
+      "model": "dreamrecords:block/ember_crystal_ore"
+    },
+    "purity=1": {
+      "model": "dreamrecords:block/quality/ember_crystal_ore_joined"
+    },
+    "purity=2": {
+      "model": "dreamrecords:block/quality/ember_crystal_ore_twin"
+    },
+    "purity=3": {
+      "model": "dreamrecords:block/quality/ember_crystal_ore_star"
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "dreamrecords:item/raw_voidstone",
+    "layer1": "dreamrecords:item/quality/twin"
+  }
+}
