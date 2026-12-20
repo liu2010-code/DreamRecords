@@ -68,7 +68,7 @@ public final class GuardDuty {
         tell(p, "补阵 · " + (d.getBoolean("repaired") ? "已交付" : inspected == 2 ? "主手持 2 枚玄阴石右击本坛磁石确认交付"
                 : "持阵盘依次检查东、西阵脚 " + inspected + "/2，下一处 " + marker(a, inspected == 0 ? 1 : 3).toShortString()));
         tell(p, "引渡 · " + (route == ROUTE.length ? "已交付" : route + "/3，持潮灯草潜行右击" + ROUTE[route].name
-                + "的深色橡木板 " + pier(route).toShortString() + "，末站消耗 1 株"));
+                + "的深色橡木木板 " + pier(route).toShortString() + "，末站消耗 1 株"));
         tell(p, "守潮 · " + (signal == SIGNALS.length ? "已见证" : signal + "/3，站在本坛磁石上持镇潮阵盘执行 /zhen guard，"
                 + "阵内每段 30 秒，持阵盘依次右击北、东、南阵脚。当前 " + d.getInt("ticks") / 20 + " 秒，下一处 "
                 + SIGNALS[signal] + " " + marker(a, signal).toShortString()));

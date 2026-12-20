@@ -225,11 +225,11 @@ public class AncientSageStatueFeature extends Feature<NoneFeatureConfiguration> 
                             for (int dz = -1; dz <= 1; dz++) {
                                 BlockPos nearPos = checkPos.offset(dx, 0, dz);
                                 if (!level.getBlockState(nearPos).isAir() && random.nextFloat() < 0.15f) {
-                                    // 20%概率替换为苔藓石
+                                    // 20%概率替换为苔石
                                     if (random.nextFloat() < 0.5f) {
                                         setBlock(level, nearPos, mossy);
                                     }
-                                    // 10%概率在顶部添加苔藓地毯
+                                    // 10%概率在顶部添加覆地苔藓
                                     if (random.nextFloat() < 0.3f && level.getBlockState(nearPos.above()).isAir()) {
                                         setBlock(level, nearPos.above(), carpet);
                                     }
