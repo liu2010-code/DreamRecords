@@ -1,8 +1,0 @@
-{
-  "name": "配方与获得",
-  "description": "查看本模组全部配方和获取线索。",
-  "icon": "minecraft:knowledge_book",
-  "entries": [
-    "dreamrecords:recipes"
-  ]
-}

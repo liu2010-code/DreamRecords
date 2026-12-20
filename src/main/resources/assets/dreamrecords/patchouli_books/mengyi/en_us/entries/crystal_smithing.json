@@ -1,0 +1,12 @@
+{
+  "name": "偃月刀与三种精华",
+  "icon": "dreamrecords:kaitian_axe",
+  "category": "dreamrecords:recipes",
+  "sortnum": 8,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "打开锻造台，模板槽留空。中格放青龙偃月刀，右格放一种精华。取出刀，再放回中格继续。$(br2)佛珠精华、火炬精华、头巾精华各注入一次，顺序不限。集齐三种后得到开天辟地斧。"
+    }
+  ]
+}

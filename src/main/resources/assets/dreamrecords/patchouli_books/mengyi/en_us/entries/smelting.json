@@ -1,0 +1,56 @@
+{
+  "name": "熔炉炼矿",
+  "icon": "minecraft:furnace",
+  "category": "dreamrecords:recipes",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:smelting",
+      "recipe": "dreamrecords:minerals/abyss_core_smelting"
+    },
+    {
+      "type": "patchouli:smelting",
+      "recipe": "dreamrecords:minerals/cloudstone_smelting"
+    },
+    {
+      "type": "patchouli:smelting",
+      "recipe": "dreamrecords:minerals/ember_crystal_smelting"
+    },
+    {
+      "type": "patchouli:smelting",
+      "recipe": "dreamrecords:minerals/frost_marrow_smelting"
+    },
+    {
+      "type": "patchouli:smelting",
+      "recipe": "dreamrecords:minerals/moon_jade_smelting"
+    },
+    {
+      "type": "patchouli:smelting",
+      "recipe": "dreamrecords:minerals/ruin_iron_smelting"
+    },
+    {
+      "type": "patchouli:smelting",
+      "recipe": "dreamrecords:minerals/star_sand_smelting"
+    },
+    {
+      "type": "patchouli:smelting",
+      "recipe": "dreamrecords:minerals/stellar_iron_smelting"
+    },
+    {
+      "type": "patchouli:smelting",
+      "recipe": "dreamrecords:minerals/thunderstone_smelting"
+    },
+    {
+      "type": "patchouli:smelting",
+      "recipe": "dreamrecords:minerals/voidstone_smelting"
+    },
+    {
+      "type": "patchouli:smelting",
+      "recipe": "dreamrecords:minerals/wood_jade_smelting"
+    },
+    {
+      "type": "patchouli:smelting",
+      "recipe": "dreamrecords:minerals/yin_stone_smelting"
+    }
+  ]
+}

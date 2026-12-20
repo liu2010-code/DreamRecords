@@ -1,0 +1,10 @@
+{
+  "name": "梦呓",
+  "landing_text": "《梦录》行旅手册$(br2)初来先读「初入刺桐」。尚无罗盘时，也能从任务簿问路。$(br2)查材料请翻「配方与获得」，赴约前先读「器灵试炼」。",
+  "version": 2,
+  "model": "dreamrecords:mengyi",
+  "book_texture": "patchouli:textures/gui/book_brown.png",
+  "show_progress": false,
+  "use_resource_pack": true,
+  "creative_tab": "dreamrecords:example_tab"
+}

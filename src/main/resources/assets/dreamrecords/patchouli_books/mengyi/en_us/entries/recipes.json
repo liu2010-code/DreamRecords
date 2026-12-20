@@ -1,0 +1,24 @@
+{
+  "name": "出行与收纳",
+  "icon": "minecraft:compass",
+  "category": "dreamrecords:recipes",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:bafang_cloud_compass"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:holding_ring"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:jade_flying_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:spatial_spirit_stone"
+    }
+  ]
+}

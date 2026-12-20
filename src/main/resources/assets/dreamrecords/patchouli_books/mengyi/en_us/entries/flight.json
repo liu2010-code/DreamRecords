@@ -1,0 +1,20 @@
+{
+  "name": "清源采石与御剑",
+  "icon": "dreamrecords:jade_flying_sword",
+  "category": "dreamrecords:systems",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "带钻石镐去清源山，沿山壁寻找灵石。敲下灵石即可收获灵石原石，先分出突破和法宝培养的用量，再做纳物戒与飞剑。$(br2)其他矿料可用熔炉或高炉处理。熔炼会保留品质，贵重矿料建议分开放。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:jade_flying_sword"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "筑基后，手持碧霄飞剑在空旷地面右键起飞。朝想去的方向看，遇山仰视升高。空中右键切换坐姿与站姿。$(br2)默认按 G 降落。元婴起按 V 突进，留意灵气与冷却。"
+    }
+  ]
+}

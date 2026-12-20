@@ -1,0 +1,24 @@
+{
+  "name": "法宝与储物戒",
+  "icon": "dreamrecords:holding_ring",
+  "category": "dreamrecords:systems",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "手持法宝右键绑定，默认 J 打开法宝图鉴。在控制设置中为「催动本命法宝」绑定按键。初次使用先在空地测试范围，再进战场。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "培养消耗一块灵石原石，增加四点培养。耐久不足时，留一块原石修复。每阶满五级且境界达标后再进阶。$(br2)想强化培养，副手持赤炎晶，按住 Shift 点击培养，另需六点灵气。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "四枚铜锭和一块灵石原石可做纳物戒。手持右键打开，整理后关闭再换手。升级时到锻造台，按图摆放模板、旧戒和升级材料。留舱戒是剧情道具，取线请看「翻牌入梦」。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:holding_ring"
+    }
+  ]
+}

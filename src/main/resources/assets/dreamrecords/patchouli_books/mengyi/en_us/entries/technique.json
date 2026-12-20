@@ -1,0 +1,28 @@
+{
+  "name": "功法手册",
+  "icon": "minecraft:book",
+  "category": "dreamrecords:recipes",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:technique/iron_frame"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:technique/jade_breath"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:technique/restoring_circle"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:technique/thunder_finger"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:technique/wind_step"
+    }
+  ]
+}

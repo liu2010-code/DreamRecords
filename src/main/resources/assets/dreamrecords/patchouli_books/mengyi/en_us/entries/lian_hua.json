@@ -1,0 +1,19 @@
+{
+  "name": "开元寺 · 莲华",
+  "icon": "dreamrecords:kaiyuan_prayer_bead",
+  "category": "dreamrecords:bosses",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "dreamrecords:textures/entity/boss/lian_hua.png"
+      ],
+      "text": "莲华·照心器灵"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "先避开莲台回环，幻影出现后辨认真身。净念阵开启时先观察莲台发光次序，再依序激活节点。阵纹没有响应就重新看光序。"
+    }
+  ]
+}

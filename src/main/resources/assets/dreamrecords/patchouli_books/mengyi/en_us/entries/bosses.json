@@ -1,0 +1,16 @@
+{
+  "name": "如何开启试炼",
+  "icon": "minecraft:shield",
+  "category": "dreamrecords:bosses",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "先完成普通对话，补满生命和灵气，清理周围怪物。$(br2)在非和平难度下，主手空着，潜行右键古迹向导。每座建筑同时只能开一场。若找不到召唤位置，检查周围空地。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "多人事先分好处理机关与牵制器灵的人。战斗时留意阶段提示。结束后检查背包与击杀地点，若出现战利品箱坐标就按坐标寻找。背包满时按补发提示处理。"
+    }
+  ]
+}

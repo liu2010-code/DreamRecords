@@ -1,0 +1,36 @@
+{
+  "name": "本命法宝",
+  "icon": "minecraft:blaze_powder",
+  "category": "dreamrecords:recipes",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:relic/crane_crown"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:relic/lotus_lamp"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:relic/storm_fan"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:relic/sun_dial"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:relic/tide_bell"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:relic/tide_needle"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:relic/tortoise_mirror"
+    }
+  ]
+}

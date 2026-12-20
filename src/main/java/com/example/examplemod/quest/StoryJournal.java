@@ -37,7 +37,6 @@ public final class StoryJournal {
     @SubscribeEvent public static void login(PlayerEvent.PlayerLoggedInEvent e) {
         if (e.getEntity() instanceof ServerPlayer p) {
             p.getPersistentData().remove("DreamScenePrompt");
-            p.sendSystemMessage(Component.literal("梦墟问道 · 打开聊天栏即可点击").append(link("翻开个人任务簿","")));
         }
     }
 

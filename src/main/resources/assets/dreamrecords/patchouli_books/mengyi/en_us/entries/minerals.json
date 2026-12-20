@@ -1,0 +1,36 @@
+{
+  "name": "矿材与炼制",
+  "icon": "minecraft:quartz",
+  "category": "dreamrecords:recipes",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/ascension_seal"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/cloudstep_manual"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/elixir_binder"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/herbal_binder"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/holdfast_ring"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/sidereal_seal"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:minerals/ward_array"
+    }
+  ]
+}

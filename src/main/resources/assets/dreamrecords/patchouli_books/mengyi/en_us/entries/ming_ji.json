@@ -1,0 +1,19 @@
+{
+  "name": "草庵 · 明寂",
+  "icon": "dreamrecords:wisp_torch",
+  "category": "dreamrecords:bosses",
+  "sortnum": 4,
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "dreamrecords:textures/entity/boss/ming_ji.png"
+      ],
+      "text": "明寂·燃灯器灵"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "先看双灯明暗。影迹回廊中跟随线索逐盏点亮，错位后回起点。最后分头照看六灯，确认灯火变化后再换位置。"
+    }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "name": "清净寺 · 清辉",
+  "icon": "dreamrecords:teal_hijab",
+  "category": "dreamrecords:bosses",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "dreamrecords:textures/entity/boss/qing_hui.png"
+      ],
+      "text": "清辉·守界器灵"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "云粒子提示风向。提前向上风侧留出退路，避开边缘。四面镜子出现后逐面交互，多人可以分守四方。全部激活再集中输出。"
+    }
+  ]
+}

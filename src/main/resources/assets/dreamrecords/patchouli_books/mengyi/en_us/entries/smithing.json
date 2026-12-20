@@ -1,0 +1,24 @@
+{
+  "name": "戒指升级",
+  "icon": "minecraft:smithing_table",
+  "category": "dreamrecords:recipes",
+  "sortnum": 7,
+  "pages": [
+    {
+      "type": "patchouli:smithing",
+      "recipe": "dreamrecords:cosmos_ring"
+    },
+    {
+      "type": "patchouli:smithing",
+      "recipe": "dreamrecords:jade_storage_ring"
+    },
+    {
+      "type": "patchouli:smithing",
+      "recipe": "dreamrecords:sumeru_ring"
+    },
+    {
+      "type": "patchouli:smithing",
+      "recipe": "dreamrecords:void_storage_ring"
+    }
+  ]
+}

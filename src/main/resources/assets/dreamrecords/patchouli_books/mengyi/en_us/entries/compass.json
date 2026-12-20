@@ -1,0 +1,32 @@
+{
+  "name": "云界盘与回程",
+  "icon": "dreamrecords:bafang_cloud_compass",
+  "category": "dreamrecords:start",
+  "sortnum": 2,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "金锭占四角，末影之眼放正中，钻石放下方中格。余下三格填紫水晶碎片。$(br2)在主世界手持云界盘右键，进「八方寻踪」，选择建筑后点「拨动云盘 · 探测」。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:bafang_cloud_compass"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "对照目标 X、Z 和方向指针前进。候选地点要到实地验证。没找到时，先走远一段再探测。$(br2)步行无需燃料。想跃迁，先把回响碎片与灵石原石或灵石合成空间灵石。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:spatial_spirit_stone"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)灵脉跃迁$()$(br2)先探测，再切到跃迁页。核对消耗、余程与冷却，离开坐骑并站稳后确认。校验落点时留在原地。显示已到步行范围时，最后一段要自己走。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)永久传送$()$(br2)返回该类古迹最近的个人已探索锚点。队友到过的地方仍需你亲自解锁。出发前留好回程灵石。若提示落点不安全，换到开阔地，再检查目标附近有无阻挡。"
+    }
+  ]
+}

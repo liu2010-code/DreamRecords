@@ -1,0 +1,19 @@
+{
+  "name": "关帝庙 · 青誓",
+  "icon": "dreamrecords:qinglong_yanyuedao",
+  "category": "dreamrecords:bosses",
+  "sortnum": 1,
+  "pages": [
+    {
+      "type": "patchouli:image",
+      "images": [
+        "dreamrecords:textures/entity/boss/qing_shi.png"
+      ],
+      "text": "青誓·偃月器灵"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "震荡预警一出就撤出内圈。进入三誓封印阶段，分头找三枚誓印，逐个解除。最后留出横移空间，等连斩收势再贴身。"
+    }
+  ]
+}

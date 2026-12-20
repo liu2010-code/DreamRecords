@@ -1,0 +1,60 @@
+{
+  "name": "灵木工具与建筑",
+  "icon": "minecraft:oak_log",
+  "category": "dreamrecords:recipes",
+  "sortnum": 3,
+  "pages": [
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_axe"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_door"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_fence"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_fence_gate"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_hoe"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_pickaxe"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_planks"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_shovel"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_slab"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_stairs"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_stick"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_sword"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:ling_tree_trapdoor"
+    }
+  ]
+}

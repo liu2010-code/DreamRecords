@@ -1,0 +1,56 @@
+{
+  "name": "高炉炼矿",
+  "icon": "minecraft:blast_furnace",
+  "category": "dreamrecords:recipes",
+  "sortnum": 6,
+  "pages": [
+    {
+      "type": "patchouli:blasting",
+      "recipe": "dreamrecords:minerals/abyss_core_blasting"
+    },
+    {
+      "type": "patchouli:blasting",
+      "recipe": "dreamrecords:minerals/cloudstone_blasting"
+    },
+    {
+      "type": "patchouli:blasting",
+      "recipe": "dreamrecords:minerals/ember_crystal_blasting"
+    },
+    {
+      "type": "patchouli:blasting",
+      "recipe": "dreamrecords:minerals/frost_marrow_blasting"
+    },
+    {
+      "type": "patchouli:blasting",
+      "recipe": "dreamrecords:minerals/moon_jade_blasting"
+    },
+    {
+      "type": "patchouli:blasting",
+      "recipe": "dreamrecords:minerals/ruin_iron_blasting"
+    },
+    {
+      "type": "patchouli:blasting",
+      "recipe": "dreamrecords:minerals/star_sand_blasting"
+    },
+    {
+      "type": "patchouli:blasting",
+      "recipe": "dreamrecords:minerals/stellar_iron_blasting"
+    },
+    {
+      "type": "patchouli:blasting",
+      "recipe": "dreamrecords:minerals/thunderstone_blasting"
+    },
+    {
+      "type": "patchouli:blasting",
+      "recipe": "dreamrecords:minerals/voidstone_blasting"
+    },
+    {
+      "type": "patchouli:blasting",
+      "recipe": "dreamrecords:minerals/wood_jade_blasting"
+    },
+    {
+      "type": "patchouli:blasting",
+      "recipe": "dreamrecords:minerals/yin_stone_blasting"
+    }
+  ]
+}

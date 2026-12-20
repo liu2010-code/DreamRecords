@@ -1,0 +1,24 @@
+{
+  "name": "第一天与第一次问路",
+  "icon": "minecraft:crafting_table",
+  "category": "dreamrecords:start",
+  "sortnum": 0,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "text": "第一晚先备床、食物、火把和盾牌。记下营地坐标。出远门前带一条船、备用方块和水桶。$(br2)想先学治疗？把一本书和小麦种子放进合成栏，右键研读青元调息诀。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:technique/jade_breath"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "$(l)没有罗盘也能出发$()$(br2)按 T 输入 /mengxu 打开任务簿。在「背面的刻痕」下，从关帝庙、开元寺、清净寺、草庵任选一处问渡。点击地名后等候方位，途中可继续步行。"
+    },
+    {
+      "type": "patchouli:text",
+      "text": "沿线索接近建筑。X 增大向东，Z 增大向南。若已在附近却看不到入口，绕外墙找庭院。进入建筑，在安全地面站稳，等云界盘记下锚点。$(br2)右键向导点「问渡」，或用 /mengxu 查看当前动作。"
+    }
+  ]
+}
