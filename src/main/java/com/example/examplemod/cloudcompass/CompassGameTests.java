@@ -136,14 +136,12 @@ public final class CompassGameTests {
                 l.setBlockAndUpdate(
                         new BlockPos(x, dest.getY() - 1, z), Blocks.STONE.defaultBlockState());
         p.getInventory().add(new ItemStack(SPATIAL_SPIRIT_STONE.get(), 13));
-        h.runAfterDelay(
-                4,
+        h.startSequence().thenIdle(4).thenExecute(
                 () -> {
                     menu.clickMenuButton(p, 2 * ALL.length);
                     menu.clickMenuButton(p, 2 * ALL.length);
-                });
-        h.runAfterDelay(
-                28,
+                }).thenWaitUntil(() -> h.assertTrue(!menu.loading, "Waiting for the first landing chunk"))
+                .thenExecute(
                 () -> {
                     h.assertTrue(
                             CompassTravel.energy(p) == 8 && p.containerMenu != menu,

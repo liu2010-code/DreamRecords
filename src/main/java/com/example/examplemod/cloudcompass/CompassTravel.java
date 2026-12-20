@@ -97,11 +97,14 @@ final class CompassTravel {
                 dist = Math.hypot(dx, dz);
         double length = Math.min(CompassConfig.STEP.get(), dist - CompassConfig.KEEP.get());
         if (length < 8) return null;
+        // Leave enough room to move one block inward on both axes of the landing chunk.
+        // At its edge the safety check would need an adjacent chunk that has not been loaded.
+        double approach = length - 2.25;
         var end =
                 BlockPos.containing(
-                        p.getX() + (length - .75) * dx / dist,
+                        p.getX() + approach * dx / dist,
                         p.getY(),
-                        p.getZ() + (length - .75) * dz / dist);
+                        p.getZ() + approach * dz / dist);
         return new Trip(end, target, length, cost(length, false), false);
     }
 

@@ -13,13 +13,13 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(DreamRecords.MODID)
 @PrefixGameTestTemplate(false)
 public final class ArtifactSpiritPuzzleGameTests {
-    @GameTest(templateNamespace = "minecraft", template = "empty")
+    @GameTest(templateNamespace = "minecraft", template = "ling_grove")
     public static void lotusNodesRequireOrder(GameTestHelper helper) {
         var level = helper.getLevel();
         var player = helper.makeMockPlayer(GameType.SURVIVAL);
         var boss = KaiyuanBoss.TYPE.get().create(level);
         helper.assertTrue(boss != null, "莲华实体应可生成");
-        var origin = helper.absolutePos(new BlockPos(4, 1, 4));
+        var origin = helper.absolutePos(new BlockPos(7, 4, 7));
         boss.moveTo(origin.getX() + .5, origin.getY(), origin.getZ() + .5, 0, 0);
         boss.configure(origin, "test-lotus");
         level.addFreshEntity(boss);
@@ -41,13 +41,13 @@ public final class ArtifactSpiritPuzzleGameTests {
         helper.succeed();
     }
 
-    @GameTest(templateNamespace = "minecraft", template = "empty")
+    @GameTest(templateNamespace = "minecraft", template = "ling_grove")
     public static void fourMirrorsOpenFinalPhase(GameTestHelper helper) {
         var level = helper.getLevel();
         var player = helper.makeMockPlayer(GameType.SURVIVAL);
         var boss = QingHuiBoss.TYPE.get().create(level);
         helper.assertTrue(boss != null, "清辉实体应可生成");
-        var origin = helper.absolutePos(new BlockPos(4, 1, 4));
+        var origin = helper.absolutePos(new BlockPos(7, 4, 7));
         boss.moveTo(origin.getX() + .5, origin.getY(), origin.getZ() + .5, 0, 0);
         boss.configure(origin, "test-mirrors");
         level.addFreshEntity(boss);
