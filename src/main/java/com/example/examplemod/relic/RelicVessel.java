@@ -39,6 +39,12 @@ public final class RelicVessel extends Item {
     }
 
     @Override public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> lines, TooltipFlag flag) {
+        var key = id(stack);
+        if (key != null && context.registries() != null) {
+            context.registries().lookup(Relics.KEY)
+                    .flatMap(registry -> registry.get(net.minecraft.resources.ResourceKey.create(Relics.KEY, key)))
+                    .ifPresent(holder -> lines.add(Component.translatable("dreamrecords.required_rank", holder.value().rank().name())));
+        }
         lines.add(Component.translatable("relic.bind_hint"));
     }
 

@@ -55,6 +55,56 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dreamrecords:technique_manual",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "technique": "dreamrecords:returning_tide"
+                },
+                "minecraft:custom_model_data": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dreamrecords:technique_manual",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "technique": "dreamrecords:tide_anchor"
+                },
+                "minecraft:custom_model_data": 3
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dreamrecords:technique_manual",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "technique": "dreamrecords:glacier_ward"
+                },
+                "minecraft:custom_model_data": 3
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -1,5 +1,7 @@
 package com.example.examplemod;
 
+import com.example.examplemod.cultivation.RealmRules;
+
 import java.util.List;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.registries.Registries;
@@ -21,6 +23,7 @@ import net.minecraft.world.item.TooltipFlag;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
+@net.neoforged.fml.common.EventBusSubscriber(modid = DreamRecords.MODID)
 public class QinglongBladeItem extends CrystalWeaponItem {
     private static final int WEAKNESS_TICKS = 60;
     private static final int ARMOR_REND_TICKS = 100;
@@ -51,8 +54,14 @@ public class QinglongBladeItem extends CrystalWeaponItem {
                 && (source.is(DamageTypes.PLAYER_ATTACK) || source.is(DamageTypes.MOB_ATTACK) || source.is(DamageTypes.MOB_ATTACK_NO_AGGRO));
     }
 
+    @net.neoforged.bus.api.SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGHEST)
+    public static void blockedStrike(net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event) {
+        if (isCrystalWeaponAttack(event.getSource()) && RealmRules.tier(event.getEntity()) > 0)
+            event.setCanceled(true);
+    }
+
     public static void rendBeforeArmor(LivingEntity target, DamageSource source, float amount) {
-        if (amount > 0 && isCrystalWeaponAttack(source)) {
+        if (amount > 0 && isCrystalWeaponAttack(source) && RealmRules.tier(target) == 0) {
             target.addEffect(new MobEffectInstance(ARMOR_REND, ARMOR_REND_TICKS), source.getEntity());
         }
     }

@@ -1,5 +1,7 @@
 package com.example.examplemod.relic;
 
+import com.example.examplemod.cultivation.RealmRules;
+
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerPlayer;
@@ -15,11 +17,11 @@ import net.minecraft.world.phys.Vec3;
 final class RelicSkills {
     private RelicSkills() {}
 
-    static boolean cast(ServerPlayer p, Relic r, int power) {
+    static boolean cast(ServerPlayer p, Relic r, int power, int tier) {
         int duration = 60 + 12 * power;
         boolean changed = switch (r.skill()) {
-            case NEEDLE -> needle(p, r, power);
-            case WARD -> p.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, duration, 0));
+            case NEEDLE -> needle(p, r, power, tier);
+            case WARD -> RealmRules.guard(p, duration, tier);
             case BLOOM -> {
                 boolean healed = false;
                 for (var ally : p.serverLevel().getPlayers(a -> a.isAlive() && !a.isSpectator()
@@ -35,11 +37,11 @@ final class RelicSkills {
             case TOLL, STORM -> {
                 boolean hit = false;
                 for (var target : p.serverLevel().getEntitiesOfClass(LivingEntity.class, p.getBoundingBox().inflate(7),
-                        e -> hostile(p, e) && p.distanceToSqr(e) <= 49 && p.hasLineOfSight(e))) {
+                        e -> hostile(p, e) && RealmRules.tier(e) <= tier && p.distanceToSqr(e) <= 49 && p.hasLineOfSight(e))) {
                     if (r.skill() == Relic.Skill.TOLL) {
                         hit |= target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, duration, 2));
                     } else if (p.getLookAngle().dot(target.getEyePosition().subtract(p.getEyePosition()).normalize()) >= .5
-                            && target.hurt(p.damageSources().playerAttack(p), power)) {
+                            && target.hurt(p.damageSources().indirectMagic(p, p), power)) {
                         trail(p, r, target.getEyePosition());
                         hit = true;
                     }
@@ -82,13 +84,13 @@ final class RelicSkills {
         return target instanceof Enemy && target.isAlive() && !p.isAlliedTo(target);
     }
 
-    private static boolean needle(ServerPlayer p, Relic r, int power) {
+    private static boolean needle(ServerPlayer p, Relic r, int power, int tier) {
         var start = p.getEyePosition();
         var end = p.level().clip(new ClipContext(start, start.add(p.getLookAngle().scale(14)),
                 ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p)).getLocation();
         var hit = ProjectileUtil.getEntityHitResult(p, start, end, p.getBoundingBox().expandTowards(end.subtract(start)).inflate(1),
                 e -> hostile(p, e), start.distanceToSqr(end));
-        if (hit == null || !hit.getEntity().hurt(p.damageSources().playerAttack(p), power)) return false;
+        if (hit == null || RealmRules.tier(hit.getEntity()) > tier || !hit.getEntity().hurt(p.damageSources().indirectMagic(p, p), power)) return false;
         trail(p, r, hit.getLocation());
         return true;
     }

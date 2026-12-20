@@ -121,6 +121,9 @@ public final class Cultivation {
         int practice = player.isShiftKeyDown() && player.onGround() ? stats.practicePerSecond() : 0;
         long earned = practice;
         if (practice > 0) {
+            earned += com.example.examplemod.arts.Arts.affinity(player,
+                    com.example.examplemod.technique.Technique.Category.HEART);
+            if (com.example.examplemod.sect.SectSites.meditating(player)) earned += 2;
             earned += com.example.examplemod.arts.Abodes.practice(player);
             earned += com.example.examplemod.arts.VeinPractice.bonus(player, practice);
         }

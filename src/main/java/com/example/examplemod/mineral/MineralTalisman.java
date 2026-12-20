@@ -1,5 +1,7 @@
 package com.example.examplemod.mineral;
 
+import com.example.examplemod.cultivation.RealmRules;
+
 import com.example.examplemod.heritage.Journal;
 import net.minecraft.core.Holder;
 import net.minecraft.core.particles.ParticleTypes;
@@ -27,15 +29,24 @@ final class MineralTalisman extends Item {
             this.id=id; this.effect=effect; this.duration=duration; this.cooldown=cooldown;
         }
     }
+    private int tier() {
+        return switch (use) {
+            case MANUAL, ARRAY, ELIXIR -> 0;
+            case STAR -> 4;
+            case ASCENSION -> 5;
+        };
+    }
+
     private final Use use;
     MineralTalisman(Use use) { super(new Properties().stacksTo(use == Use.ELIXIR ? 16 : 1)); this.use=use; }
 
     @Override public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         var stack = player.getItemInHand(hand);
         if (player instanceof ServerPlayer owner) {
+            if (!RealmRules.require(owner, tier())) return InteractionResultHolder.fail(stack);
             if (use == Use.ARRAY) {
                 for (var ally : owner.serverLevel().getPlayers(p -> p.distanceToSqr(owner) <= 36 && (p == owner || p.isAlliedTo(owner))))
-                    grant(ally);
+                    RealmRules.guard(ally, use.duration, tier());
                 for (int i=0; i<24; i++) {
                     double angle = Math.PI*i/12;
                     owner.serverLevel().sendParticles(ParticleTypes.END_ROD,owner.getX()+6*Math.cos(angle),owner.getY()+.2,owner.getZ()+6*Math.sin(angle),1,0,0,0,0);
@@ -67,6 +78,7 @@ final class MineralTalisman extends Item {
                 return;
             }
         }
+        if (use != Use.ELIXIR) lines.add(RealmRules.minimum(tier()));
         lines.add(Component.translatable("mineral.use."+use.id));
     }
 }

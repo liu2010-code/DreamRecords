@@ -1,5 +1,7 @@
 package com.example.examplemod;
 
+import com.example.examplemod.cultivation.RealmRules;
+
 import com.mojang.serialization.Codec;
 import java.util.List;
 import java.util.function.Supplier;
@@ -43,10 +45,17 @@ public final class GoldenBell {
             AttachmentType.builder(() -> false).serialize(Codec.BOOL).copyOnDeath().sync(ByteBufCodecs.BOOL).build());
     private static final DustParticleOptions GOLD = new DustParticleOptions(new Vector3f(1f, .75f, .19f), 1f);
 
+    private static final Supplier<AttachmentType<Long>> BROKEN_UNTIL = ATTACHMENTS.register("bell_broken_until",
+            () -> AttachmentType.builder(() -> 0L).serialize(Codec.LONG).sync(ByteBufCodecs.VAR_LONG).build());
+
     private GoldenBell() {}
 
+    public static boolean broken(Player p) {
+        return p.hasData(BROKEN_UNTIL) && p.level().getGameTime() < p.getData(BROKEN_UNTIL);
+    }
+
     public static boolean active(Player player) {
-        return player.isAlive() && !player.isSpectator() && ((player.hasData(ACTIVE) && player.getData(ACTIVE)) || WeaponCrystal.GOLD.heldBy(player));
+        return player.isAlive() && !player.isSpectator() && !broken(player) && ((player.hasData(ACTIVE) && player.getData(ACTIVE)) || WeaponCrystal.GOLD.heldBy(player));
     }
 
     public static double radius(Player player) {
@@ -68,6 +77,7 @@ public final class GoldenBell {
         Vec3 center = player.getEyePosition();
         double radius = radius(player);
         for (Mob mob : player.level().getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(radius), Mob::isAlive)) {
+            if (RealmRules.tier(mob) > 0) continue;
             var box = mob.getBoundingBox();
             if (box.distanceToSqr(center) >= radius * radius) continue;
             // Moving along the nearest face or corner stops even wide mobs exactly at the shell.
@@ -105,7 +115,7 @@ public final class GoldenBell {
 
     /** Sweep the moving mob box up to the sphere and allow the remaining tangential motion. */
     public static Vec3 clipMobMovement(Mob mob, Vec3 movement) {
-        if (movement.lengthSqr() < 1e-12) return movement;
+        if (RealmRules.tier(mob) > 0 || movement.lengthSqr() < 1e-12) return movement;
         var box = mob.getBoundingBox();
         for (Player player : mob.level().players()) {
             if (!active(player)) continue;
@@ -140,7 +150,7 @@ public final class GoldenBell {
         var entity = event.getEntity();
         var destination = entity.getBoundingBox().move(event.getTarget().subtract(entity.position()));
         for (Player player : entity.level().players()) {
-            if (active(player) && destination.distanceToSqr(player.getEyePosition()) < Mth.square(radius(player))) {
+            if (RealmRules.tier(entity) == 0 && active(player) && destination.distanceToSqr(player.getEyePosition()) < Mth.square(radius(player))) {
                 event.setCanceled(true);
                 return;
             }
@@ -149,7 +159,7 @@ public final class GoldenBell {
 
     @SubscribeEvent
     public static void blockExplosion(ExplosionEvent.Detonate event) {
-        if (!(event.getLevel() instanceof ServerLevel level) || !fromMob(event.getExplosion().getIndirectSourceEntity())) return;
+        if (!(event.getLevel() instanceof ServerLevel level) || RealmRules.tier(event.getExplosion().getIndirectSourceEntity()) > 0 || !fromMob(event.getExplosion().getIndirectSourceEntity())) return;
         event.getAffectedEntities().removeIf(entity -> {
             if (!(entity instanceof Player player) || !active(player)) return false;
             impactFrom(level, player, event.getExplosion().center());
@@ -165,6 +175,17 @@ public final class GoldenBell {
     @SubscribeEvent
     public static void blockDamage(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof Player player) || !(player.level() instanceof ServerLevel level) || !active(player)) return;
+        if (event.getAmount() > 0 && RealmRules.tier(event.getSource().getEntity()) > 0) {
+            player.setData(ACTIVE, false);
+            player.setData(BROKEN_UNTIL, level.getGameTime() + 100L);
+            for (var hand : net.minecraft.world.InteractionHand.values()) {
+                var stack = player.getItemInHand(hand);
+                if (stack.is(DreamRecords.KAITIAN_AXE.get())) stack.set(WeaponCrystal.AXE_SHIELD.get(), false);
+            }
+            impactFrom(level, player, event.getSource().getSourcePosition());
+            player.displayClientMessage(net.minecraft.network.chat.Component.translatable("dreamrecords.bell_broken"), true);
+            return;
+        }
         if (!fromMob(event.getSource().getEntity()) && !fromMob(event.getSource().getDirectEntity())) return;
         event.setCanceled(true);
         impactFrom(level, player, event.getSource().getSourcePosition());
@@ -203,7 +224,7 @@ public final class GoldenBell {
     @SubscribeEvent
     public static void interceptProjectile(EntityTickEvent.Pre event) {
         if (!(event.getEntity() instanceof Projectile shot) || !(shot.level() instanceof ServerLevel level)
-                || !(shot.getOwner() instanceof Mob)) return;
+                || RealmRules.tier(shot) > 0 || !(shot.getOwner() instanceof Mob)) return;
         Vec3 start = shot.position();
         Vec3 velocity = shot.getDeltaMovement();
         double speedSquared = velocity.lengthSqr();

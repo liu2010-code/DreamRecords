@@ -3,7 +3,8 @@
   "downfall": 0.37,
   "has_precipitation": true,
   "effects": {
-    "fog_color": 12638463,
+    "particle": { "options": { "type": "minecraft:white_ash" }, "probability": 0.003 },
+    "fog_color": 13285336,
     "foliage_color": 10061421,
     "grass_color": 10061421,
     "mood_sound": {
@@ -18,8 +19,8 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.badlands"
     },
-    "sky_color": 12168083,
-    "water_color": 4159204,
+    "sky_color": 9538237,
+    "water_color": 4487059,
     "water_fog_color": 329011
   },
   "carvers": {},

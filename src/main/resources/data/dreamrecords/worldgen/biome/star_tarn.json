@@ -3,7 +3,8 @@
   "downfall": 0.78,
   "has_precipitation": true,
   "effects": {
-    "fog_color": 12638463,
+    "particle": { "options": { "type": "minecraft:end_rod" }, "probability": 0.003 },
+    "fog_color": 16767472,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -16,8 +17,8 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.meadow"
     },
-    "sky_color": 7900616,
-    "water_color": 937679,
+    "sky_color": 8681184,
+    "water_color": 3325905,
     "water_fog_color": 329011,
     "foliage_color": 10270357,
     "grass_color": 10270357
@@ -44,6 +45,7 @@
     ],
     [],
     [
+      "dreamrecords:dream/sky_cherry",
       "minecraft:patch_grass_normal"
     ],
     []

@@ -20,6 +20,7 @@ final class GoldenBellRenderer extends RenderType {
     private static final int SLICES = 48;
     private static final int RINGS = 24;
     private static final Vec3[][] VERTICES = sphere();
+    private static final int[][] ALPHAS = new int[RINGS + 1][SLICES + 1];
     private static final List<Vec3> TRIM = trim();
 
     private GoldenBellRenderer(String name, VertexFormat format, VertexFormat.Mode mode, int size,
@@ -76,24 +77,24 @@ final class GoldenBellRenderer extends RenderType {
         Vec3 camera = event.getCamera().getPosition();
         var stack = event.getPoseStack();
         var buffers = mc.renderBuffers().bufferSource();
+        float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
         for (var player : mc.level.players()) {
             if (!GoldenBell.active(player)) continue;
             float radius = (float) GoldenBell.radius(player);
             if (radius <= 0 || !event.getFrustum().isVisible(player.getBoundingBox().inflate(radius))) continue;
-            float partial = event.getPartialTick().getGameTimeDeltaPartialTick(false);
             Vec3 center = player.getEyePosition(partial);
             stack.pushPose();
             stack.translate(center.x-camera.x, center.y-camera.y, center.z-camera.z);
             stack.scale(radius, radius, radius);
             var vertices = buffers.getBuffer(SHELL);
             var matrix = stack.last().pose();
-            Vec3 eye = camera.subtract(center).scale(1.0 / radius);
+            updateAlphas(camera.subtract(center).scale(1.0 / radius));
             for (int row = 0; row < RINGS; row++) {
                 for (int col = 0; col < SLICES; col++) {
-                    vertex(vertices, matrix, row, col, eye);
-                    vertex(vertices, matrix, row + 1, col, eye);
-                    vertex(vertices, matrix, row + 1, col + 1, eye);
-                    vertex(vertices, matrix, row, col + 1, eye);
+                    vertex(vertices, matrix, row, col);
+                    vertex(vertices, matrix, row + 1, col);
+                    vertex(vertices, matrix, row + 1, col + 1);
+                    vertex(vertices, matrix, row, col + 1);
                 }
             }
             for (Vec3 point : TRIM) {
@@ -104,11 +105,24 @@ final class GoldenBellRenderer extends RenderType {
         buffers.endBatch(SHELL);
     }
 
-    private static void vertex(VertexConsumer vertices, Matrix4f matrix, int row, int col, Vec3 eye) {
+    // Adjacent quads share vertices. Compute their rim alpha once per visible bell.
+    private static void updateAlphas(Vec3 eye) {
+        for (int row = 0; row <= RINGS; row++) {
+            for (int col = 0; col <= SLICES; col++) {
+                Vec3 normal = VERTICES[row][col];
+                double x = eye.x - normal.x;
+                double y = eye.y - normal.y;
+                double z = eye.z - normal.z;
+                double length = Math.sqrt(x * x + y * y + z * z);
+                double facing = length < 1e-4 ? 0 : normal.x * (x / length) + normal.y * (y / length) + normal.z * (z / length);
+                double rim = 1 - Math.min(1, Math.abs(facing));
+                ALPHAS[row][col] = 18 + (int) (65 * rim * rim);
+            }
+        }
+    }
+
+    private static void vertex(VertexConsumer vertices, Matrix4f matrix, int row, int col) {
         Vec3 normal = VERTICES[row][col];
-        Vec3 view = eye.subtract(normal).normalize();
-        double rim = 1 - Math.min(1, Math.abs(normal.dot(view)));
-        int alpha = 18 + (int)(65 * rim * rim);
-        vertices.addVertex(matrix, (float)normal.x, (float)normal.y, (float)normal.z).setColor(255, 201, 77, alpha);
+        vertices.addVertex(matrix, (float)normal.x, (float)normal.y, (float)normal.z).setColor(255, 201, 77, ALPHAS[row][col]);
     }
 }

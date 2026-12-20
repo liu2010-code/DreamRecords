@@ -7,7 +7,7 @@ import nbtlib as nbt
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
-MOD = "dreamingofvisitingcoraltrees"
+MOD = "dreamrecords"
 DATA = ROOT / "src/main/resources/data" / MOD
 ASSETS = ROOT / "src/main/resources/assets" / MOD
 # Regional floor, cornice, column, lamp, medicinal plant.

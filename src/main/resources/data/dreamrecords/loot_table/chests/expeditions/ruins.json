@@ -44,6 +44,56 @@
           "name": "dreamrecords:void_storage_ring"
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dreamrecords:technique_manual",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "technique": "dreamrecords:echo_record"
+                },
+                "minecraft:custom_model_data": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dreamrecords:technique_manual",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "technique": "dreamrecords:listening_blade"
+                },
+                "minecraft:custom_model_data": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dreamrecords:technique_manual",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "technique": "dreamrecords:wind_step"
+                },
+                "minecraft:custom_model_data": 4
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

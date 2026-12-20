@@ -1,7 +1,5 @@
 package com.example.examplemod.exploration;
 
-import com.example.examplemod.sect.Sect;
-import com.example.examplemod.sect.SectResident;
 import com.example.examplemod.technique.Techniques;
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
@@ -44,9 +42,6 @@ public final class ExpeditionSites {
                 level.addFreshEntity(mob);
             }
         }
-        var post = center.offset(7, 1, 5);
-        if (site.sect != null && chunk.equals(new ChunkPos(post)))
-            level.addFreshEntity(SectResident.atOutpost(level.getLevel(), site.sect, Sect.Office.ELDER, post));
     }
 
     private static void plantWildHerbs(WorldGenLevel level, ChunkPos chunk) {

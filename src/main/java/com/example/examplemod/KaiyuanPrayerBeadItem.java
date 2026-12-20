@@ -16,6 +16,10 @@ public final class KaiyuanPrayerBeadItem extends Item {
     @Override
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         if (!level.isClientSide) {
+            if (GoldenBell.broken(player)) {
+                player.displayClientMessage(Component.translatable("dreamrecords.bell_broken"), true);
+                return InteractionResultHolder.fail(player.getItemInHand(hand));
+            }
             boolean enabled = !player.getData(GoldenBell.ACTIVE);
             player.setData(GoldenBell.ACTIVE, enabled);
             if (enabled) {

@@ -1,5 +1,6 @@
 package com.example.examplemod.gametest;
 
+import com.example.examplemod.cultivation.Cultivation;
 import java.util.ArrayList;
 import java.util.List;
 import com.example.examplemod.heritage.Journal;
@@ -89,6 +90,14 @@ public final class DreamMineralGameTests {
             craft(helper,"sidereal_seal","star_sand","star_sand","stellar_iron","moon_jade");
             var seal=craft(helper,"ascension_seal","sidereal_seal","abyss_core","abyss_core","thunderstone","yin_stone");
             p.setItemInHand(InteractionHand.MAIN_HAND,seal);
+            seal.use(p.level(),p,InteractionHand.MAIN_HAND);
+            helper.assertTrue(!p.hasEffect(MobEffects.LEVITATION) && !Journal.pages(p).getBoolean("FirstAscension"),
+                    "Low realm activated the ascension seal");
+            Cultivation.awardExperience(p, Long.MAX_VALUE);
+            for (int i = 0; i < 15; i++) {
+                Cultivation.restoreQi(p, 99999);
+                helper.assertTrue(Cultivation.breakthrough(p) == Cultivation.Result.SUCCESS, "Seal rank fixture");
+            }
             seal.use(p.level(),p,InteractionHand.MAIN_HAND);
             helper.assertTrue(p.hasEffect(MobEffects.LEVITATION) && Journal.pages(p).getBoolean("FirstAscension"),"Missing ascension mark");
             com.example.examplemod.DreamRecords.LOGGER.info("Verified ring slots, brewing, manual, array, star seal recipe and ascension");

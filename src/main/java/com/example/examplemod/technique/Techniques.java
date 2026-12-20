@@ -1,5 +1,7 @@
 package com.example.examplemod.technique;
 
+import com.example.examplemod.cultivation.RealmRules;
+
 import static com.example.examplemod.DreamRecords.MODID;
 
 import com.example.examplemod.cultivation.Cultivation;
@@ -62,7 +64,7 @@ public final class Techniques {
                         .thenComparing(e -> e.getKey().location())).toList();
     }
 
-    static boolean meets(net.minecraft.world.entity.player.Player player, Technique technique) {
+    public static boolean meets(net.minecraft.world.entity.player.Player player, Technique technique) {
         return Cultivation.get(player).rank().index() >= technique.rank().index();
     }
 
@@ -169,12 +171,13 @@ public final class Techniques {
                         player.getBoundingBox().expandTowards(end.subtract(start)).inflate(1),
                         target -> target instanceof Enemy && target.isAlive() && !player.isAlliedTo(target),
                         start.distanceToSqr(end));
-                if (hit == null || !hit.getEntity().hurt(player.damageSources().playerAttack(player), power)) yield false;
+                if (hit == null || RealmRules.tier(hit.getEntity()) > RealmRules.tier(player)
+                        || !hit.getEntity().hurt(player.damageSources().indirectMagic(player, player), power)) yield false;
                 TechniqueVisuals.bolt(player, start, hit.getLocation());
                 yield true;
             }
             case GUARD -> {
-                if (!player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, duration + 10 * power, 0))) yield false;
+                if (!RealmRules.guard(player, duration + 10 * power, RealmRules.tier(player))) yield false;
                 player.serverLevel().sendParticles(ParticleTypes.ENCHANT, player.getX(), player.getY() + 1, player.getZ(), 20, .45, .55, .45, .1);
                 yield true;
             }
@@ -185,7 +188,7 @@ public final class Techniques {
             }
             case ALIGN -> {
                 var hostiles = player.serverLevel().getEntitiesOfClass(net.minecraft.world.entity.Mob.class,
-                        player.getBoundingBox().inflate(8 + power), mob -> mob instanceof Enemy && mob.isAlive());
+                        player.getBoundingBox().inflate(8 + power), mob -> mob instanceof Enemy && mob.isAlive() && RealmRules.tier(mob) <= RealmRules.tier(player));
                 boolean marked = false;
                 for (var mob : hostiles) marked |= mob.addEffect(new MobEffectInstance(MobEffects.GLOWING, duration, 0), player);
                 if (marked) player.serverLevel().sendParticles(ParticleTypes.END_ROD, player.getX(), player.getY() + 1,

@@ -272,6 +272,7 @@ public class DreamRecords {
         com.example.examplemod.cloudcompass.CompassMenu.MENUS.register(modEventBus);
         WeaponCrystal.COMPONENTS.register(modEventBus);
         CrystalSmithingRecipe.SERIALIZERS.register(modEventBus);
+        com.example.examplemod.cultivation.RealmRules.register();
         GoldenBell.ATTACHMENTS.register(modEventBus);
         com.example.examplemod.heritage.DaoJournal.register();
         com.example.examplemod.cultivation.Cultivation.ATTACHMENTS.register(modEventBus);

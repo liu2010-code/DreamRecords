@@ -1,6 +1,7 @@
 package com.example.examplemod.quest;
 
 import com.example.examplemod.DreamGate;
+import com.example.examplemod.sect.Sect;
 import com.example.examplemod.heritage.Landmark;
 import com.example.examplemod.heritage.SiteGuide;
 import net.minecraft.core.BlockPos;
@@ -18,9 +19,9 @@ enum Place {
     LANDING("栖潮渡 · 干河口", 0, 0), ROPE1("湿脚印 · 第一根松缆", 6, 1),
     ROPE2("旧船肋 · 第二根松缆", 13, 2), ROPE3("渡亭背面 · 第十八根缆", 21, -3),
     LAMP("栖潮渡 · 灯娘", 17, 1), PASSENGER("栖潮渡 · 裂袖渡客", 11, 5),
-    TABLE("四宗云壑 · 交班台", 84, 194), BRIDGE("太虚 · 西悬桥", -416, 245),
-    INFIRMARY("丹霞 · 窑院病舍", 128, 744), DAM("玄武 · 北潮坝", 96, -330),
-    TOWER("天衍 · 测楼", 608, 184), STOCK("沉城 · 下层货栈", 1459, 159),
+    TABLE("四宗云壑 · 交班台", 84, 194), BRIDGE("太虚总宗 · 悬桥", Sect.TAIXU.x, Sect.TAIXU.z + 100),
+    INFIRMARY("丹霞分宗 · 窑院病舍", Sect.DANXIA.x - 80, Sect.DANXIA.z + 107), DAM("玄武分宗 · 北潮坝", Sect.XUANWU.x, Sect.XUANWU.z + 87),
+    TOWER("天衍分宗 · 测楼", Sect.TIANYAN.x + 80, Sect.TIANYAN.z + 107), STOCK("沉城 · 下层货栈", 1459, 159),
     ROOM("沉城 · 值房", 1450, 160),
     BENCH("九霄 · 第一证席", 1398, -650), BED_BENCH("九霄 · 第二证席",1398,-639),
     NAME_BENCH("九霄 · 第三证席",1409,-639), CALC("九霄 · 中央算席", 1409, -651),
@@ -47,9 +48,10 @@ enum Place {
                     return floor.above();
             }
         }
-        if (this == INFIRMARY) return new BlockPos(x, 103, z);
-        if (this == TOWER) return new BlockPos(x, 102, z);
-        if (this == DAM) return new BlockPos(x, 129, z);
+        if (this == BRIDGE) return new BlockPos(x, Sect.TAIXU.floor + 1, z);
+        if (this == INFIRMARY) return new BlockPos(x, Sect.DANXIA.floor + 1, z);
+        if (this == TOWER) return new BlockPos(x, Sect.TIANYAN.floor + 1, z);
+        if (this == DAM) return new BlockPos(x, Sect.XUANWU.floor + 1, z);
         return level.getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, new BlockPos(x, 0, z));
     }
 

@@ -45,6 +45,7 @@ public final class MineralWorkstations {
             player.displayClientMessage(Component.translatable(assay ? "ore_quality.assay_hint" : "ore_quality.refine_hint"), true);
             return;
         }
+        if (!assay && !OreQuality.canRefine(player, material)) return;
         int outputGrade = assay ? grade : grade + 1;
         var output = OreQuality.mark(material.copyWithCount(1), outputGrade, true);
         material.shrink(assay ? 1 : 3);

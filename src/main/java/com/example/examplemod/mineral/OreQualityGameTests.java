@@ -117,6 +117,11 @@ public final class OreQualityGameTests {
         var players = p.server.getPlayerList();
         try {
             p.setGameMode(GameType.SURVIVAL);
+            p.setItemInHand(InteractionHand.MAIN_HAND, mineral("abyss_core", 1, true).copyWithCount(3));
+            p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.QUARTZ));
+            useStation(h, p, Blocks.SMITHING_TABLE);
+            h.assertTrue(p.getMainHandItem().getCount() == 3 && OreQuality.grade(p.getMainHandItem()) == 1
+                    && p.getOffhandItem().getCount() == 1, "Cross-realm refinement consumed materials");
             p.setItemInHand(InteractionHand.MAIN_HAND, mineral("wood_jade", 0, false).copyWithCount(9));
             p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(Items.PAPER, 9));
             for (int i = 0; i < 9; i++) useStation(h, p, Blocks.CARTOGRAPHY_TABLE);

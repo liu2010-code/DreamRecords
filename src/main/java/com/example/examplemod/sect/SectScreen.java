@@ -9,7 +9,7 @@ import net.minecraft.world.entity.player.Inventory;
 import java.util.Locale;
 
 public final class SectScreen extends AbstractContainerScreen<SectMenu> {
-    private Button primary, join, buyHerb, sellHerb;
+    private Button primary, join, buyHerb, sellHerb, nextBook, takeBook;
 
     public SectScreen(SectMenu menu, Inventory inv, Component title) {
         super(menu, inv, title);
@@ -31,11 +31,18 @@ public final class SectScreen extends AbstractContainerScreen<SectMenu> {
                 () -> send(SectMenu.Action.BUY_HERB)));
         sellHerb = addRenderableWidget(DaoStyle.button(Component.translatable("sect.sell_herb"), leftPos + 206, topPos + 158, 58, 20,
                 () -> send(SectMenu.Action.SELL_HERB)));
+        nextBook = addRenderableWidget(DaoStyle.button(Component.translatable("sect.next_book"), leftPos + 144,
+                topPos + 158, 58, 20, () -> send(SectMenu.Action.NEXT_BOOK)));
+        takeBook = addRenderableWidget(DaoStyle.button(Component.translatable("sect.take_book"), leftPos + 206,
+                topPos + 158, 58, 20, () -> send(SectMenu.Action.TAKE_BOOK)));
         updateButtons();
     }
 
     private void updateButtons() {
         primary.setMessage(Component.translatable("sect.action." + menu.primary().name().toLowerCase(Locale.ROOT)));
+        nextBook.visible = takeBook.visible = menu.office() == Sect.Office.ELDER;
+        takeBook.active = !menu.claimed();
+        takeBook.setMessage(Component.translatable(menu.claimed() ? "sect.taken" : "sect.take_book"));
         join.visible = menu.office() == Sect.Office.MASTER && menu.sect().joinable();
         join.active = !menu.member();
         buyHerb.visible = sellHerb.visible = menu.office() == Sect.Office.ALCHEMIST;
@@ -58,7 +65,9 @@ public final class SectScreen extends AbstractContainerScreen<SectMenu> {
                 sect.goods.getDescription(), menu.price(), sect.artName());
         if (menu.office() == Sect.Office.ELDER) detail = Component.translatable("sect." + sect.id + ".reading");
         g.drawWordWrap(font, detail, 15, 61, imageWidth - 30, 0xff25372f);
-        g.drawWordWrap(font, Component.translatable("sect.stage." + menu.stage(), sect.supply.getDescription()), 15, 100,
+        if (menu.office() == Sect.Office.ELDER)
+            g.drawWordWrap(font, menu.bookLabel(), 15, 100, imageWidth - 30, 0xff395749);
+        else g.drawWordWrap(font, Component.translatable("sect.stage." + menu.stage(), sect.supply.getDescription()), 15, 100,
                 imageWidth - 30, 0xff395749);
         g.drawWordWrap(font, menu.notice(), 12, 133, imageWidth - 24, 0xfff5dba6);
     }

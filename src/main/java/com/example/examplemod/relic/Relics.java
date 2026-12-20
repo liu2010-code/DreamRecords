@@ -153,7 +153,7 @@ public final class Relics {
                 if (now < bond.readyAt()) yield Result.COOLDOWN;
                 var stats = stats(p, r, bond);
                 if (!Cultivation.spendQi(p, stats.qi())) yield Result.NEED_QI;
-                if (!RelicSkills.cast(p, r, stats.power())) {
+                if (!RelicSkills.cast(p, r, stats.power(), r.stage(bond))) {
                     Cultivation.restoreQi(p, stats.qi());
                     yield Result.NO_EFFECT;
                 }
@@ -170,6 +170,7 @@ public final class Relics {
                 if (bond.level() >= RelicState.Bond.MAX_LEVEL) yield Result.MAX_LEVEL;
                 var ember = p.getOffhandItem();
                 if (!ember.is(com.example.examplemod.arts.Arts.mineral("ember_crystal"))) yield Result.NEED_EMBER;
+                if (!OreQuality.canRefine(p, ember)) yield Result.LOCKED;
                 if (!Cultivation.spendQi(p, 6)) yield Result.NEED_QI;
                 int growth = OreQuality.scaled(p.registryAccess(), "relic_growth", OreQuality.grade(ember),
                         stats(p, r, bond).linked() ? 10 : 8);
@@ -184,6 +185,7 @@ public final class Relics {
                 boolean inscribe = action == Action.INSCRIBE;
                 var jade = p.getOffhandItem();
                 if (inscribe && !jade.is(com.example.examplemod.arts.Arts.mineral("moon_jade"))) yield Result.NEED_JADE;
+                if (inscribe && !OreQuality.canRefine(p, jade)) yield Result.LOCKED;
                 if (!pay(p, r.stage(bond) + 2)) yield Result.NEED_MATERIAL;
                 if (inscribe) jade.consume(1, p);
                 update(p, state.put(id, bond.advance(inscribe)));

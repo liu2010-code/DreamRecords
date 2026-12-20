@@ -21,6 +21,32 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @PrefixGameTestTemplate(false)
 public final class TechniqueGameTests {
     @GameTest(templateNamespace = "minecraft", template = "empty", batch = "techniques")
+    public static void dreamChestManuals(GameTestHelper h) {
+        var level = h.getLevel();
+        var params = new net.minecraft.world.level.storage.loot.LootParams.Builder(level)
+                .withParameter(net.minecraft.world.level.storage.loot.parameters.LootContextParams.ORIGIN, Vec3.ZERO)
+                .create(net.minecraft.world.level.storage.loot.parameters.LootContextParamSets.CHEST);
+        for (var folder : java.util.List.of("expeditions", "underground")) {
+            for (var site : java.util.List.of("cloud", "grove", "snow", "ruins", "sky", "abyss")) {
+                var key = Techniques.id("chests/" + folder + "/" + site);
+                var table = level.getServer().reloadableRegistries().getLootTable(net.minecraft.resources.ResourceKey.create(
+                        net.minecraft.core.registries.Registries.LOOT_TABLE, key));
+                var seen = new java.util.HashSet<net.minecraft.resources.ResourceLocation>();
+                for (int seed = 1; seed <= 32; seed++) {
+                    var books = table.getRandomItems(params, seed).stream()
+                            .filter(s -> s.is(DreamRecords.TECHNIQUE_MANUAL.get())).toList();
+                    h.assertTrue(books.size() == 1 && books.getFirst().getCount() == 1, "Manual count " + key);
+                    var id = TechniqueManual.technique(books.getFirst());
+                    h.assertTrue(id != null && level.registryAccess().registryOrThrow(Techniques.KEY).containsKey(id), "Invalid manual " + key);
+                    seen.add(id);
+                }
+                h.assertTrue(seen.size() == 3, "Unexpected manual pool " + key);
+            }
+        }
+        h.succeed();
+    }
+
+    @GameTest(templateNamespace = "minecraft", template = "empty", batch = "techniques")
     public static void starterEffects(GameTestHelper h) {
         var server = h.getLevel().getServer();
         var player = GameTestPlayers.join(h);

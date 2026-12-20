@@ -3,7 +3,8 @@
   "downfall": 0.53,
   "has_precipitation": true,
   "effects": {
-    "fog_color": 12638463,
+    "particle": { "options": { "type": "minecraft:snowflake" }, "probability": 0.003 },
+    "fog_color": 14151167,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -16,8 +17,8 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.frozen_peaks"
     },
-    "sky_color": 8168920,
-    "water_color": 4159204,
+    "sky_color": 8429537,
+    "water_color": 4620247,
     "water_fog_color": 329011,
     "foliage_color": 10533296,
     "grass_color": 10533296

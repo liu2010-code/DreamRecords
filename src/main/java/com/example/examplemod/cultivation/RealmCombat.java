@@ -78,12 +78,14 @@ public final class RealmCombat {
         @Override public void appendHoverText(ItemStack stack, Item.TooltipContext ctx, java.util.List<Component> lines,
                                               net.minecraft.world.item.TooltipFlag flag) {
             super.appendHoverText(stack, ctx, lines, flag);
+            lines.add(RealmRules.minimum(1));
             lines.add(Component.translatable(ward ? "guardian.sword_tip" : "flight.tip"));
             if (!ward) lines.add(Component.translatable("guardian.summon_tip"));
         }
         @Override public InteractionResultHolder<ItemStack> use(Level world, Player player, InteractionHand hand) {
             var stack = player.getItemInHand(hand);
             if (!(player instanceof ServerPlayer p)) return InteractionResultHolder.success(stack);
+            if (!RealmRules.require(p, 1)) return InteractionResultHolder.fail(stack);
             boolean success;
             if (ward) {
                 success = !p.getCooldowns().isOnCooldown(this) && Cultivation.spendQi(p,4);
@@ -115,6 +117,15 @@ public final class RealmCombat {
         return true;
     }
 
+    @SubscribeEvent(priority = net.neoforged.bus.api.EventPriority.HIGHEST)
+    public static void swordStrike(LivingIncomingDamageEvent event) {
+        var source = event.getSource();
+        if (!(source.getDirectEntity() instanceof ServerPlayer p) || source.getEntity() != p
+                || !source.is(net.minecraft.world.damagesource.DamageTypes.PLAYER_ATTACK)
+                || !(p.getMainHandItem().getItem() instanceof SpiritSword)) return;
+        if (!RealmRules.require(p, 1) || RealmRules.tier(event.getEntity()) > 1) event.setCanceled(true);
+    }
+
     @SubscribeEvent public static void parry(LivingIncomingDamageEvent event) {
         if (!(event.getEntity() instanceof ServerPlayer p) || !p.isHolding(WARD_SWORD.get()) || !p.hasData(PARRY)
                 || p.getData(PARRY) < p.server.overworld().getGameTime()
@@ -122,6 +133,7 @@ public final class RealmCombat {
                 || attacker == p || attacker.distanceToSqr(p) > 16
                 || attacker.position().subtract(p.position()).normalize().dot(p.getLookAngle()) < .25) return;
         p.removeData(PARRY);
+        if (RealmRules.tier(p) < 1 || RealmRules.tier(attacker) > 1) return;
         event.setCanceled(true);
         attacker.knockback(.7,p.getX()-attacker.getX(),p.getZ()-attacker.getZ());
         var data = Techniques.data(p);

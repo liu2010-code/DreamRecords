@@ -3,15 +3,16 @@
   "downfall": 0.67,
   "has_precipitation": true,
   "effects": {
-    "fog_color": 12638463,
+    "particle": { "options": { "type": "minecraft:white_ash" }, "probability": 0.003 },
+    "fog_color": 13285336,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
       "sound": "minecraft:ambient.cave",
       "tick_delay": 6000
     },
-    "sky_color": 11843517,
-    "water_color": 4159204,
+    "sky_color": 9538237,
+    "water_color": 4487059,
     "water_fog_color": 329011,
     "foliage_color": 8689016,
     "grass_color": 8689016

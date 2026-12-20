@@ -81,6 +81,10 @@ public final class CrystalSmithingGameTests {
         enemy.setNoGravity(true);
         var eye = BlockPos.containing(player.getEyePosition());
         int baseline = level.getBrightness(LightLayer.BLOCK, eye);
+        var guardian = com.example.examplemod.cultivation.RealmCombat.GUARDIAN.get().create(level);
+        guardian.moveTo(player.getX() + 2, player.getY(), player.getZ());
+        guardian.setNoGravity(true);
+        level.addFreshEntity(guardian);
         var green = forge(helper, player, QINGLONG_YANYUEDAO.toStack(), HIJAB_ESSENCE.get());
         var redGreen = forge(helper, player, green, TORCH_ESSENCE.get());
         var axe = forge(helper, player, redGreen, PRAYER_BEAD_ESSENCE.get());
@@ -94,6 +98,8 @@ public final class CrystalSmithingGameTests {
             player.setItemInHand(InteractionHand.MAIN_HAND, axe);
             enemy.clearFire();
         }).thenIdle(7).thenExecute(() -> {
+            helper.assertTrue(!guardian.isOnFire() && !guardian.isNoAi(), "Axe suppressed a higher realm");
+            guardian.discard();
             helper.assertTrue(!GoldenBell.active(player) && enemy.isOnFire() && enemy.isNoAi(), "A fresh axe must start with shield off and both passive powers active");
             player.gameMode.useItem(player, level, axe, InteractionHand.MAIN_HAND);
             helper.assertTrue(GoldenBell.active(player) && enemy.isOnFire() && enemy.isNoAi() && level.getBrightness(LightLayer.BLOCK, eye) == 15, "Final axe must grant all powers");

@@ -17,6 +17,40 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(MODID)
 @PrefixGameTestTemplate(false)
 public final class RealmGameTests {
+    @GameTest(templateNamespace="minecraft",template="ling_grove",batch="realm_suppression")
+    public static void suppression(GameTestHelper h) {
+        var p = GameTestPlayers.join(h);
+        var guard = RealmCombat.GUARDIAN.get().create(h.getLevel());
+        try {
+            place(h,p);
+            for (int i=0; i<61; i++) p.tick();
+            guard.moveTo(p.getX()+1,p.getY(),p.getZ());
+            h.getLevel().addFreshEntity(guard);
+            p.setItemInHand(InteractionHand.MAIN_HAND, QINGLONG_YANYUEDAO.toStack());
+            float before = guard.getHealth();
+            guard.hurt(p.damageSources().playerAttack(p), 30);
+            h.assertTrue(guard.getHealth() == before && !guard.hasEffect(com.example.examplemod.QinglongBladeItem.ARMOR_REND),
+                    "Condensation blade bypassed a foundation target");
+            p.setItemInHand(InteractionHand.MAIN_HAND, WISP_TORCH.toStack());
+            p.setItemInHand(InteractionHand.OFF_HAND, KAIYUAN_PRAYER_BEAD.toStack());
+            KAIYUAN_PRAYER_BEAD.get().use(p.level(),p,InteractionHand.OFF_HAND);
+            h.assertTrue(com.example.examplemod.GoldenBell.active(p),"Bell not raised");
+            RealmRules.guard(p, 120, 0);
+            p.invulnerableTime = 0;
+            float hp = p.getHealth();
+            p.hurt(p.damageSources().mobAttack(guard), 5);
+            h.assertTrue(p.getHealth() < hp && com.example.examplemod.GoldenBell.broken(p)
+                    && !com.example.examplemod.GoldenBell.active(p)
+                    && !p.hasEffect(net.minecraft.world.effect.MobEffects.DAMAGE_RESISTANCE), "Higher realm failed to break wards");
+            KAIYUAN_PRAYER_BEAD.get().use(p.level(),p,InteractionHand.OFF_HAND);
+            h.assertTrue(!com.example.examplemod.GoldenBell.active(p), "Bell cooldown bypass");
+            h.succeed();
+        } finally {
+            guard.discard();
+            p.server.getPlayerList().remove(p);
+        }
+    }
+
     private static BlockPos place(GameTestHelper h, ServerPlayer p) {
         var floor = h.absolutePos(new BlockPos(0,5,0));
         h.getLevel().setBlockAndUpdate(floor, Blocks.CHISELED_STONE_BRICKS.defaultBlockState());
@@ -179,6 +213,14 @@ public final class RealmGameTests {
             com.example.examplemod.technique.Techniques.learn(p,body);
             com.example.examplemod.technique.Techniques.equip(p,body,false);
             p.setItemInHand(InteractionHand.MAIN_HAND,RealmCombat.WARD_SWORD.toStack());
+            int before = Cultivation.get(p).qi();
+            h.assertTrue(RealmCombat.WARD_SWORD.get().use(p.level(),p,InteractionHand.MAIN_HAND).getResult()
+                    == net.minecraft.world.InteractionResult.FAIL && Cultivation.get(p).qi() == before, "Low rank used guardian sword");
+            Cultivation.awardExperience(p, 100000);
+            for (int n = 0; n < 3; n++) {
+                Cultivation.restoreQi(p, 10000);
+                h.assertTrue(Cultivation.breakthrough(p) == Cultivation.Result.SUCCESS, "Foundation fixture");
+            }
             int qi=Cultivation.get(p).qi();
             float hp=p.getHealth();
             RealmCombat.WARD_SWORD.get().use(p.level(),p,InteractionHand.MAIN_HAND);

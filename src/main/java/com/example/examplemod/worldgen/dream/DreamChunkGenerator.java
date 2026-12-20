@@ -42,8 +42,9 @@ public final class DreamChunkGenerator extends ChunkGenerator {
     }
 
     @Override public CompletableFuture<ChunkAccess> fillFromNoise(Blender blender, RandomState random, StructureManager structures, ChunkAccess chunk) {
-        var ocean = chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.OCEAN_FLOOR_WG);
-        var surface = chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.WORLD_SURFACE_WG);
+        // Create both maps even for empty chunks. ProtoChunk updates them as each block is placed.
+        chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.OCEAN_FLOOR_WG);
+        chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.WORLD_SURFACE_WG);
         var pos = new BlockPos.MutableBlockPos();
         for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) {
             int worldX = chunk.getPos().getBlockX(x), worldZ = chunk.getPos().getBlockZ(z);
@@ -53,8 +54,6 @@ public final class DreamChunkGenerator extends ChunkGenerator {
                 BlockState state = column.at(y);
                 if (state.isAir()) continue;
                 chunk.setBlockState(pos.set(worldX,y,worldZ), state, false);
-                ocean.update(x,y,z,state);
-                surface.update(x,y,z,state);
             }
         }
         return CompletableFuture.completedFuture(chunk);

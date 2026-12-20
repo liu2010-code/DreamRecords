@@ -13,6 +13,34 @@ import net.neoforged.neoforge.gametest.*;
 @GameTestHolder(MODID)
 @PrefixGameTestTemplate(false)
 public final class SectGameTests {
+    @GameTest(templateNamespace = "minecraft", template = "empty")
+    public static void oneHeadquarters(GameTestHelper h) {
+        int main = 0;
+        for (var site : Sect.values()) {
+            if (site.headquarters()) main++;
+            h.assertTrue(Math.hypot(site.x, site.z) < 480 && SectSites.nearby(site.x, site.z) == site,
+                    "Sect must be near the shared arrival");
+            int chunks = 0;
+            for (int dx = -160; dx < 160; dx += 16) for (int dz = -160; dz < 160; dz += 16) {
+                int x = site.x + dx, z = site.z + dz;
+                h.assertTrue((x & 15) == 0 && (z & 15) == 0 && SectSites.nearby(x, z) == site
+                        && SectSites.distance(site, x + 15, z + 15) <= 0, "Unaligned or overlapping campus");
+                chunks++;
+            }
+            h.assertTrue(chunks == 400 && SectSites.distance(site,site.x+160,site.z) > 0
+                    && SectSites.distance(site,site.x,site.z-161) > 0, "Campus footprint changed");
+            h.assertTrue(SectSites.nearby(site.x + 11200, site.z) == null, "Repeated sect outside arrival basin");
+            for (var office : Sect.Office.values()) {
+                var pos = site.position(office);
+                h.assertTrue(SectSites.nearby(pos.getX(), pos.getZ()) == site, "Overlapping sect posts");
+                if (!site.headquarters()) h.assertTrue(Sect.TAIXU.rank(office).index() - site.rank(office).index() == 3,
+                        "Wrong realm gap");
+            }
+        }
+        h.assertTrue(main == 1, "Expected one headquarters");
+        h.succeed();
+    }
+
     private static SectMenu visit(GameTestHelper h, ServerPlayer p, Sect sect, Sect.Office office) {
         var npc = SectResident.RESIDENTS.get(sect).get(office).get().create(h.getLevel());
         var pos = h.absolutePos(new BlockPos(2, 3, 2));
@@ -105,6 +133,39 @@ public final class SectGameTests {
 
     private static void act(GameTestHelper h, ServerPlayer p, SectMenu menu, SectMenu.Action action) {
         h.assertTrue(menu.clickMenuButton(p, action.ordinal()), "Rejected " + action);
+    }
+
+    @GameTest(templateNamespace = "minecraft", template = "empty", batch = "sects")
+    public static void libraryRankAndClaims(GameTestHelper h) {
+        var p = GameTestPlayers.join(h);
+        var manual = com.example.examplemod.DreamRecords.TECHNIQUE_MANUAL.get();
+        try {
+            var sect = Sect.TAIXU;
+            var elder = visit(h, p, sect, Sect.Office.ELDER);
+            act(h, p, elder, SectMenu.Action.NEXT_BOOK);
+            act(h, p, elder, SectMenu.Action.TAKE_BOOK);
+            h.assertTrue(!elder.claimed() && p.getInventory().countItem(manual) == 0, "Rank lock bypassed");
+            com.example.examplemod.cultivation.Cultivation.awardExperience(p, 200);
+            com.example.examplemod.cultivation.Cultivation.restoreQi(p, Integer.MAX_VALUE);
+            com.example.examplemod.cultivation.Cultivation.breakthrough(p);
+            act(h, p, elder, SectMenu.Action.TAKE_BOOK);
+            h.assertTrue(elder.claimed() && p.getInventory().countItem(manual) == 1, "Missing manual after breakthrough");
+            elder = visit(h, p, sect, Sect.Office.ELDER);
+            act(h, p, elder, SectMenu.Action.NEXT_BOOK);
+            act(h, p, elder, SectMenu.Action.TAKE_BOOK);
+            h.assertTrue(p.getInventory().countItem(manual) == 1, "Duplicate manual");
+            var master = visit(h, p, sect, Sect.Office.MASTER);
+            h.assertTrue(!master.clickMenuButton(p, SectMenu.Action.TAKE_BOOK.ordinal()), "Wrong office");
+            elder = visit(h, p, sect, Sect.Office.ELDER);
+            for (int i = 0; i < p.getInventory().items.size(); i++)
+                p.getInventory().setItem(i, new ItemStack(Items.BRICK, 64));
+            act(h, p, elder, SectMenu.Action.TAKE_BOOK);
+            h.assertTrue(!elder.claimed(), "Full inventory consumed claim");
+            p.getInventory().setItem(0, ItemStack.EMPTY);
+            act(h, p, elder, SectMenu.Action.TAKE_BOOK);
+            h.assertTrue(elder.claimed() && p.getInventory().countItem(manual) == 1, "Retry failed");
+            h.succeed();
+        } finally { p.server.getPlayerList().remove(p); }
     }
 
     @GameTest(templateNamespace = "minecraft", template = "empty", batch = "sects")

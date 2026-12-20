@@ -40,10 +40,10 @@ public final class SectResident extends PathfinderMob {
     public static void register(IEventBus bus) {
         TYPES.register(bus);
         SectMenu.MENUS.register(bus);
-        bus.addListener((EntityAttributeCreationEvent e) -> RESIDENTS.values().forEach(offices ->
+        bus.addListener((EntityAttributeCreationEvent e) -> RESIDENTS.forEach((sect, offices) ->
                 offices.forEach((office, type) -> e.put(type.get(), Mob.createMobAttributes()
-                        .add(Attributes.MAX_HEALTH, office == Sect.Office.MASTER ? 60 : 32)
-                        .add(Attributes.MOVEMENT_SPEED, .28).add(Attributes.ATTACK_DAMAGE, office == Sect.Office.MASTER ? 7 : 4)
+                        .add(Attributes.MAX_HEALTH, 32 + 6 * sect.rank(office).index())
+                        .add(Attributes.MOVEMENT_SPEED, .28).add(Attributes.ATTACK_DAMAGE, 4 + sect.rank(office).index())
                         .add(Attributes.FOLLOW_RANGE, 20).build()))));
     }
 
@@ -68,6 +68,10 @@ public final class SectResident extends PathfinderMob {
         npc.restrictTo(pos, 3);
         npc.moveTo(pos.getX() + .5, pos.getY(), pos.getZ() + .5, 0, 0);
         return npc;
+    }
+
+    @Override public net.minecraft.network.chat.Component getTypeName() {
+        return super.getTypeName().copy().append(" · ").append(sect.rank(office).name());
     }
 
     @Override protected void registerGoals() {

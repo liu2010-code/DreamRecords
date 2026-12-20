@@ -1,5 +1,7 @@
 package com.example.examplemod.mineral;
 
+import com.example.examplemod.cultivation.RealmRules;
+
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import java.util.List;
@@ -109,9 +111,37 @@ public final class OreQuality {
         return (base * percent(registries, effect, grade) + 50) / 100;
     }
 
+    // Ore, raw drop and smelted material share one realm. Purity is an independent axis.
+    static int tier(ItemStack stack) {
+        String id = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+        if (id.startsWith("raw_")) id = id.substring(4);
+        if (id.endsWith("_ore")) id = id.substring(0, id.length() - 4);
+        return switch (id) {
+            case "cloudstone", "wood_jade" -> 0;
+            case "ember_crystal", "moon_jade" -> 1;
+            case "frost_marrow", "thunderstone" -> 2;
+            case "ruin_iron", "yin_stone" -> 3;
+            case "star_sand", "stellar_iron" -> 4;
+            case "voidstone", "abyss_core" -> 5;
+            default -> 0;
+        };
+    }
+
+    public static boolean canRefine(net.minecraft.server.level.ServerPlayer p, ItemStack stack) {
+        return RealmRules.require(p, tier(stack));
+    }
+
     private static void tooltip(ItemTooltipEvent event) {
         var stack = event.getItemStack();
+        if (stack.is(com.example.examplemod.DreamRecords.TEAL_HIJAB.get())
+                || stack.is(com.example.examplemod.DreamRecords.KAIYUAN_PRAYER_BEAD.get())
+                || stack.is(com.example.examplemod.DreamRecords.WISP_TORCH.get())
+                || stack.is(com.example.examplemod.DreamRecords.QINGLONG_YANYUEDAO.get())
+                || stack.is(com.example.examplemod.DreamRecords.KAITIAN_AXE.get()))
+            event.getToolTip().add(Component.translatable("dreamrecords.mortal_relic"));
         if (stack.is(MINERALS) || stack.has(GRADE.get()) || stack.has(KNOWN.get())) {
+            if (stack.is(MINERALS)) event.getToolTip().add(Component.translatable("dreamrecords.refining_rank",
+                    com.example.examplemod.cultivation.Rank.ORDER.get(tier(stack) * 3).name()));
             int grade = grade(stack);
             event.getToolTip().add(Component.translatable("ore_quality.pattern." + grade));
             if (known(stack)) event.getToolTip().add(Component.translatable("ore_quality.grade." + grade));

@@ -20,6 +20,14 @@ public final class SectRecords {
         return pages.getCompound(key);
     }
 
+    static boolean claimed(ServerPlayer p, Sect sect, net.minecraft.resources.ResourceLocation id) {
+        return ledger(p, sect).getBoolean("manual." + id);
+    }
+
+    static void markClaimed(ServerPlayer p, Sect sect, net.minecraft.resources.ResourceLocation id) {
+        ledger(p, sect).putBoolean("manual." + id, true);
+    }
+
     public static String school(ServerPlayer p) { return Journal.pages(p).getString(SCHOOL); }
     public static boolean confirmMentor(ServerPlayer p, Sect sect) {
         if (!sect.joinable() || !school(p).isEmpty() && !sect.id.equals(school(p))) return false;

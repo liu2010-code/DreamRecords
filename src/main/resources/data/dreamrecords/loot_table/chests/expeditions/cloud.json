@@ -44,6 +44,56 @@
           "name": "dreamrecords:holding_ring"
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dreamrecords:technique_manual",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "technique": "dreamrecords:jade_breath"
+                },
+                "minecraft:custom_model_data": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dreamrecords:technique_manual",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "technique": "dreamrecords:wind_step"
+                },
+                "minecraft:custom_model_data": 4
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dreamrecords:technique_manual",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "technique": "dreamrecords:thunder_finger"
+                },
+                "minecraft:custom_model_data": 2
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

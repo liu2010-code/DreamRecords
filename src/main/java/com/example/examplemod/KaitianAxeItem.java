@@ -60,6 +60,10 @@ public final class KaitianAxeItem extends CrystalWeaponItem {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack axe = player.getItemInHand(hand);
         if (!level.isClientSide) {
+            if (GoldenBell.broken(player)) {
+                player.displayClientMessage(Component.translatable("dreamrecords.bell_broken"), true);
+                return InteractionResultHolder.fail(player.getItemInHand(hand));
+            }
             boolean enabled = !axe.getOrDefault(WeaponCrystal.AXE_SHIELD.get(), false);
             axe.set(WeaponCrystal.AXE_SHIELD.get(), enabled);
             if (enabled) {

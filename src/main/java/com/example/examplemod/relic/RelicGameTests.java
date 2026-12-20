@@ -63,6 +63,9 @@ public final class RelicGameTests {
             Techniques.learn(p, id("thunder_finger"));
             Techniques.equip(p, id("thunder_finger"), false);
             p.setItemInHand(InteractionHand.OFF_HAND, new ItemStack(com.example.examplemod.arts.Arts.mineral("ember_crystal"), 8));
+            int qiBefore = Cultivation.get(p).qi();
+            h.assertTrue(Relics.act(p,key,REFINE) == Relics.Result.LOCKED && p.getOffhandItem().getCount() == 8
+                    && Cultivation.get(p).qi() == qiBefore, "Cross-realm crystal refinement");
             reach(p, 3);
             h.assertTrue(Relics.act(p,key,REFINE) == Relics.Result.TRAINED && Relics.data(p).collection().get(key).growth() == 6, "Linked refinement");
             while (Relics.data(p).collection().get(key).level() < 5) {

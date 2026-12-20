@@ -1,5 +1,7 @@
 package com.example.examplemod;
 
+import com.example.examplemod.cultivation.RealmRules;
+
 import java.util.HashSet;
 import java.util.Set;
 import net.minecraft.core.BlockPos;
@@ -34,7 +36,7 @@ public final class WispTorchEffects {
             sources.add(BlockPos.containing(player.getEyePosition()));
             if (!level.isClientSide && level.getGameTime() % 5 == 0) {
                 for (LivingEntity target : level.getEntitiesOfClass(LivingEntity.class,
-                        player.getBoundingBox().inflate(BURN_RADIUS), target -> target != player && target.isAlive()
+                        player.getBoundingBox().inflate(BURN_RADIUS), target -> target != player && RealmRules.tier(target) == 0 && target.isAlive()
                                 && !target.isSpectator() && !target.fireImmune() && player.distanceToSqr(target) <= BURN_RADIUS * BURN_RADIUS)) {
                     target.igniteForSeconds(2);
                 }

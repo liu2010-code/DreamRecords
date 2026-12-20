@@ -44,6 +44,56 @@
           "name": "dreamrecords:void_storage_ring"
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dreamrecords:technique_manual",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "technique": "dreamrecords:star_lance"
+                },
+                "minecraft:custom_model_data": 2
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dreamrecords:technique_manual",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "technique": "dreamrecords:star_alignment"
+                },
+                "minecraft:custom_model_data": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dreamrecords:technique_manual",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "technique": "dreamrecords:thunder_finger"
+                },
+                "minecraft:custom_model_data": 2
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

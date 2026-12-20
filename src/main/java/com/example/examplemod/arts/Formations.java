@@ -1,5 +1,7 @@
 package com.example.examplemod.arts;
 
+import com.example.examplemod.cultivation.RealmRules;
+
 import static com.example.examplemod.DreamRecords.MODID;
 import static net.minecraft.commands.Commands.literal;
 import com.example.examplemod.cultivation.Cultivation;
@@ -138,12 +140,12 @@ public final class Formations {
         level.sendParticles(ParticleTypes.ENCHANT, center.getX()+.5, center.getY()+1.1, center.getZ()+.5, 12, 1,.25,1,.1);
         switch (field.getString("mode")) {
             case "ATTACK" -> {
-                for (var mob : level.getEntitiesOfClass(Mob.class, area, m -> m instanceof Enemy && !p.isAlliedTo(m)))
+                for (var mob : level.getEntitiesOfClass(Mob.class, area, m -> m instanceof Enemy && !p.isAlliedTo(m) && RealmRules.tier(m) <= RealmRules.tier(p)))
                     mob.hurt(p.damageSources().indirectMagic(p,p), 2 + power);
             }
             case "GUARD" -> {
                 for (var ally : level.getPlayers(a -> area.contains(a.position()) && (a == p || a.isAlliedTo(p))))
-                    ally.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 60));
+                    RealmRules.guard(ally, 60, RealmRules.tier(p));
             }
             case "SCHOOL" -> {
                 String school = field.getString("school");

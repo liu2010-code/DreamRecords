@@ -19,7 +19,7 @@ public final class Arts {
         var data = Techniques.data(player);
         var id = data.equipped().get(category);
         var art = id == null ? null : Techniques.find(player, id);
-        int practice = art != null && data.learned().containsKey(id)
+        int practice = art != null && art.category() == category && data.learned().containsKey(id)
                 && Cultivation.get(player).rank().index() >= art.rank().index() ? 1 : 0;
         return practice + (Relics.hasActiveRelic(player) ? 1 : 0);
     }

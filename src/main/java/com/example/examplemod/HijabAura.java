@@ -1,5 +1,7 @@
 package com.example.examplemod;
 
+import com.example.examplemod.cultivation.RealmRules;
+
 import com.mojang.serialization.Codec;
 import java.util.HashSet;
 import java.util.Set;
@@ -39,7 +41,7 @@ public final class HijabAura {
                     && !WeaponCrystal.GREEN.heldBy(player)
                     && !(ModList.get().isLoaded("curios") && HijabCurios.isWorn(player))) continue;
             affected.addAll(level.getEntitiesOfClass(Mob.class, player.getBoundingBox().inflate(RADIUS),
-                    mob -> mob instanceof Enemy && mob.isAlive() && player.distanceToSqr(mob) <= RADIUS * RADIUS));
+                    mob -> mob instanceof Enemy && RealmRules.tier(mob) == 0 && mob.isAlive() && player.distanceToSqr(mob) <= RADIUS * RADIUS));
         }
     }
 

@@ -18,6 +18,8 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 @EventBusSubscriber(modid = DreamRecords.MODID, value = Dist.CLIENT)
 public class DreamRecordsClient {
     public DreamRecordsClient(ModContainer container, IEventBus modBus) {
+        modBus.addListener(LingGrassColors::sampleTurf);
+        modBus.addListener(LingGrassColors::register);
         com.example.examplemod.technique.TechniqueClient.register(modBus);
         com.example.examplemod.relic.RelicClient.register(modBus);
         modBus.addListener((net.neoforged.neoforge.client.event.RegisterMenuScreensEvent event) -> event.register(

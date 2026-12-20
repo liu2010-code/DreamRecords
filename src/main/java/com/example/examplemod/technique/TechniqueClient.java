@@ -2,6 +2,7 @@ package com.example.examplemod.technique;
 
 import com.mojang.blaze3d.platform.InputConstants;
 import com.example.examplemod.cultivation.RealmCombat;
+import java.util.Arrays;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -22,7 +23,8 @@ public final class TechniqueClient {
     private static final KeyMapping LAND = new KeyMapping("key.flight.land", GLFW.GLFW_KEY_G, GROUP);
     private static final KeyMapping JOURNAL = new KeyMapping("key.dao.journal", GLFW.GLFW_KEY_U, GROUP);
     private static final KeyMapping CATALOG = new KeyMapping("key.technique.catalog", GLFW.GLFW_KEY_K, GROUP);
-    private static final KeyMapping[] SLOTS = java.util.Arrays.stream(Technique.Category.values())
+    private static final Technique.Category[] CATEGORIES = Technique.Category.values();
+    private static final KeyMapping[] SLOTS = Arrays.stream(CATEGORIES)
             .map(category -> new KeyMapping("key.technique.cast." + category.id, InputConstants.UNKNOWN.getValue(), GROUP))
             .toArray(KeyMapping[]::new);
 
@@ -73,10 +75,9 @@ public final class TechniqueClient {
             mc.setScreen(new TechniqueScreen());
             return;
         }
-        var data = Techniques.data(mc.player);
-        for (var category : Technique.Category.values()) {
-            if (SLOTS[category.ordinal()].consumeClick()) {
-                var id = data.equipped().get(category);
+        for (int slot = 0; slot < SLOTS.length; slot++) {
+            if (SLOTS[slot].consumeClick()) {
+                var id = Techniques.data(mc.player).equipped().get(CATEGORIES[slot]);
                 if (id != null) mc.player.connection.sendCommand("technique cast " + id);
             }
         }

@@ -55,6 +55,56 @@
           ]
         }
       ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dreamrecords:technique_manual",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "technique": "dreamrecords:restoring_circle"
+                },
+                "minecraft:custom_model_data": 5
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dreamrecords:technique_manual",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "technique": "dreamrecords:warming_breath"
+                },
+                "minecraft:custom_model_data": 1
+              }
+            }
+          ]
+        },
+        {
+          "type": "minecraft:item",
+          "name": "dreamrecords:technique_manual",
+          "functions": [
+            {
+              "function": "minecraft:set_components",
+              "components": {
+                "minecraft:custom_data": {
+                  "technique": "dreamrecords:jade_breath"
+                },
+                "minecraft:custom_model_data": 1
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

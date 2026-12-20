@@ -30,6 +30,15 @@ public final class CultivationGameTests {
             Cultivation.tick(new PlayerTickEvent.Post(p));
             h.assertTrue(Cultivation.get(p).qi() == start.stats().regenPerSecond(), "Qi regeneration");
             h.assertTrue(Cultivation.get(p).experience() == start.experience() + start.stats().practicePerSecond(), "Grounded practice");
+            var heart = com.example.examplemod.technique.Techniques.id("jade_breath");
+            com.example.examplemod.technique.Techniques.learn(p, heart);
+            com.example.examplemod.technique.Techniques.equip(p, heart, false);
+            long first = Cultivation.get(p).experience();
+            p.tickCount += 20;
+            Cultivation.tick(new PlayerTickEvent.Post(p));
+            h.assertTrue(Cultivation.get(p).experience() == first + start.stats().practicePerSecond() + 1,
+                    "Equipped heart technique did not increase practice");
+            Cultivation.spendQi(p, Cultivation.get(p).qi());
             Cultivation.awardExperience(p, Long.MAX_VALUE);
             var before = Cultivation.get(p);
             h.assertTrue(Cultivation.breakthrough(p) == Cultivation.Result.NEED_QI && before.equals(Cultivation.get(p)), "Failed attempt changed state");

@@ -3,7 +3,8 @@
   "downfall": 0.22,
   "has_precipitation": true,
   "effects": {
-    "fog_color": 12638463,
+    "particle": { "options": { "type": "minecraft:reverse_portal" }, "probability": 0.003 },
+    "fog_color": 10057132,
     "mood_sound": {
       "block_search_extent": 8,
       "offset": 2.0,
@@ -16,8 +17,8 @@
       "replace_current_music": false,
       "sound": "minecraft:music.overworld.deep_dark"
     },
-    "sky_color": 6773637,
-    "water_color": 4159204,
+    "sky_color": 5849741,
+    "water_color": 5788324,
     "water_fog_color": 329011,
     "foliage_color": 7957634,
     "grass_color": 7957634

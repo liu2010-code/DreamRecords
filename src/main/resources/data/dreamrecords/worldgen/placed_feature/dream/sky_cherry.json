@@ -1,0 +1,12 @@
+{
+  "feature": "minecraft:cherry",
+  "placement": [
+    { "type": "minecraft:count", "count": 3 },
+    { "type": "minecraft:in_square" },
+    { "type": "minecraft:heightmap", "heightmap": "OCEAN_FLOOR" },
+    { "type": "minecraft:block_predicate_filter", "predicate": {
+      "type": "minecraft:matching_blocks", "offset": [0, -1, 0], "blocks": "dreamrecords:ling_grass_block"
+    }},
+    { "type": "minecraft:biome" }
+  ]
+}
