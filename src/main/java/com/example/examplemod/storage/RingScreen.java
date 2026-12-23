@@ -1,5 +1,6 @@
 package com.example.examplemod.storage;
 
+import com.example.examplemod.ui.DaoStyle;
 import net.minecraft.client.gui.GuiGraphics;
 import java.util.ArrayList;
 import org.lwjgl.glfw.GLFW;
@@ -67,12 +68,12 @@ public final class RingScreen extends AbstractContainerScreen<RingMenu> {
 
     @Override protected void renderBg(GuiGraphics g,float partial,int mx,int my) {
         int x=leftPos,y=topPos;
-        com.example.examplemod.ui.DaoStyle.panel(g, x, y, imageWidth, imageHeight);
+        DaoStyle.panel(g, x, y, imageWidth, imageHeight);
         for (var slot:menu.slots) {
             int sx=x+slot.x-1,sy=y+slot.y-1;
             boolean overflow=slot.index>=menu.capacity && slot.index<menu.visible;
-            g.fill(sx,sy,sx+18,sy+18,overflow?0xff604b35:0xff152620);
-            g.renderOutline(sx,sy,18,18,overflow?0xffc19462:0xff576c5c);
+            g.fill(sx,sy,sx+18,sy+18,overflow?0xff604b35:slot.index < menu.visible ? 0xff222e29 : 0xff1b2420);
+            g.renderOutline(sx,sy,18,18,overflow?0xffc19462:slot.index < menu.visible ? DaoStyle.RULE : 0xff4a554c);
             var view = menu.view(slot.index);
             if (view != null) {
                 if (view.mixed()) g.renderOutline(sx, sy, 18, 18, menu.excessPocket(slot.index) ? 0xffae7869 : 0xffd9b85d);
@@ -90,8 +91,8 @@ public final class RingScreen extends AbstractContainerScreen<RingMenu> {
         g.drawString(font,title,8,6,0xfff4dfb5,false);
         g.drawString(font,playerInventoryTitle,8,inventoryLabelY,0xffe6dbbd,false);
         var count=Component.translatable("ring.capacity",menu.capacity);
-        g.drawString(font,count,imageWidth-8-font.width(count),6,0xffacd4b9,false);
+        g.drawString(font,count,imageWidth-8-font.width(count),6,DaoStyle.MUTED,false);
         g.drawString(font,Component.translatable("ring.pocket.hint", menu.designatedBefore(menu.capacity), menu.pocketLimit),
-                8,imageHeight-13,0xffacd4b9,false);
+                8,imageHeight-13,DaoStyle.MUTED,false);
     }
 }

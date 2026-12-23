@@ -6,15 +6,15 @@
   "pages": [
     {
       "type": "patchouli:text",
-      "text": "第一晚先备床、食物、火把和盾牌。记下营地坐标。出远门前带一条船、备用方块和水桶。$(br2)想先学治疗？把一本书和小麦种子放进合成栏，右键研读青元调息诀。"
+      "text": "主世界先备床、食物、火把和盾牌，记下营地坐标。$(br2)先亲手合成八方云界盘，再寻访古迹。入梦以后才能获得秘籍、研习功法和修炼突破。"
     },
     {
       "type": "patchouli:crafting",
-      "recipe": "dreamrecords:technique/jade_breath"
+      "recipe": "dreamrecords:bafang_cloud_compass"
     },
     {
       "type": "patchouli:text",
-      "text": "$(l)没有罗盘也能出发$()$(br2)按 T 输入 /mengxu 打开任务簿。在「背面的刻痕」下，从关帝庙、开元寺、清净寺、草庵任选一处问渡。点击地名后等候方位，途中可继续步行。"
+      "text": "$(l)合成后问渡$()$(br2)按 T 输入 /mengxu 打开任务簿。在「背面的刻痕」下，从关帝庙、开元寺、清净寺、草庵任选一处问渡。点击地名后等候方位，途中可继续步行。"
     },
     {
       "type": "patchouli:text",

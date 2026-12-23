@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "ripe=true": {
+      "model": "dreamrecords:block/star_tarn_herb"
+    },
+    "ripe=false": {
+      "model": "minecraft:block/fern"
+    }
+  }
+}

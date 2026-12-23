@@ -15,6 +15,12 @@ final class BossBalance {
 
     private BossBalance() {}
 
+    static float skill(net.minecraft.world.entity.player.Player target, float base) {
+        double scale = com.example.examplemod.cultivation.RealmPower.scale(
+                com.example.examplemod.cultivation.Cultivation.get(target).rank());
+        return (float) (base * Math.min(8, Math.pow(scale, .70)));
+    }
+
     static void tick(Mob boss, ServerLevel level, double baseHealth) {
         List<ServerPlayer> players = level.getEntitiesOfClass(ServerPlayer.class,
                 boss.getBoundingBox().inflate(32), p -> p.isAlive() && !p.isSpectator());
@@ -24,7 +30,12 @@ final class BossBalance {
             double normalized = Math.max(0, Math.min(1, average / 12.0));
             // Low-relic parties get 15% less health to preserve a reasonable expedition length.
             // Fully attuned parties get at most 15% more health, so a single relic cannot dominate scaling.
-            double multiplier = .85 + normalized * .30;
+            // Lock scaling at first contact. Late cultivators keep an advantage in old-world ruins.
+            double party = players.stream().mapToDouble(p -> com.example.examplemod.cultivation.RealmPower.scale(
+                    com.example.examplemod.cultivation.Cultivation.get(p).rank())).average().orElse(1);
+            double multiplier = (.85 + normalized * .30) * Math.min(2.45, Math.sqrt(party));
+            var attack = boss.getAttribute(Attributes.ATTACK_DAMAGE);
+            if (attack != null) attack.setBaseValue(attack.getBaseValue() * Math.min(4, Math.sqrt(party)));
             var attribute = boss.getAttribute(Attributes.MAX_HEALTH);
             if (attribute != null) {
                 // Preserve the encounter's current health ratio when applying the

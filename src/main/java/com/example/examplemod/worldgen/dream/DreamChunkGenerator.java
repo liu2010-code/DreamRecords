@@ -77,6 +77,8 @@ public final class DreamChunkGenerator extends ChunkGenerator {
     @Override public void applyCarvers(WorldGenRegion level, long seed, RandomState random, BiomeManager manager, StructureManager structures, ChunkAccess chunk, GenerationStep.Carving step) {}
     @Override public void applyBiomeDecoration(net.minecraft.world.level.WorldGenLevel level, ChunkAccess chunk, StructureManager structures) {
         super.applyBiomeDecoration(level, chunk, structures);
+        DaoRuins.decorate(level, chunk.getPos());
+        com.example.examplemod.arts.SpiritHerbs.scatter(level,chunk.getPos());
         com.example.examplemod.sect.SectSites.decorate(level, chunk.getPos());
         com.example.examplemod.quest.VoyageSites.decorate(level, chunk.getPos());
         com.example.examplemod.exploration.ExpeditionSites.decorate(level, chunk.getPos());

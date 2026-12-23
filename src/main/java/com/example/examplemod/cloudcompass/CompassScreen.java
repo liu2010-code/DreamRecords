@@ -1,5 +1,6 @@
 package com.example.examplemod.cloudcompass;
 
+import com.example.examplemod.ui.DaoStyle;
 import static com.example.examplemod.DreamRecords.MODID;
 import static com.example.examplemod.cloudcompass.CloudCompassItem.text;
 import static com.example.examplemod.cloudcompass.CompassMenu.*;
@@ -12,10 +13,10 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Inventory;
 
 public final class CompassScreen extends AbstractContainerScreen<CompassMenu> {
-    private static final int GOLD = 0xffffdc9f, JADE = 0xff94e7d9, INK = 0xffe2ebe6;
+    private static final int GOLD = DaoStyle.GOLD, JADE = DaoStyle.JADE, INK = DaoStyle.INK;
     private static final ResourceLocation ICON =
             ResourceLocation.fromNamespaceAndPath(MODID, "textures/item/bafang_cloud_compass.png");
-    private final Button[] sites = new Button[CompassSite.ALL.length], tabs = new Button[3];
+    private final DaoStyle.SealButton[] sites = new DaoStyle.SealButton[CompassSite.ALL.length], tabs = new DaoStyle.SealButton[3];
     private Button confirm;
     private int tab;
 
@@ -40,7 +41,7 @@ public final class CompassScreen extends AbstractContainerScreen<CompassMenu> {
                             36,
                             89,
                             text("tab" + i),
-                            b -> {
+                            () -> {
                                 tab = index;
                                 update();
                             });
@@ -53,53 +54,15 @@ public final class CompassScreen extends AbstractContainerScreen<CompassMenu> {
                             61 + (i / 2) * 20,
                             134,
                             text(site.path),
-                            b -> send(i));
+                            () -> send(i));
         }
         confirm =
-                button(10, 189, 272, text("act0"), b -> send((tab + 1) * sites.length + get(SITE)));
+                button(10, 189, 272, text("act0"), () -> send((tab + 1) * sites.length + get(SITE)));
         update();
     }
 
-    private Button button(int x, int y, int w, Component label, Button.OnPress press) {
-        return addRenderableWidget(
-                new Button(
-                        leftPos + x,
-                        topPos + y,
-                        w,
-                        18,
-                        label,
-                        press,
-                        java.util.function.Supplier::get) {
-                    @Override
-                    protected void renderWidget(GuiGraphics g, int mx, int my, float tick) {
-                        boolean action = y == 189, hover = active && isHoveredOrFocused();
-                        int fill =
-                                action && active
-                                        ? (hover ? 0xff378477 : 0xff25695e)
-                                        : hover
-                                                ? 0xff275155
-                                                : !active && !action ? 0xff285555 : 0xff102e35;
-                        int edge =
-                                hover || action && active
-                                        ? 0xffdfbb7c
-                                        : !active && !action ? 0xff9b8759 : 0xff396064;
-                        g.fill(getX(), getY(), getX() + width, getY() + height, fill);
-                        g.renderOutline(getX(), getY(), width, height, edge);
-                        if (!active && !action)
-                            g.fill(
-                                    getX() + 1,
-                                    getY() + 2,
-                                    getX() + 3,
-                                    getY() + height - 2,
-                                    0xffd8b67b);
-                        g.drawCenteredString(
-                                font,
-                                getMessage(),
-                                getX() + width / 2,
-                                getY() + 5,
-                                action && !active ? 0xff9eafa8 : !active ? GOLD : INK);
-                    }
-                });
+    private DaoStyle.SealButton button(int x, int y, int w, Component label, Runnable press) {
+        return addRenderableWidget(DaoStyle.button(label, leftPos + x, topPos + y, w, 18, press));
     }
 
     private void send(int id) {
@@ -134,11 +97,12 @@ public final class CompassScreen extends AbstractContainerScreen<CompassMenu> {
     }
 
     private void update() {
-        for (int i = 0; i < tabs.length; i++) tabs[i].active = i != tab;
+        for (int i = 0; i < tabs.length; i++) tabs[i].setSelected(i == tab);
         for (var site : CompassSite.ALL) {
             int i = site.ordinal();
             var b = sites[i];
-            b.active = i != get(SITE) && get(BUSY) == 0;
+            b.setSelected(i == get(SITE));
+            if (get(BUSY) != 0) b.active = false;
             String mark =
                     tab == 2
                             ? ((get(UNLOCKS) & (1 << i)) != 0 ? "open_site" : "locked_site")
@@ -156,11 +120,9 @@ public final class CompassScreen extends AbstractContainerScreen<CompassMenu> {
     @Override
     protected void renderBg(GuiGraphics g, float tick, int mx, int my) {
         int x = leftPos, y = topPos;
-        g.fillGradient(x, y, x + imageWidth, y + imageHeight, 0xff173c40, 0xff081b25);
-        g.renderOutline(x, y, imageWidth, imageHeight, 0xffbd985a);
-        g.renderOutline(x + 3, y + 3, imageWidth - 6, imageHeight - 6, 0xff355653);
+        DaoStyle.panel(g, x, y, imageWidth, imageHeight);
         g.blit(ICON, x + 10, y + 6, 0, 0, 26, 26, 26, 26);
-        g.fill(x + 10, y + 103, x + 282, y + 104, 0xff466661);
+        g.fill(x + 10, y + 103, x + 282, y + 104, DaoStyle.RULE);
     }
 
     @Override
@@ -186,10 +148,10 @@ public final class CompassScreen extends AbstractContainerScreen<CompassMenu> {
             line(g, 153, text("estimate", get(STEP), get(REMAIN), get(REMAIN) + width), JADE);
         if (tab == 0 && target == 0) line(g, 125, text("scan_hint"), INK);
         if (tab == 2) line(g, 125, text(cost() > 0 ? "anchor_hint" : "visit_hint"), INK);
-        line(g, 171, text("terms", cost(), cd()), JADE);
+        line(g, 165, text("terms", cost(), cd()), JADE);
         int status = get(STATUS);
         if (status > 0 && status < MESSAGES.length && !(status == 1 && get(BUSY) == 0))
-            line(g, 188, text(MESSAGES[status]), INK);
+            line(g, 177, text(MESSAGES[status]), INK);
     }
 
     private void line(GuiGraphics g, int y, Component line, int color) {

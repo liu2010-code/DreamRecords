@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "ripe=true": {
+      "model": "dreamrecords:block/cloud_peaks_herb"
+    },
+    "ripe=false": {
+      "model": "minecraft:block/fern"
+    }
+  }
+}

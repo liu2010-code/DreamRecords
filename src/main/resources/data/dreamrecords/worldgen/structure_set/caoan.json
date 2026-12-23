@@ -1,1 +1,15 @@
-{"structures":[{"structure":"dreamrecords:caoan","weight":1}],"placement":{"type":"minecraft:random_spread","spacing":32,"separation":12,"salt":47028916}}
+{
+  "structures": [
+    {
+      "structure": "dreamrecords:caoan",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 18,
+    "separation": 11,
+    "salt": 47028916,
+    "exclusion_zone": {"other_set": "dreamrecords:kaiyuan_temple", "chunk_count": 10}
+  }
+}

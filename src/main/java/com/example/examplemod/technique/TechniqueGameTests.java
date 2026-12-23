@@ -32,14 +32,21 @@ public final class TechniqueGameTests {
                 var table = level.getServer().reloadableRegistries().getLootTable(net.minecraft.resources.ResourceKey.create(
                         net.minecraft.core.registries.Registries.LOOT_TABLE, key));
                 var seen = new java.util.HashSet<net.minecraft.resources.ResourceLocation>();
+                int medicines = 0;
                 for (int seed = 1; seed <= 32; seed++) {
-                    var books = table.getRandomItems(params, seed).stream()
+                    var loot = table.getRandomItems(params, seed);
+                    for (var stack : loot) {
+                        String path = net.minecraft.core.registries.BuiltInRegistries.ITEM.getKey(stack.getItem()).getPath();
+                        if (path.endsWith("_pill") || path.endsWith("_draught") || path.startsWith("advance_pill_")) medicines++;
+                    }
+                    var books = loot.stream()
                             .filter(s -> s.is(DreamRecords.TECHNIQUE_MANUAL.get())).toList();
                     h.assertTrue(books.size() == 1 && books.getFirst().getCount() == 1, "Manual count " + key);
                     var id = TechniqueManual.technique(books.getFirst());
                     h.assertTrue(id != null && level.registryAccess().registryOrThrow(Techniques.KEY).containsKey(id), "Invalid manual " + key);
                     seen.add(id);
                 }
+                h.assertTrue(medicines > 0 && medicines < 32, "Medicine rolls " + key);
                 h.assertTrue(seen.size() == 3, "Unexpected manual pool " + key);
             }
         }
@@ -49,7 +56,7 @@ public final class TechniqueGameTests {
     @GameTest(templateNamespace = "minecraft", template = "empty", batch = "techniques")
     public static void starterEffects(GameTestHelper h) {
         var server = h.getLevel().getServer();
-        var player = GameTestPlayers.join(h);
+        var player = GameTestPlayers.dreamFixture(h);
         var zombie = EntityType.ZOMBIE.create(h.getLevel());
         try {
             Cultivation.awardExperience(player, 200);
@@ -107,7 +114,7 @@ public final class TechniqueGameTests {
     public static void manualsCastingAndPersistence(GameTestHelper h) {
         var server = h.getLevel().getServer();
         var players = server.getPlayerList();
-        var player = GameTestPlayers.join(h);
+        var player = GameTestPlayers.dreamFixture(h);
         var other = GameTestPlayers.join(h);
         try {
             player.setGameMode(GameType.SURVIVAL);
@@ -117,9 +124,9 @@ public final class TechniqueGameTests {
             var item = DreamRecords.TECHNIQUE_MANUAL.get();
             h.assertTrue(Techniques.catalog(player).size() >= 5, "Missing bundled definitions");
             h.assertTrue(Techniques.equip(player, jade, false) == Techniques.Result.NOT_LEARNED, "Equipped an unlearned technique");
-            var workbench = server.getRecipeManager().byKey(Techniques.id("technique/jade_breath")).orElseThrow();
-            ItemStack manual = workbench.value().getResultItem(server.registryAccess()).copy();
-            h.assertTrue(manual.is(item) && jade.equals(TechniqueManual.technique(manual)), "Crafted manual lacks its definition ID");
+            h.assertTrue(server.getRecipeManager().byKey(Techniques.id("technique/jade_breath")).isEmpty(),
+                    "Overworld manual recipe still present");
+            ItemStack manual = TechniqueManual.stack(item, jade, Techniques.find(player, jade));
             manual.setCount(2);
             player.setItemInHand(InteractionHand.MAIN_HAND, manual);
             item.use(player.level(), player, InteractionHand.MAIN_HAND);

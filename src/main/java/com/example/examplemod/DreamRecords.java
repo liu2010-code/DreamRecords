@@ -210,6 +210,7 @@ public class DreamRecords {
                                 RELIC_VESSEL.get(), entry.key().location(), entry.value()))));
                 com.example.examplemod.mineral.DreamMinerals.display(output);
                 com.example.examplemod.exploration.ExpeditionItems.display(output);
+                com.example.examplemod.arts.SpiritHerbs.display(output);
                 com.example.examplemod.storage.StorageRings.display(output);
                 output.accept(CLOUD_COMPASS.get());
                 output.accept(LING_TREE_LOG_ITEM.get());
@@ -253,6 +254,7 @@ public class DreamRecords {
         com.example.examplemod.mineral.OreQuality.register(modEventBus);
         com.example.examplemod.mineral.DreamMinerals.register();
         com.example.examplemod.exploration.ExpeditionItems.register();
+        com.example.examplemod.arts.SpiritHerbs.register();
         com.example.examplemod.storage.StorageRings.register(modEventBus);
         BLOCKS.register(modEventBus);
         // Register the Deferred Register to the mod event bus so items get registered

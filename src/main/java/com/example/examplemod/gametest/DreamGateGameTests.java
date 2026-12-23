@@ -112,6 +112,7 @@ public final class DreamGateGameTests {
         helper.assertTrue(dream != null, "Dream dimension missing");
         var root = helper.absolutePos(new BlockPos(7, 8, 7));
         var player = GameTestPlayers.join(helper);
+        player.awardStat(net.minecraft.stats.Stats.ITEM_CRAFTED.get(CLOUD_COMPASS.get()));
         var statue = LAOJUNYAN.get().defaultBlockState().setValue(LaojunyanBlock.FACING,Direction.SOUTH);
         source.setBlockAndUpdate(root,statue);
         LAOJUNYAN.get().setPlacedBy(source,root,statue,player,LAOJUNYAN_ITEM.toStack());

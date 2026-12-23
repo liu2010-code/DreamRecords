@@ -48,12 +48,12 @@ public final class RelicScreen extends Screen {
             var id = visible.get(i);
             var label = Component.literal(shown.equipped().filter(id::equals).isPresent() ? "◆ " : shown.favorites().contains(id) ? "★ " : "");
             var row = button(label.append(Relic.name(id)), 8, 47 + i * 21, 98, () -> { selected = id; rebuildWidgets(); });
-            row.active = !id.equals(selected);
+            row.setSelected(id.equals(selected));
             row.setTooltip(Tooltip.create(Relic.name(id)));
         }
-        button(Component.literal("<"), 8, 178, 25, () -> { page--; rebuildWidgets(); }).active = page > 0;
-        button(Component.literal(">"), 81, 178, 25, () -> { page++; rebuildWidgets(); }).active = page + 1 < pages;
-        if (parent != null) button(Component.translatable("dao.back"), 8, 198, 98, this::onClose);
+        button(Component.literal("<"), 8, 176, 25, () -> { page--; rebuildWidgets(); }).active = page > 0;
+        button(Component.literal(">"), 81, 176, 25, () -> { page++; rebuildWidgets(); }).active = page + 1 < pages;
+        if (parent != null) button(Component.translatable("dao.back"), 8, 196, 98, this::onClose);
         cast = bind = null;
         if (selected == null) return;
         var r = Relics.find(minecraft.player, selected);
@@ -83,7 +83,7 @@ public final class RelicScreen extends Screen {
         refreshCast();
     }
 
-    private Button button(Component label, int x, int y, int w, Runnable run) {
+    private DaoStyle.SealButton button(Component label, int x, int y, int w, Runnable run) {
         return addRenderableWidget(DaoStyle.button(label, left + x, top + y, w, 19, run));
     }
     private Button action(String label, String command, int x, int y) {
@@ -129,18 +129,19 @@ public final class RelicScreen extends Screen {
     }
     @Override public void renderBackground(GuiGraphics g, int mx, int my, float delta) {
         super.renderBackground(g, mx, my, delta);
-        int ink = 0xFFF8E8C9, muted = 0xFFBECFC6, gold = 0xFFF1C577;
+        int ink = 0xFFF8E8C9, muted = DaoStyle.MUTED, gold = DaoStyle.GOLD;
         DaoStyle.panel(g, left, top, WIDTH, HEIGHT);
-        g.fill(left + 111, top + 8, left + 112, top + 209, 0xFF566C61);
+        g.fill(left + 111, top + 8, left + 112, top + 209, DaoStyle.RULE);
         line(g, title, 9, 9, 98, gold);
-        g.drawCenteredString(font, String.valueOf(page + 1), left + 57, top + 183, muted);
+        g.drawCenteredString(font, String.valueOf(page + 1), left + 57, top + 181, muted);
         if (selected == null) { line(g, tr("empty"), 119, 30, 184, muted); return; }
         var r = Relics.find(minecraft.player, selected);
         var bond = shown.collection().getOrDefault(selected, RelicState.Bond.NEW);
         var stats = Relics.stats(minecraft.player, r, bond);
         g.blit(r.icon(), left + 118, top + 8, 0, 0, 32, 32, 32, 32);
         line(g, Relic.name(selected), 156, 10, 150, ink);
-        line(g, tr("classification", tr("stage." + r.stage(bond)), r.category().label(), r.quality().label()), 156, 24, 150, gold);
+        line(g, tr("classification", tr("stage." + r.stage(bond)), r.category().label(), r.quality().label()), 156, 24, 150,
+                muted);
         var required = bond.promotions() == 0 ? r.rank() : new Rank(Rank.Realm.values()[r.stage(bond)], Rank.Phase.EARLY);
         line(g, tr("required", required.name()), 118, 45, 188, Relics.meets(minecraft.player, r, bond) ? muted : 0xFFFF9988);
         line(g, tr("progress", bond.level(), bond.growth(), bond.threshold(), Math.max(0, r.capacity(bond) - bond.wear()), r.capacity(bond)), 118, 58, 188, muted);

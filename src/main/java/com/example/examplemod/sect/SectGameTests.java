@@ -6,6 +6,8 @@ import com.example.examplemod.technique.Techniques;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.*;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.ai.attributes.Attributes;
+import com.example.examplemod.cultivation.RealmPower;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.*;
 import net.neoforged.neoforge.gametest.*;
@@ -13,6 +15,30 @@ import net.neoforged.neoforge.gametest.*;
 @GameTestHolder(MODID)
 @PrefixGameTestTemplate(false)
 public final class SectGameTests {
+    @GameTest(templateNamespace="minecraft",template="empty")
+    public static void medicineBeds(GameTestHelper h) {
+        var layouts = new java.util.HashSet<java.util.Set<net.minecraft.world.level.block.Block>>();
+        for (var sect : Sect.values()) {
+            var plan = new java.util.HashMap<BlockPos,net.minecraft.world.level.block.state.BlockState>();
+            SectCampus.medicineBeds(sect,net.minecraft.world.level.block.Blocks.STONE,
+                    (x,y,z,b) -> plan.put(new BlockPos(x,y,z),b.defaultBlockState()),
+                    (x,y,z,s) -> plan.put(new BlockPos(x,y,z),s));
+            var plants = new java.util.HashSet<net.minecraft.world.level.block.Block>();
+            int count=0;
+            for (var entry : plan.entrySet()) {
+                for (var herb : com.example.examplemod.arts.SpiritHerbs.Herb.values()) {
+                    if (!entry.getValue().equals(herb.ripe())) continue;
+                    h.assertTrue(plan.get(entry.getKey().below()).is(herb.soil.block.get()),"Wrong bed");
+                    h.assertTrue(herb.tier <= (sect.headquarters()?5:3),"Rare herb in wrong sect");
+                    plants.add(herb.crop.get());
+                    count++;
+                }
+            }
+            h.assertTrue(count==96 && layouts.add(plants),"Missing or duplicate garden " + sect);
+        }
+        h.succeed();
+    }
+
     @GameTest(templateNamespace = "minecraft", template = "empty")
     public static void oneHeadquarters(GameTestHelper h) {
         int main = 0;
@@ -31,6 +57,13 @@ public final class SectGameTests {
                     && SectSites.distance(site,site.x,site.z-161) > 0, "Campus footprint changed");
             h.assertTrue(SectSites.nearby(site.x + 11200, site.z) == null, "Repeated sect outside arrival basin");
             for (var office : Sect.Office.values()) {
+                var npc = SectResident.RESIDENTS.get(site).get(office).get().create(h.getLevel());
+                var rank = site.rank(office);
+                h.assertTrue(Math.abs(npc.getMaxHealth() - RealmPower.health(rank)) < .001
+                        && Math.abs(npc.getAttributeValue(Attributes.ATTACK_DAMAGE) - RealmPower.attack(rank)) < .001
+                        && Math.abs(npc.getAttributeValue(Attributes.ARMOR) - RealmPower.armor(rank)) < .001
+                        && Math.abs(npc.getAttributeValue(Attributes.ARMOR_TOUGHNESS) - RealmPower.toughness(rank)) < .001,
+                        "Wrong resident attributes " + site + "/" + office);
                 var pos = site.position(office);
                 h.assertTrue(SectSites.nearby(pos.getX(), pos.getZ()) == site, "Overlapping sect posts");
                 if (!site.headquarters()) h.assertTrue(Sect.TAIXU.rank(office).index() - site.rank(office).index() == 3,
@@ -53,7 +86,7 @@ public final class SectGameTests {
 
     @GameTest(templateNamespace = "minecraft", template = "empty", batch = "sect_relations")
     public static void independentSchoolsAndPlayers(GameTestHelper h) {
-        var p = GameTestPlayers.join(h);
+        var p = GameTestPlayers.dreamFixture(h);
         var bystander = GameTestPlayers.join(h);
         try {
             SectRecords.join(p, Sect.TAIXU);
@@ -137,7 +170,7 @@ public final class SectGameTests {
 
     @GameTest(templateNamespace = "minecraft", template = "empty", batch = "sects")
     public static void libraryRankAndClaims(GameTestHelper h) {
-        var p = GameTestPlayers.join(h);
+        var p = GameTestPlayers.dreamFixture(h);
         var manual = com.example.examplemod.DreamRecords.TECHNIQUE_MANUAL.get();
         try {
             var sect = Sect.TAIXU;
@@ -170,7 +203,7 @@ public final class SectGameTests {
 
     @GameTest(templateNamespace = "minecraft", template = "empty", batch = "sects")
     public static void swordSchoolApprenticeship(GameTestHelper h) {
-        var p = GameTestPlayers.join(h);
+        var p = GameTestPlayers.dreamFixture(h);
         var sect = Sect.TAIXU;
         try {
             var master = visit(h, p, sect, Sect.Office.MASTER);

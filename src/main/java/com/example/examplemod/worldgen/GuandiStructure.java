@@ -51,7 +51,10 @@ public final class GuandiStructure extends Structure {
             var key = holder.unwrapKey().orElseThrow().location();
             if (!key.getNamespace().equals("minecraft")
                     || !(key.getPath().equals("villages") || key.getPath().equals("pillager_outposts"))) continue;
-            if (checkSet(c, state, holder.value(), site, true) > 0) anchored = true;
+            if (checkSet(c, state, holder.value(), site, true) > 0) {
+                anchored = true;
+                break;
+            }
         }
         if (!anchored) return Optional.empty();
 
@@ -86,7 +89,8 @@ public final class GuandiStructure extends Structure {
     private static int checkSet(GenerationContext c, ChunkGeneratorStructureState state, StructureSet set, BoundingBox site, boolean anchor) {
         if (!(set.placement() instanceof RandomSpreadStructurePlacement spread)) return 0;
         if (set.structures().stream().allMatch(e -> e.structure().value() instanceof GuandiStructure)) return 0;
-        int margin = anchor ? 24 : 16, spacing = spread.spacing();
+        // Eight chunks of structure references plus the search distance or the 24-block buffer.
+        int margin = anchor ? 20 : 10, spacing = spread.spacing();
         int minX = (site.minX() >> 4) - margin, maxX = (site.maxX() >> 4) + margin;
         int minZ = (site.minZ() >> 4) - margin, maxZ = (site.maxZ() >> 4) + margin;
         for (int gx = Math.floorDiv(minX, spacing); gx <= Math.floorDiv(maxX, spacing); gx++) {
@@ -97,16 +101,15 @@ public final class GuandiStructure extends Structure {
                 for (var entry : set.structures()) {
                     var other = entry.structure().value();
                     if (other instanceof GuandiStructure) continue;
-                    var start = other.generate(c.registryAccess(), c.chunkGenerator(), c.biomeSource(), c.randomState(),
-                            c.structureTemplateManager(), c.seed(), candidate, 0, c.heightAccessor(), other.biomes()::contains);
-                    if (!start.isValid()) continue;
-                    var box = start.getBoundingBox();
+                    var bounds = SiteSurveyCache.bounds(c, other, candidate);
+                    if (bounds.isEmpty()) continue;
+                    var box = bounds.get();
                     if (!anchor && (box.maxY() < site.minY() || box.minY() > site.maxY())) continue;
                     int dx = Math.max(0, Math.max(site.minX() - box.maxX(), box.minX() - site.maxX()));
                     int dz = Math.max(0, Math.max(site.minZ() - box.maxZ(), box.minZ() - site.maxZ()));
                     int gap = Math.max(dx, dz);
                     if (!anchor && gap < 24) return -1;
-                    if (anchor && gap >= 24 && Math.hypot(dx, dz) <= 144) return 1;
+                    if (anchor && gap >= 24 && Math.hypot(dx, dz) <= 192) return 1;
                 }
             }
         }

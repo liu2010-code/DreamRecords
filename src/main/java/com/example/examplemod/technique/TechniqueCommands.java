@@ -33,6 +33,7 @@ public final class TechniqueCommands {
         root.then(action("cast", Techniques::cast));
         root.then(literal("kit").requires(source -> source.hasPermission(2)).executes(ctx -> {
             var player = ctx.getSource().getPlayerOrException();
+            if (!com.example.examplemod.cultivation.Cultivation.inDream(player)) return 0;
             int given = 0;
             for (var entry : Techniques.catalog(player)) {
                 if (!entry.getKey().location().getNamespace().equals(MODID)) continue;

@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "ripe=true": {
+      "model": "dreamrecords:block/sunken_port_herb"
+    },
+    "ripe=false": {
+      "model": "minecraft:block/fern"
+    }
+  }
+}

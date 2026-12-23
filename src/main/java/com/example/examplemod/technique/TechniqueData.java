@@ -50,9 +50,9 @@ public record TechniqueData(Map<ResourceLocation, Integer> learned, Set<Resource
         return new TechniqueData(learned, favorites, updated, cooldowns);
     }
 
-    TechniqueData cast(ResourceLocation id, long now, int cooldown) {
+    TechniqueData cast(ResourceLocation id, long now, int cooldown, boolean practice) {
         var mastery = new HashMap<>(learned);
-        mastery.computeIfPresent(id, (key, previous) -> Math.min(MAX_MASTERY, previous + 5));
+        if (practice) mastery.computeIfPresent(id, (key, previous) -> Math.min(MAX_MASTERY, previous + 5));
         var times = new HashMap<>(cooldowns);
         times.values().removeIf(end -> end <= now);
         times.put(id, now + cooldown);

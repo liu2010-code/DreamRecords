@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "dreamrecords:jade_bamboo_herb"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "dreamrecords:jade_bamboo_herb",
+          "properties": {
+            "ripe": "true"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,5 +1,6 @@
 package com.example.examplemod.sect;
 
+import com.example.examplemod.cultivation.RealmPower;
 import static com.example.examplemod.DreamRecords.MODID;
 
 import net.minecraft.core.BlockPos;
@@ -42,8 +43,10 @@ public final class SectResident extends PathfinderMob {
         SectMenu.MENUS.register(bus);
         bus.addListener((EntityAttributeCreationEvent e) -> RESIDENTS.forEach((sect, offices) ->
                 offices.forEach((office, type) -> e.put(type.get(), Mob.createMobAttributes()
-                        .add(Attributes.MAX_HEALTH, 32 + 6 * sect.rank(office).index())
-                        .add(Attributes.MOVEMENT_SPEED, .28).add(Attributes.ATTACK_DAMAGE, 4 + sect.rank(office).index())
+                        .add(Attributes.MAX_HEALTH, RealmPower.health(sect.rank(office)))
+                        .add(Attributes.ARMOR, RealmPower.armor(sect.rank(office)))
+                        .add(Attributes.ARMOR_TOUGHNESS, RealmPower.toughness(sect.rank(office)))
+                        .add(Attributes.MOVEMENT_SPEED, .28).add(Attributes.ATTACK_DAMAGE, RealmPower.attack(sect.rank(office)))
                         .add(Attributes.FOLLOW_RANGE, 20).build()))));
     }
 
@@ -125,6 +128,13 @@ public final class SectResident extends PathfinderMob {
     }
     @Override public void readAdditionalSaveData(CompoundTag tag) {
         super.readAdditionalSaveData(tag);
+        var rank = sect.rank(office);
+        float ratio = getHealth() / getMaxHealth();
+        getAttribute(Attributes.MAX_HEALTH).setBaseValue(RealmPower.health(rank));
+        getAttribute(Attributes.ARMOR).setBaseValue(RealmPower.armor(rank));
+        getAttribute(Attributes.ARMOR_TOUGHNESS).setBaseValue(RealmPower.toughness(rank));
+        getAttribute(Attributes.ATTACK_DAMAGE).setBaseValue(RealmPower.attack(rank));
+        setHealth(getMaxHealth() * ratio);
         if (tag.contains("SectPost")) {
             post = BlockPos.of(tag.getLong("SectPost"));
             restrictTo(post, 3);

@@ -37,8 +37,8 @@ public final class DaoScreen extends Screen {
         action = next = previous = null;
         for (Page p : Page.values()) {
             var tab = addRenderableWidget(DaoStyle.tab(pageName(p), left + 5, top + 40 + p.ordinal() * 24,
-                    89, p.ordinal(), () -> select(p)));
-            tab.active = p != page;
+                    89, () -> select(p)));
+            tab.setSelected(p == page);
         }
         if (page == Page.REALM) commandButton(tr("prepare"), () -> select(Page.TRIAL));
         if (page == Page.QI) {
@@ -67,7 +67,7 @@ public final class DaoScreen extends Screen {
                 int tab = i;
                 button(tr("journal." + i), CONTENT + i * 65, 41, 62, () -> {
                     journalTab = tab; index = 0; rebuildWidgets();
-                }).active = journalTab != i;
+                }).setSelected(journalTab == i);
             }
             pager();
             if (journalTab == 2 && index < 4) commandButton(tr("enroll"), () ->
@@ -85,7 +85,7 @@ public final class DaoScreen extends Screen {
         else if (target == Page.RELICS) minecraft.setScreen(new RelicScreen(this));
         else { page = target; index = 0; rebuildWidgets(); }
     }
-    private Button button(Component label, int x, int y, int w, Runnable press) {
+    private SealButton button(Component label, int x, int y, int w, Runnable press) {
         return addRenderableWidget(DaoStyle.button(label, left + x, top + y, w, 19, press));
     }
     private void commandButton(Component label, Runnable press) { action = button(label, CONTENT, 183, SPACE, press); }
@@ -118,7 +118,7 @@ public final class DaoScreen extends Screen {
         }
         if (action == null) return;
         action.active = switch (page) {
-            case TRIAL -> BreakthroughRitual.remaining(p) == 0 && !p.isSpectator() && p.isAlive() && !p.isPassenger() && !data.rank().isLast() && altar(p)
+            case TRIAL -> Cultivation.inDream(p) && BreakthroughRitual.remaining(p) == 0 && !p.isSpectator() && p.isAlive() && !p.isPassenger() && !data.rank().isLast() && altar(p)
                     && data.experience() >= data.stats().breakthroughXp() && data.qi() >= data.stats().breakthroughQi()
                     && p.getMainHandItem().is(RAW_LING_STONE_ITEM.get())
                     && p.getMainHandItem().getCount() >= BreakthroughRitual.materials(data.rank());
@@ -149,15 +149,14 @@ public final class DaoScreen extends Screen {
     private void meter(GuiGraphics g, Component label, int y, long value, long max, int color) {
         line(g, label, y, INK);
         int x = left + CONTENT, barY = top + y + 13;
-        g.fill(x, barY, x + SPACE, barY + 4, 0xff354944);
         int end = (int)(SPACE * Math.clamp((double)value / Math.max(1, max), 0, 1));
-        g.fill(x, barY, x + end, barY + 4, color);
+        DaoStyle.meter(g, x, barY, SPACE, end, color);
     }
 
     @Override public void renderBackground(GuiGraphics g, int mx, int my, float delta) {
         super.renderBackground(g, mx, my, delta);
-        panel(g, left, top, W, H);
-        g.fill(left + 97, top + 7, left + 98, top + H - 7, 0xff4b6157);
+        DaoStyle.panel(g, left, top, W, H);
+        g.fill(left + 97, top + 7, left + 98, top + H - 7, RULE);
         seal(g, left + 9, top + 7, 7, 23);
         fit(g, font, title, left + 36, top + 15, 56, GOLD);
         line(g, pageName(page), 15, GOLD);
@@ -165,18 +164,25 @@ public final class DaoScreen extends Screen {
         var data = Cultivation.get(p);
         var s = data.stats();
         var rank = data.rank();
-        if (page != Page.JOURNAL) vista(g, left + CONTENT, top + 34, SPACE, 49);
+        if (page != Page.JOURNAL) {
+            DaoStyle.vista(g, left + CONTENT, top + 34, SPACE, 49);
+            if (page != Page.RINGS) {
+                var caption = page == Page.TRIAL
+                        ? (rank.isLast() ? tr("last") : tr("next", Rank.ORDER.get(rank.index() + 1).name()))
+                        : rank.name();
+                fit(g, font, caption, left + CONTENT + 7, top + 66, SPACE - 14, INK);
+            }
+        }
         switch (page) {
             case REALM -> {
-                line(g, rank.name(), 66, INK);
                 if (rank.isLast()) line(g, tr("summit", data.experience()), 94, GOLD);
                 else meter(g, tr("xp", data.experience(), s.breakthroughXp()), 94, data.experience(), s.breakthroughXp(), GOLD);
-                line(g, tr("practice", s.practicePerSecond()), 124, JADE);
-                line(g, tr("bonuses", s.bonusHealth(), s.bonusDamage()), 143, MUTED);
+                line(g, Cultivation.inDream(p) ? tr("practice", s.practicePerSecond()) : tr("dream_only"), 124, JADE);
+                line(g, tr("bonuses", Math.round(s.bonusHealth()*10)/10.0, Math.round(s.bonusDamage()*10)/10.0,
+                        Math.round(com.example.examplemod.cultivation.RealmPower.armor(rank)*10)/10.0), 143, MUTED);
                 if (!rank.isLast()) line(g, tr("next", Rank.ORDER.get(rank.index() + 1).name()), 163, INK);
             }
             case QI -> {
-                line(g, rank.name(), 66, INK);
                 meter(g, tr("qi", data.qi(), s.maxQi()), 94, data.qi(), s.maxQi(), JADE);
                 line(g, tr("regen", s.regenPerSecond()), 123, MUTED);
                 int y = 144;
@@ -186,7 +192,6 @@ public final class DaoScreen extends Screen {
                 }
             }
             case TRIAL -> {
-                line(g, rank.isLast() ? tr("last") : tr("next", Rank.ORDER.get(rank.index() + 1).name()), 66, INK);
                 if (rank.isLast()) break;
                 line(g, tr("xp", data.experience(), s.breakthroughXp()), 90, data.experience() >= s.breakthroughXp() ? JADE : GOLD);
                 line(g, tr("qi", data.qi(), s.breakthroughQi()), 103, data.qi() >= s.breakthroughQi() ? JADE : GOLD);

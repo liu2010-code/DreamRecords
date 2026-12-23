@@ -5,24 +5,12 @@
   "sortnum": 1,
   "pages": [
     {
-      "type": "patchouli:crafting",
-      "recipe": "dreamrecords:technique/iron_frame"
+      "type": "patchouli:text",
+      "text": "入梦后去宗门藏书阁取阅，或探索六域的地表遗迹和地下宝箱。$(br2)野外道场有断柱或石梁，南面是入口。北侧宝箱里有秘籍，也可能有当地丹药。中央雕纹石砖可用来突破。"
     },
     {
-      "type": "patchouli:crafting",
-      "recipe": "dreamrecords:technique/jade_breath"
-    },
-    {
-      "type": "patchouli:crafting",
-      "recipe": "dreamrecords:technique/restoring_circle"
-    },
-    {
-      "type": "patchouli:crafting",
-      "recipe": "dreamrecords:technique/thunder_finger"
-    },
-    {
-      "type": "patchouli:crafting",
-      "recipe": "dreamrecords:technique/wind_step"
+      "type": "patchouli:text",
+      "text": "持秘籍右键学习，按 K 装备。境界不足或已经学会时保留秘籍。$(br2)醒来后仍可使用已学招式。积累修为、练习熟练度、研习新功法和服丹突破都需要回到梦境。"
     }
   ]
 }

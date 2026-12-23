@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "ripe=true": {
+      "model": "dreamrecords:block/deep_necropolis_herb"
+    },
+    "ripe=false": {
+      "model": "minecraft:block/fern"
+    }
+  }
+}

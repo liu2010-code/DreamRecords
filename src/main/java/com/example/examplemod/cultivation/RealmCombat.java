@@ -58,7 +58,7 @@ public final class RealmCombat {
         BreakthroughRitual.register();
         ENTITIES.register(bus);
         bus.addListener((EntityAttributeCreationEvent event) -> event.put(GUARDIAN.get(), Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 90).add(Attributes.MOVEMENT_SPEED,.31).add(Attributes.ATTACK_DAMAGE,5)
+                .add(Attributes.MAX_HEALTH, 126).add(Attributes.MOVEMENT_SPEED,.31).add(Attributes.ATTACK_DAMAGE,5).add(Attributes.ARMOR, 3)
                 .add(Attributes.FOLLOW_RANGE,32).build()));
     }
 

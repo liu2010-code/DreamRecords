@@ -25,6 +25,25 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 
 @EventBusSubscriber(modid = MODID)
 public final class StoryJournal {
+    @SubscribeEvent public static void crafted(PlayerEvent.ItemCraftedEvent event) {
+        if (event.getEntity() instanceof ServerPlayer p && event.getCrafting().is(com.example.examplemod.DreamRecords.CLOUD_COMPASS.get())) {
+            var book = Ledger.of(p);
+            if (!book.tag.getBoolean("compassCrafted")) tell(p,"罗盘已成。输入 /mengxu，选择一处古迹问渡。");
+            book.tag.putBoolean("compassCrafted", true);
+        }
+    }
+
+    public static boolean compassReady(ServerPlayer p) {
+        var book = Ledger.of(p);
+        return book.tag.getBoolean("compassCrafted") || book.done("M01")
+                || p.getStats().getValue(net.minecraft.stats.Stats.ITEM_CRAFTED,
+                        com.example.examplemod.DreamRecords.CLOUD_COMPASS.get()) > 0;
+    }
+
+    static boolean requireCompass(ServerPlayer p) {
+        return compassReady(p) || tell(p,"请先合成八方云界盘。工作台从上到下摆放：金锭、紫水晶碎片、金锭 / 紫水晶碎片、末影之眼、紫水晶碎片 / 金锭、钻石、金锭。");
+    }
+
     private static MutableComponent link(String label, String cmd) {
         return link(Component.literal(label), cmd);
     }
@@ -41,6 +60,7 @@ public final class StoryJournal {
     }
 
     private static int locate(ServerPlayer p, CompassSite selected, boolean farther) {
+        if (!requireCompass(p)) return 0;
         var book = Ledger.of(p);
         var q = book.main();
         if (q == null) return 0;
@@ -164,6 +184,7 @@ public final class StoryJournal {
         return q != null && b.current(q) != null ? q : b.main();
     }
     static void open(ServerPlayer p) {
+        if (!requireCompass(p)) return;
         var b = Ledger.of(p);
         var main = b.main();
         if (main != null) {

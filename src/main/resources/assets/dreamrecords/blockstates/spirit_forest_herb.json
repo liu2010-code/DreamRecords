@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "ripe=true": {
+      "model": "dreamrecords:block/spirit_forest_herb"
+    },
+    "ripe=false": {
+      "model": "minecraft:block/fern"
+    }
+  }
+}

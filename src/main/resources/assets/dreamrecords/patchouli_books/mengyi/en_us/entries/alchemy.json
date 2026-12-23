@@ -1,0 +1,104 @@
+{
+  "name": "药田与炼丹",
+  "icon": "dreamrecords:pill_furnace_0",
+  "category": "dreamrecords:recipes",
+  "sortnum": 5,
+  "pages": [
+    {
+      "type": "patchouli:text",
+      "title": "寻药与复种",
+      "text": "丹房南侧有两畦药田。太虚总宗另藏高阶药，混元焰蕊只在混沌裂界野生。$(br2)成熟时空手右击，留根再长。直接挖成熟植株只能取一株。药土无法挖取，请自行合成。异土栽种两秒后枯萎。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "开炉",
+      "text": "右击丹炉，每炉消耗三点灵气。人须达到炉阶，炉阶须达到药阶。$(br2)每方剂型固定。主手一株灵药，丸方副手持三相丹砂，液方副手持空玉瓶，背包另备三相丹砂。长按饮尽返瓶。"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "破境",
+      "text": "主手八株同种灵药，副手一枚青木灵晶，炼成药材对应境界的破境丹。$(br2)只限同境服用，免修为消耗，永久进一小阶。仍需满足突破灵气及羽化任务。失败不消耗。"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:alchemy/jade_bottle"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:alchemy/cloud_medicine_bed"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:alchemy/wood_medicine_bed"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:alchemy/frost_medicine_bed"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:alchemy/ash_medicine_bed"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:alchemy/star_medicine_bed"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:alchemy/rift_medicine_bed"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:alchemy/pill_furnace_0"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:alchemy/pill_furnace_1"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:alchemy/pill_furnace_2"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:alchemy/pill_furnace_3"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:alchemy/pill_furnace_4"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:alchemy/pill_furnace_5"
+    },
+    {
+      "type": "patchouli:crafting",
+      "recipe": "dreamrecords:alchemy/pill_furnace_6"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "梦境药谱",
+      "text": "云海仙山 · 浮云芝$(br)炼成乘云丹$(br2)灵雾花谷 · 雾露花$(br)炼成轻身灵液$(br2)青松古岭 · 赤松参$(br)炼成爆力丹"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "梦境药谱",
+      "text": "翠竹幽林 · 翠节兰$(br)炼成追风丹$(br2)灵药溪谷 · 甘泉草$(br)炼成回甘灵液$(br2)万木灵境 · 青木心$(br)炼成生息丹"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "梦境药谱",
+      "text": "万年雪峰 · 雪峰莲$(br)炼成凿雪丹$(br2)玄冰洞天 · 冰息苔$(br)炼成潜息灵液$(br2)古仙城遗址 · 照夜葵$(br)炼成明目灵液"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "梦境药谱",
+      "text": "寂灭荒林 · 枯火藤$(br)炼成迅掘丹$(br2)沉渊古墓 · 幽瞳菌$(br)炼成夜视灵液$(br2)凌霄仙境 · 凌霄羽$(br)炼成御风丹"
+    },
+    {
+      "type": "patchouli:text",
+      "title": "梦境药谱",
+      "text": "星河天池 · 星涟莲$(br)炼成续元灵液$(br2)无尽归墟 · 归潮藻$(br)炼成归息灵液$(br2)混沌裂界 · 混元焰蕊$(br)炼成混元爆力丹"
+    }
+  ]
+}

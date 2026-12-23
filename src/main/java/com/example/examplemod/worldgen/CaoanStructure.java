@@ -42,12 +42,15 @@ public final class CaoanStructure extends Structure {
         int grade = front[1] - SCALE.length(4);
         if (front[0] <= c.chunkGenerator().getSeaLevel() || front[2] - front[0] > 32
                 || grade + SCALE.length(73) + 1 >= c.heightAccessor().getMaxBuildHeight()) return Optional.empty();
-        // Check the shoulder just beyond the template and require the mountain to continue behind it.
+        // A spur can fall away on one side. Keep two raised shoulders and a continuous back slope.
+        int shoulders = 0;
         for (int dx : new int[]{20, 78, 136}) {
             int ridge = ground(c, x + SCALE.cell(dx), z - SCALE.length(16)) - grade;
-            if (ridge < SCALE.length(28) || ridge > SCALE.length(82)) return Optional.empty();
+            if (ridge < 0 || ridge > SCALE.length(82)) return Optional.empty();
+            if (ridge >= SCALE.length(18)) shoulders++;
         }
-        if (ground(c, x + SCALE.cell(78), z - SCALE.length(32)) < grade + SCALE.length(46) || Math.abs(center - grade - SCALE.length(12)) > 30) return Optional.empty();
+        if (shoulders < 2 || ground(c, x + SCALE.cell(78), z - SCALE.length(32)) < grade + SCALE.length(24)
+                || Math.abs(center - grade - SCALE.length(12)) > 30) return Optional.empty();
         return Optional.of(new GenerationStub(new BlockPos(cx, center, cz), b -> b.addPiece(new CaoanPiece(x, grade, z, c.heightAccessor()))));
     }
 }

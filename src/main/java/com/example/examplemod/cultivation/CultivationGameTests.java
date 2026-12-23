@@ -16,9 +16,32 @@ import net.neoforged.neoforge.gametest.PrefixGameTestTemplate;
 @GameTestHolder(MODID)
 @PrefixGameTestTemplate(false)
 public final class CultivationGameTests {
+    @GameTest(templateNamespace = "minecraft", template = "empty", batch = "mortal_start")
+    public static void mortalStart(GameTestHelper h) {
+        var p = GameTestPlayers.join(h);
+        try {
+            var before = Cultivation.get(p);
+            p.setShiftKeyDown(true);
+            p.setOnGround(true);
+            p.tickCount = 20;
+            Cultivation.tick(new PlayerTickEvent.Post(p));
+            Cultivation.awardExperience(p, 999);
+            h.assertTrue(!Cultivation.inDream(p) && Cultivation.get(p).experience() == before.experience()
+                    && Cultivation.pillBreakthrough(p) == Cultivation.Result.INACTIVE
+                    && Cultivation.breakthrough(p) == Cultivation.Result.INACTIVE, "Overworld progression");
+            h.assertTrue(com.example.examplemod.technique.Techniques.learn(p,
+                    com.example.examplemod.technique.Techniques.id("jade_breath"))
+                    == com.example.examplemod.technique.Techniques.Result.INACTIVE, "Overworld learning");
+            h.assertTrue(!com.example.examplemod.quest.StoryJournal.compassReady(p), "Missing compass gate");
+            p.awardStat(net.minecraft.stats.Stats.ITEM_CRAFTED.get(com.example.examplemod.DreamRecords.CLOUD_COMPASS.get()));
+            h.assertTrue(com.example.examplemod.quest.StoryJournal.compassReady(p), "Compass craft ignored");
+            h.succeed();
+        } finally { p.server.getPlayerList().remove(p); }
+    }
+
     @GameTest(templateNamespace = "minecraft", template = "empty", batch = "cultivation")
     public static void progression(GameTestHelper h) {
-        var p = GameTestPlayers.join(h);
+        var p = GameTestPlayers.dreamFixture(h);
         try {
             var start = Cultivation.get(p);
             h.assertTrue(Cultivation.breakthrough(p) == Cultivation.Result.NEED_XP, "Premature breakthrough");
@@ -46,6 +69,11 @@ public final class CultivationGameTests {
                 Cultivation.restoreQi(p, Integer.MAX_VALUE);
                 var data = Cultivation.get(p);
                 h.assertTrue(data.rank().equals(rank) && data.qi() == data.stats().maxQi(), "Incorrect stage or cap");
+                h.assertTrue(Math.abs(p.getMaxHealth() - RealmPower.health(rank)) < .001
+                        && Math.abs(p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ATTACK_DAMAGE)
+                        - RealmPower.attack(rank)) < .001
+                        && Math.abs(p.getAttributeValue(net.minecraft.world.entity.ai.attributes.Attributes.ARMOR)
+                        - RealmPower.armor(rank)) < .001, "Rank attributes " + rank);
                 if (rank.equals(CultivationAbility.MEND.unlockRank())) {
                     p.setHealth(1);
                     h.assertTrue(Cultivation.use(p, CultivationAbility.MEND) == Cultivation.Result.SUCCESS && p.getHealth() > 1
@@ -65,7 +93,9 @@ public final class CultivationGameTests {
                             pages.putBoolean(key, true);
                         }
                     }
+                    float ratio = p.getHealth() / p.getMaxHealth();
                     h.assertTrue(Cultivation.breakthrough(p) == Cultivation.Result.SUCCESS, "Eligible breakthrough failed");
+                    h.assertTrue(Math.abs(p.getHealth() / p.getMaxHealth() - ratio) < .0001, "Breakthrough changed health ratio");
                     h.assertTrue(Cultivation.get(p).experience() == data.experience() - data.stats().breakthroughXp()
                             && Cultivation.get(p).qi() == data.qi() - data.stats().breakthroughQi(), "Wrong breakthrough costs");
                 }
@@ -78,7 +108,7 @@ public final class CultivationGameTests {
     public static void playerLifecycle(GameTestHelper h) {
         var server = h.getLevel().getServer();
         var players = server.getPlayerList();
-        ServerPlayer player = GameTestPlayers.join(h);
+        ServerPlayer player = GameTestPlayers.dreamFixture(h);
         var other = GameTestPlayers.join(h);
         try {
             var otherData = Cultivation.get(other);

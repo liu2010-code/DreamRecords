@@ -19,6 +19,7 @@ final class StoryActions {
     }
 
     private static boolean act(ServerPlayer p, String id, String node, String answer, SceneTrial completed) {
+        if ("M01".equals(id) && !StoryJournal.requireCompass(p)) return false;
         var q = Story.ALL.get(id);
         var book = Ledger.of(p);
         if (q == null || !p.isAlive() || p.isSpectator()) return false;
@@ -46,7 +47,7 @@ final class StoryActions {
         recordStep(book,q,step,selected);
         if (shared(q,step) && book.tag.getBoolean("together") && p.getTeam() != null) {
             for (var mate : p.serverLevel().players()) {
-                if (mate == p || mate.getTeam() != p.getTeam() || !mate.isAlive() || mate.isSpectator() || !step.place().near(mate)) continue;
+                if (("M01".equals(id) && !StoryJournal.compassReady(mate)) || mate == p || mate.getTeam() != p.getTeam() || !mate.isAlive() || mate.isSpectator() || !step.place().near(mate)) continue;
                 var other = Ledger.of(mate);
                 if (other.tag.getBoolean("together") && other.current(q) == step) {
                     recordStep(other,q,step,selected);

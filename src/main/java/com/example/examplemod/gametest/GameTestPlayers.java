@@ -21,6 +21,22 @@ public final class GameTestPlayers {
         pages.putBoolean("special.yuhua.claimed", true);
     }
 
+    // The vanilla GameTest launcher does not load the dream dimension.
+    private static final java.util.Set<ServerPlayer> DREAM_FIXTURES =
+            java.util.Collections.newSetFromMap(new java.util.WeakHashMap<>());
+
+    public static ServerPlayer dreamFixture(GameTestHelper helper) {
+        var player = join(helper);
+        DREAM_FIXTURES.add(player);
+        return player;
+    }
+
+    public static boolean simulatedDream(ServerPlayer player) {
+        return player.server instanceof net.minecraft.gametest.framework.GameTestServer
+                && player.server.getLevel(com.example.examplemod.DreamGate.DREAM) == null
+                && DREAM_FIXTURES.contains(player);
+    }
+
     public static ServerPlayer join(GameTestHelper helper) {
         return join(helper, new GameProfile(UUID.randomUUID(), "test-mock-player"));
     }

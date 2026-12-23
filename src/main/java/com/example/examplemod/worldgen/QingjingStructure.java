@@ -51,9 +51,7 @@ public final class QingjingStructure extends Structure {
                     for (var entry : set.structures()) {
                         var other = entry.structure().value();
                         if (other instanceof QingjingStructure) continue;
-                        var start = other.generate(c.registryAccess(), c.chunkGenerator(), c.biomeSource(), c.randomState(),
-                                c.structureTemplateManager(), c.seed(), candidate, 0, c.heightAccessor(), other.biomes()::contains);
-                        if (start.isValid() && start.getBoundingBox().intersects(site)) return true;
+                        if (SiteSurveyCache.bounds(c, other, candidate).filter(site::intersects).isPresent()) return true;
                     }
                 }
             }

@@ -115,6 +115,7 @@ public final class SectMenu extends AbstractContainerMenu {
                 return 0;
             }
             case TAKE_BOOK -> {
+                if (!com.example.examplemod.cultivation.Cultivation.inDream(p)) return 13;
                 var id = book();
                 var art = Techniques.find(p, id);
                 if (art == null) return 13;

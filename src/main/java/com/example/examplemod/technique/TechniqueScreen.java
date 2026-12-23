@@ -17,7 +17,7 @@ public final class TechniqueScreen extends Screen {
     private static final int PANEL_WIDTH = 306;
     private static final int PANEL_HEIGHT = 215;
     private static final int INK = 0xFFEDE9DA;
-    private static final int MUTED = 0xFFB7C7BF;
+    private static final int MUTED = DaoStyle.MUTED;
     private enum Filter { ALL, LEARNED, FAVORITES }
     private Filter filter = Filter.ALL;
     private int page;
@@ -57,7 +57,7 @@ public final class TechniqueScreen extends Screen {
                         filter = mode;
                         page = 0;
                         rebuildWidgets();
-                    }).active = mode != filter;
+                    }).setSelected(mode == filter);
         }
         int row = 0;
         for (var entry : visible) {
@@ -68,7 +68,7 @@ public final class TechniqueScreen extends Screen {
                 selection = id;
                 rebuildWidgets();
             }));
-            rowButton.active = !id.equals(selection);
+            rowButton.setSelected(id.equals(selection));
             rowButton.setTooltip(net.minecraft.client.gui.components.Tooltip.create(Technique.name(id)));
         }
         button("<", x + 8, y + 163, 23, () -> { page--; rebuildWidgets(); }).active = page > 0;
@@ -88,7 +88,7 @@ public final class TechniqueScreen extends Screen {
         refreshButtons();
     }
 
-    private Button button(String label, int left, int top, int w, Runnable action) {
+    private DaoStyle.SealButton button(String label, int left, int top, int w, Runnable action) {
         var message = label.startsWith("technique.") ? Component.translatable(label) : Component.literal(label);
         return addRenderableWidget(DaoStyle.button(message, left, top, w, 20, action));
     }
@@ -124,7 +124,7 @@ public final class TechniqueScreen extends Screen {
         super.renderBackground(g, mouseX, mouseY, partialTick);
         DaoStyle.panel(g, x, y, PANEL_WIDTH, PANEL_HEIGHT);
         DaoStyle.seal(g, x + PANEL_WIDTH - 25, y + 5, 2, 18);
-        g.fill(x + 116, y + 49, x + 117, y + 180, 0xFF587867);
+        g.fill(x + 116, y + 49, x + 117, y + 180, DaoStyle.RULE);
         g.drawString(font, title, x + 9, y + 9, DaoStyle.GOLD);
         g.drawCenteredString(font, (page + 1) + "/" + Math.max(1, (entries.size() + PAGE_SIZE - 1) / PAGE_SIZE), x + 60, y + 169, MUTED);
         if (minecraft.player != null && selection != null) {
@@ -140,7 +140,8 @@ public final class TechniqueScreen extends Screen {
         var stats = Techniques.stats(minecraft.player, selection, technique);
         g.blit(technique.icon(), left, y + 52, 0, 0, 24, 24, 24, 24);
         g.drawString(font, font.plainSubstrByWidth(Technique.name(selection).getString(), 145), left + 29, y + 53, INK);
-        g.drawString(font, technique.category().label().copy().append(" · ").append(technique.quality().label()), left + 29, y + 66, MUTED);
+        g.drawString(font, technique.category().label().copy().append(" · ").append(technique.quality().label()), left + 29, y + 66,
+                MUTED);
         g.drawString(font, Component.translatable("technique.requirement", technique.rank().name()), left, y + 82,
                 Techniques.meets(minecraft.player, technique) ? MUTED : 0xFFFFA88B);
         g.drawString(font, Component.translatable("technique.mastery", shown.learned().getOrDefault(selection, 0),
@@ -162,7 +163,7 @@ public final class TechniqueScreen extends Screen {
             boolean active = Techniques.linked(minecraft.player, selection, link);
             var label = Component.translatable(active ? "technique.link_ready" : "technique.link_need",
                     Technique.name(link.with()), link.qiDiscount(), link.powerBonus());
-            g.drawString(font, font.plainSubstrByWidth(label.getString(), 169), left, y + 169, active ? 0xFF83D9B7 : MUTED);
+            g.drawString(font, font.plainSubstrByWidth(label.getString(), 169), left, y + 169, active ? DaoStyle.JADE : MUTED);
         }
     }
 

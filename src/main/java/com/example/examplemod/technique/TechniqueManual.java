@@ -41,6 +41,10 @@ public final class TechniqueManual extends Item {
         if (level.isClientSide()) return InteractionResultHolder.success(stack);
         if (!(player instanceof ServerPlayer serverPlayer)) return InteractionResultHolder.fail(stack);
         var id = technique(stack);
+        if (!com.example.examplemod.cultivation.Cultivation.inDream(serverPlayer)) {
+            serverPlayer.displayClientMessage(net.minecraft.network.chat.Component.literal("功法须入梦后才能研习。"), true);
+            return InteractionResultHolder.fail(player.getItemInHand(hand));
+        }
         var result = id == null ? Techniques.Result.UNKNOWN : Techniques.learn(serverPlayer, id);
         TechniqueCommands.feedback(serverPlayer, id, result);
         if (result != Techniques.Result.LEARNED) return InteractionResultHolder.fail(stack);

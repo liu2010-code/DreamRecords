@@ -1,5 +1,7 @@
 package com.example.examplemod.relic;
 
+import com.example.examplemod.cultivation.RealmPower;
+
 import static com.example.examplemod.DreamRecords.MODID;
 import static com.example.examplemod.DreamRecords.RAW_LING_STONE_ITEM;
 
@@ -241,6 +243,8 @@ public final class Relics {
             var attr = p.getAttribute(passive.attribute);
             if (attr == null) continue;
             double amount = active && r.passive() == passive ? r.passiveBonus(bond) : 0;
+            if (passive == Relic.Passive.DAMAGE || passive == Relic.Passive.HEALTH)
+                amount = RealmPower.power(p, amount);
             var old = attr.getModifier(MODIFIER);
             if (old != null && old.amount() == amount) continue;
             if (old != null) attr.removeModifier(MODIFIER);

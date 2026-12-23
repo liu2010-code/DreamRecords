@@ -51,7 +51,7 @@ public final class TrialScreen extends AbstractContainerScreen<TrialMenu> {
     }
     @Override protected void renderBg(GuiGraphics g,float partial,int mx,int my) {
         DaoStyle.panel(g,leftPos,topPos,imageWidth,imageHeight);
-        g.fill(leftPos+8,topPos+30,leftPos+252,topPos+139,PAPER);
+        DaoStyle.paper(g, leftPos+8, topPos+30, 244, 109);
     }
     @Override protected void renderLabels(GuiGraphics g,int mx,int my) {
         g.drawString(font,title,12,11,DaoStyle.GOLD,false);

@@ -1,5 +1,6 @@
 package com.example.examplemod.technique;
 
+import com.example.examplemod.ui.DaoStyle;
 import com.mojang.blaze3d.platform.InputConstants;
 import com.example.examplemod.cultivation.RealmCombat;
 import java.util.Arrays;
@@ -44,12 +45,12 @@ public final class TechniqueClient {
         if (remaining == 0) return;
         var g = event.getGuiGraphics();
         int x = (g.guiWidth() - 152) / 2, y = 12;
-        com.example.examplemod.ui.DaoStyle.panel(g, x, y, 152, 26);
+        DaoStyle.panel(g, x, y, 152, 26);
         g.drawCenteredString(mc.font, net.minecraft.network.chat.Component.translatable(
                 remaining > 40 ? "dao.trial.look" : "dao.trial.sneak", (remaining + 19) / 20),
-                x + 76, y + 5, com.example.examplemod.ui.DaoStyle.INK);
-        g.fill(x + 6, y + 18, x + 146, y + 21, 0xff354944);
-        g.fill(x + 6, y + 18, x + 6 + (int)((80 - remaining) * 140 / 80), y + 21, com.example.examplemod.ui.DaoStyle.JADE);
+                x + 76, y + 5, DaoStyle.INK);
+        DaoStyle.meter(g, x + 6, y + 18, 140, (int)((80 - remaining) * 140 / 80),
+                remaining > 40 ? DaoStyle.GOLD : DaoStyle.JADE);
     }
 
     private static void keys(RegisterKeyMappingsEvent event) {

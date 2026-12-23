@@ -62,7 +62,7 @@ public final class RealmGameTests {
 
     @GameTest(templateNamespace="minecraft",template="empty",batch="realm_ritual")
     public static void ritual(GameTestHelper h) {
-        var p = GameTestPlayers.join(h);
+        var p = GameTestPlayers.dreamFixture(h);
         try {
             place(h,p);
             Cultivation.awardExperience(p,100);
@@ -86,7 +86,7 @@ public final class RealmGameTests {
 
     @GameTest(templateNamespace="minecraft",template="empty",batch="realm_flight")
     public static void flight(GameTestHelper h) {
-        var p = GameTestPlayers.join(h);
+        var p = GameTestPlayers.dreamFixture(h);
         try {
             var floor=place(h,p);
             p.setItemInHand(InteractionHand.MAIN_HAND,RealmCombat.FLYING_SWORD.toStack());
@@ -120,9 +120,36 @@ public final class RealmGameTests {
         } finally { p.server.getPlayerList().remove(p); }
     }
 
+    @GameTest(templateNamespace="minecraft",template="empty",batch="realm_altitude")
+    public static void creativeFlightHeight(GameTestHelper h) {
+        var p = GameTestPlayers.dreamFixture(h);
+        try {
+            place(h,p);
+            p.setItemInHand(InteractionHand.MAIN_HAND,RealmCombat.FLYING_SWORD.toStack());
+            Cultivation.awardExperience(p,Long.MAX_VALUE);
+            for (int i=0;i<3;i++) {
+                Cultivation.restoreQi(p,999);
+                h.assertTrue(Cultivation.breakthrough(p)==Cultivation.Result.SUCCESS,"Fixture progression");
+            }
+            Cultivation.restoreQi(p,999);
+            h.assertTrue(SwordFlight.toggle(p),"Could not launch");
+            var sword = (SwordFlight)p.getVehicle();
+            int top = h.getLevel().getMaxBuildHeight();
+            sword.setPos(p.getX(),top-3,p.getZ());
+            p.setXRot(-90);
+            for (int i=0;i<15;i++) { sword.tickCount++; sword.tick(); }
+            h.assertTrue(sword.getY()>top-3 && sword.getY()<top-2,"Survival ceiling failed");
+            p.setGameMode(GameType.CREATIVE);
+            for (int i=0;i<25;i++) { sword.tickCount++; sword.tick(); }
+            h.assertTrue(p.getVehicle()==sword && sword.getY()>top+2,"Creative flight stopped at build height");
+            sword.discard();
+            h.succeed();
+        } finally { p.server.getPlayerList().remove(p); }
+    }
+
     @GameTest(templateNamespace="minecraft",template="empty",batch="realm_blocked")
     public static void obstructedFlight(GameTestHelper h) {
-        var p = GameTestPlayers.join(h);
+        var p = GameTestPlayers.dreamFixture(h);
         try {
             Cultivation.awardExperience(p, Long.MAX_VALUE);
             for (int i=0; i<3; i++) {
@@ -166,7 +193,7 @@ public final class RealmGameTests {
 
     @GameTest(templateNamespace="minecraft",template="empty",batch="realm_maneuvers")
     public static void swordEscape(GameTestHelper h) {
-        var pilot = GameTestPlayers.join(h);
+        var pilot = GameTestPlayers.dreamFixture(h);
         var observer = GameTestPlayers.join(h);
         try {
             place(h,pilot);
@@ -202,7 +229,7 @@ public final class RealmGameTests {
 
     @GameTest(templateNamespace="minecraft",template="empty",batch="realm_parry")
     public static void counter(GameTestHelper h) {
-        var p=GameTestPlayers.join(h);
+        var p=GameTestPlayers.dreamFixture(h);
         var attacker=net.minecraft.world.entity.EntityType.ZOMBIE.create(h.getLevel());
         try {
             place(h,p);

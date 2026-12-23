@@ -74,7 +74,7 @@ public final class RealmGuardian extends Vindicator {
                 Vec3 offset = p.position().subtract(center);
                 double r = offset.horizontalDistance();
                 if (Math.abs(offset.y) < 1 && (inner ? r <= 3 : r >= 3 && r <= 6))
-                    p.hurt(damageSources().mobAttack(this), 5 + castingPhase * 2);
+                    p.hurt(damageSources().mobAttack(this), 7 + castingPhase * 3);
             }
         }
         if (cast == 0) { recovery = 30; delay = 55; }

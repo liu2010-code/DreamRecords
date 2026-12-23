@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import static net.minecraft.world.level.block.Blocks.*;
+import static com.example.examplemod.arts.SpiritHerbs.Herb.*;
 
 /** Campus coordinates are relative to the centre of the estate. Every write belongs to this chunk. */
 final class SectCampus {
@@ -95,6 +96,7 @@ final class SectCampus {
             pavilion(side*32,100);
         }
         gate();
+        medicineBeds();
         for (int side : new int[]{-1,1}) {
             for (int row : new int[]{-20,64}) gallery(side,row);
             for (int dx : new int[]{24,56,95,127}) {
@@ -110,6 +112,41 @@ final class SectCampus {
         }
         label(4,157,sect.nameText());
         label(100,48,Component.translatable("sect.hall.disciple"));
+    }
+
+    private void medicineBeds() {
+        if (!intersects(-80,51,20,5)) return;
+        medicineBeds(sect,trim,this::put,this::set);
+    }
+
+    @FunctionalInterface interface Placement<T> { void place(int x,int y,int z,T value); }
+
+    static void medicineBeds(Sect sect, Block trim, Placement<Block> blocks, Placement<BlockState> states) {
+        var specialty = switch (sect) {
+            case TAIXU -> CELESTIAL_TERRACE;
+            case DANXIA -> SPIRIT_FOREST;
+            case XUANWU -> ANCIENT_SNOWPEAKS;
+            case TIANYAN -> SUNKEN_PORT;
+            case YOUXU -> WITHERED_WOODS;
+        };
+        for (int side : new int[]{-1,1}) {
+            int cx = -80 + side*12;
+            for (int dx=-6; dx<=6; dx++) for (int dz=-4; dz<=4; dz++) {
+                int x=cx+dx, z=51+dz;
+                blocks.place(x,1,z,AIR);
+                if (Math.abs(dx)==6 || Math.abs(dz)==4 || dx%3==0 || dz==0) {
+                    blocks.place(x,0,z,trim);
+                    if (Math.abs(dx)==6 && Math.abs(dz)==4) blocks.place(x,1,z,LANTERN);
+                    continue;
+                }
+                var herb = side<0 ? HERBAL_CREEK : MIST_MEADOW;
+                if (dz<0) herb = side<0 ? PINE_RIDGE : JADE_BAMBOO;
+                if (dz==-2 && Math.abs(dx)<=2 && (sect!=Sect.YOUXU || dx>0)) herb=specialty;
+                if (sect.headquarters() && dx==1 && dz==2) herb=side<0 ? STAR_TARN : DEEP_NECROPOLIS;
+                blocks.place(x,0,z,herb.soil.block.get());
+                states.place(x,1,z,herb.ripe());
+            }
+        }
     }
 
     private void label(int x,int z,Component name) {

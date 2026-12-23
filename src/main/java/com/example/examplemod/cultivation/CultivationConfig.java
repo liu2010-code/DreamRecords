@@ -11,9 +11,13 @@ public final class CultivationConfig {
     private record Entry(ModConfigSpec.IntValue capacity, ModConfigSpec.IntValue regen, ModConfigSpec.IntValue practice,
                          ModConfigSpec.LongValue xp, ModConfigSpec.DoubleValue qiFraction,
                          ModConfigSpec.DoubleValue health, ModConfigSpec.DoubleValue damage) {
-        Stats read() {
+        Stats read(Rank rank) {
             int max = capacity.get();
-            return new Stats(max, regen.get(), practice.get(), xp.get(), (int) Math.ceil(max * qiFraction.get()), health.get(), damage.get());
+            // Treat existing per-rank adjustments as offsets from the legacy linear defaults.
+            int i = rank.index();
+            return new Stats(max, regen.get(), practice.get(), xp.get(), (int) Math.ceil(max * qiFraction.get()),
+                    RealmPower.health(rank) - 20 + health.get() - i,
+                    RealmPower.attack(rank) - 1 + damage.get() - .5 * i);
         }
     }
 
@@ -60,6 +64,8 @@ public final class CultivationConfig {
                 .define("unlockRank", rank.id(), value -> value instanceof String id && Rank.BY_ID.containsKey(id));
     }
 
-    public static Stats stats(Rank rank) { return RANKS.get(rank).read(); }
+    public static Stats stats(Rank rank) {
+        return RANKS.get(rank).read(rank);
+    }
     private CultivationConfig() {}
 }

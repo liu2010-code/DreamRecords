@@ -16,7 +16,7 @@ import net.neoforged.neoforge.gametest.*;
 public final class ArtsGameTests {
     @GameTest(templateNamespace="minecraft", template="empty", batch="arts")
     public static void brewAndConsume(GameTestHelper h) {
-        var p = GameTestPlayers.join(h);
+        var p = GameTestPlayers.dreamFixture(h);
         try {
             p.setGameMode(net.minecraft.world.level.GameType.SURVIVAL);
             var pos = h.absolutePos(new BlockPos(1,2,1));
@@ -124,7 +124,7 @@ public final class ArtsGameTests {
 
     @GameTest(templateNamespace="minecraft", template="empty", batch="arts")
     public static void fourFormations(GameTestHelper h) {
-        var p = GameTestPlayers.join(h);
+        var p = GameTestPlayers.dreamFixture(h);
         var mob = h.spawn(net.minecraft.world.entity.EntityType.ZOMBIE, 1, 2, 1);
         try {
             var a = h.absolutePos(new BlockPos(1,1,1));

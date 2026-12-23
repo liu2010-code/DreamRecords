@@ -35,6 +35,10 @@ public final class BreakthroughRitual {
     public static int materials(Rank rank) { return 1 + rank.realm().ordinal(); }
 
     public static int start(ServerPlayer p) {
+        if (!Cultivation.inDream(p)) {
+            p.displayClientMessage(Component.literal("只有在梦境中才能修炼和突破。"), true);
+            return 0;
+        }
         var data = Cultivation.get(p);
         if (!p.isAlive() || p.isSpectator() || p.isPassenger()) return tell(p, "inactive");
         if (p.hasData(TRIAL)) return tell(p, "busy");

@@ -145,6 +145,10 @@ public final class DreamGate extends Entity {
 
     private boolean enter(ServerPlayer player, ServerLevel source) {
         boolean returning = source.dimension() == DREAM;
+        if (!returning && !com.example.examplemod.quest.StoryJournal.compassReady(player)) {
+            player.displayClientMessage(Component.literal("请先合成八方云界盘，再入梦。"), true);
+            return false;
+        }
         var target = source.getServer().getLevel(returning ? Level.OVERWORLD : DREAM);
         if (target == null) return false;
         var memory = returning ? OVERWORLD_EXIT : DREAM_EXIT;

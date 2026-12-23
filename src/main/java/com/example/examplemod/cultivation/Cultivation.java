@@ -32,6 +32,11 @@ public final class Cultivation {
     private Cultivation() {}
     public static CultivationData get(Player player) { return player.getData(DATA); }
 
+    public static boolean inDream(Player player) {
+        return player.level().dimension().equals(com.example.examplemod.DreamGate.DREAM)
+                || player instanceof ServerPlayer p && com.example.examplemod.gametest.GameTestPlayers.simulatedDream(p);
+    }
+
     private static boolean active(ServerPlayer player) { return player.isAlive() && !player.isSpectator(); }
 
     private static void update(ServerPlayer player, CultivationData next) {
@@ -41,7 +46,7 @@ public final class Cultivation {
     /** Call on the server thread when a quest, consumable or other activity awards practice. */
     public static void awardExperience(ServerPlayer player, long amount) {
         if (amount < 0) throw new IllegalArgumentException("Experience award must be nonnegative");
-        update(player, get(player).gain(amount, 0));
+        if (inDream(player)) update(player, get(player).gain(amount, 0));
     }
 
     public static void restoreQi(ServerPlayer player, int amount) {
@@ -58,16 +63,24 @@ public final class Cultivation {
     }
 
     public static Result breakthrough(ServerPlayer player) {
-        if (!active(player)) return Result.INACTIVE;
+        return breakthrough(player, false);
+    }
+
+    public static Result pillBreakthrough(ServerPlayer player) {
+        return breakthrough(player, true);
+    }
+
+    private static Result breakthrough(ServerPlayer player, boolean pill) {
+        if (!active(player) || !inDream(player)) return Result.INACTIVE;
         var data = get(player).gain(0, 0);
         if (data.rank().isLast()) return Result.FINAL_RANK;
         if (!SpecialQuests.canAdvance(player, data.rank(), false)) return Result.LOCKED;
         var stats = data.stats();
-        if (data.experience() < stats.breakthroughXp()) return Result.NEED_XP;
+        if (!pill && data.experience() < stats.breakthroughXp()) return Result.NEED_XP;
         if (data.qi() < stats.breakthroughQi()) return Result.NEED_QI;
         Rank next = Rank.ORDER.get(data.rank().index() + 1);
         int remaining = Math.min(data.qi() - stats.breakthroughQi(), CultivationConfig.stats(next).maxQi());
-        update(player, new CultivationData(next, data.experience() - stats.breakthroughXp(), remaining));
+        update(player, new CultivationData(next, pill ? data.experience() : data.experience() - stats.breakthroughXp(), remaining));
         applyAttributes(player, CultivationConfig.stats(next));
         return Result.SUCCESS;
     }
@@ -94,9 +107,14 @@ public final class Cultivation {
     }
 
     private static void applyAttributes(ServerPlayer player, CultivationConfig.Stats stats) {
+        var rank = get(player).rank();
+        float previous = player.getMaxHealth();
+        bonus(player, Attributes.ARMOR, RealmPower.armor(rank));
+        bonus(player, Attributes.ARMOR_TOUGHNESS, RealmPower.toughness(rank));
         bonus(player, Attributes.MAX_HEALTH, stats.bonusHealth());
         bonus(player, Attributes.ATTACK_DAMAGE, stats.bonusDamage());
-        if (player.getHealth() > player.getMaxHealth()) player.setHealth(player.getMaxHealth());
+        if (previous != player.getMaxHealth() && previous > 0)
+            player.setHealth(player.getHealth() / previous * player.getMaxHealth());
     }
 
     private static void refresh(Player player) {
@@ -118,7 +136,7 @@ public final class Cultivation {
         var data = get(player);
         var stats = data.stats();
         applyAttributes(player, stats);
-        int practice = player.isShiftKeyDown() && player.onGround() ? stats.practicePerSecond() : 0;
+        int practice = inDream(player) && player.isShiftKeyDown() && player.onGround() ? stats.practicePerSecond() : 0;
         long earned = practice;
         if (practice > 0) {
             earned += com.example.examplemod.arts.Arts.affinity(player,

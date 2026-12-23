@@ -52,14 +52,14 @@ public final class SectScreen extends AbstractContainerScreen<SectMenu> {
 
     @Override protected void renderBg(GuiGraphics g, float t, int mx, int my) {
         DaoStyle.panel(g, leftPos, topPos, imageWidth, imageHeight);
-        g.fill(leftPos + 8, topPos + 34, leftPos + imageWidth - 8, topPos + 128, 0xfff1e5cb);
+        DaoStyle.paper(g, leftPos + 8, topPos + 34, imageWidth - 16, 94);
     }
 
     @Override protected void renderLabels(GuiGraphics g, int mx, int my) {
         var sect = menu.sect();
-        g.drawString(font, title, 12, 12, 0xffffe2a2, false);
+        g.drawString(font, title, 12, 12, DaoStyle.GOLD, false);
         var standing = Component.translatable("sect.standing", menu.standing());
-        g.drawString(font, standing, imageWidth - 12 - font.width(standing), 12, 0xffd1ddcf, false);
+        g.drawString(font, standing, imageWidth - 12 - font.width(standing), 12, DaoStyle.MUTED, false);
         g.drawString(font, Component.translatable("sect.address", sect.nameText(), menu.office().hall()), 15, 42, 0xff53402a, false);
         var detail = Component.translatable("sect.dialog." + menu.office().id, sect.supply.getDescription(),
                 sect.goods.getDescription(), menu.price(), sect.artName());

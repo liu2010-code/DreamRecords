@@ -1,5 +1,6 @@
 package com.example.examplemod.heritage;
 
+import com.example.examplemod.ui.DaoStyle;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -19,8 +20,8 @@ public final class GuideScreen extends AbstractContainerScreen<GuideMenu> {
         return Component.translatable("heritage." + key);
     }
 
-    private Button button(int x, int y, int width, Component text, Runnable action) {
-        return addRenderableWidget(com.example.examplemod.ui.DaoStyle.button(
+    private DaoStyle.SealButton button(int x, int y, int width, Component text, Runnable action) {
+        return addRenderableWidget(DaoStyle.button(
                 text, leftPos + x, topPos + y, width, 19, action));
     }
 
@@ -62,15 +63,15 @@ public final class GuideScreen extends AbstractContainerScreen<GuideMenu> {
 
     @Override
     protected void renderBg(GuiGraphics g, float t, int mx, int my) {
-        com.example.examplemod.ui.DaoStyle.panel(g, leftPos, topPos, imageWidth, imageHeight);
-        g.fill(leftPos + 7, topPos + 31, leftPos + imageWidth - 7, topPos + 120, 0xfff1e5cb);
+        DaoStyle.panel(g, leftPos, topPos, imageWidth, imageHeight);
+        DaoStyle.paper(g, leftPos + 7, topPos + 31, imageWidth - 14, 89);
     }
 
     @Override
     protected void renderLabels(GuiGraphics g, int mx, int my) {
-        g.drawString(font, title, 12, 12, 0xffffe2a2, false);
+        g.drawString(font, title, 12, 12, DaoStyle.GOLD, false);
         Component status = text("quest." + menu.quest());
-        g.drawString(font, status, imageWidth - 12 - font.width(status), 13, 0xffd1ddcf, false);
+        g.drawString(font, status, imageWidth - 12 - font.width(status), 13, DaoStyle.JADE, false);
         g.drawWordWrap(font, menu.dialogue(), 14, 40, imageWidth - 28, 0xff2f3832);
         g.drawString(font, menu.notice(), 11, 149, 0xffebd3a1, false);
     }

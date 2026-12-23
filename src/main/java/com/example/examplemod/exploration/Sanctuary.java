@@ -33,8 +33,9 @@ public enum Sanctuary {
         this.mineral = mineral;
         this.beast = beast;
         this.guardian = guardian;
-        this.health = health;
-        this.damage = damage;
+        double scale = com.example.examplemod.cultivation.RealmPower.scale(Rank.ORDER.get(rank));
+        this.health = Math.round((float) (health + 27 * (scale - 1)));
+        this.damage = Math.round((float) (damage + 2.8 * (scale - 1)));
         this.sect = sect;
     }
 

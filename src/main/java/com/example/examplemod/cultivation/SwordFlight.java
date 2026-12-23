@@ -1,7 +1,7 @@
 package com.example.examplemod.cultivation;
 
 import java.util.UUID;
-import net.minecraft.core.BlockPos;
+import net.minecraft.util.Mth;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -115,8 +115,10 @@ public final class SwordFlight extends Entity {
         var border = level().getWorldBorder();
         return swept.minX >= border.getMinX() && swept.maxX <= border.getMaxX()
                 && swept.minZ >= border.getMinZ() && swept.maxZ <= border.getMaxZ() && swept.minY >= level().getMinBuildHeight()
-                && swept.maxY < level().getMaxBuildHeight() && level().hasChunksAt(BlockPos.containing(swept.minX, swept.minY, swept.minZ),
-                BlockPos.containing(swept.maxX, swept.maxY, swept.maxZ)) && level().noCollision(this, swept);
+                && (rider.isCreative() || swept.maxY < level().getMaxBuildHeight())
+                // The 3D overload rejects boxes entirely above build height, even in loaded chunks.
+                && level().hasChunksAt(Mth.floor(swept.minX), Mth.floor(swept.minZ), Mth.floor(swept.maxX), Mth.floor(swept.maxZ))
+                && level().noCollision(this, swept);
     }
 
     @Override public void tick() {

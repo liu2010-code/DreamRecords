@@ -1,5 +1,7 @@
 package com.example.examplemod.relic;
 
+import com.example.examplemod.cultivation.RealmPower;
+
 import com.example.examplemod.cultivation.RealmRules;
 
 import net.minecraft.core.particles.SimpleParticleType;
@@ -27,7 +29,7 @@ final class RelicSkills {
                 for (var ally : p.serverLevel().getPlayers(a -> a.isAlive() && !a.isSpectator()
                         && (a == p || p.isAlliedTo(a)) && a.distanceToSqr(p) <= 36 && p.hasLineOfSight(a))) {
                     if (ally.getHealth() < ally.getMaxHealth()) {
-                        ally.heal(power);
+                        ally.heal(RealmPower.power(p, power));
                         particles(p, r, ally.position().add(0, 1, 0), 7);
                         healed = true;
                     }
@@ -41,7 +43,7 @@ final class RelicSkills {
                     if (r.skill() == Relic.Skill.TOLL) {
                         hit |= target.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, duration, 2));
                     } else if (p.getLookAngle().dot(target.getEyePosition().subtract(p.getEyePosition()).normalize()) >= .5
-                            && target.hurt(p.damageSources().indirectMagic(p, p), power)) {
+                            && target.hurt(p.damageSources().indirectMagic(p, p), RealmPower.power(p, power))) {
                         trail(p, r, target.getEyePosition());
                         hit = true;
                     }
@@ -90,7 +92,7 @@ final class RelicSkills {
                 ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, p)).getLocation();
         var hit = ProjectileUtil.getEntityHitResult(p, start, end, p.getBoundingBox().expandTowards(end.subtract(start)).inflate(1),
                 e -> hostile(p, e), start.distanceToSqr(end));
-        if (hit == null || RealmRules.tier(hit.getEntity()) > tier || !hit.getEntity().hurt(p.damageSources().indirectMagic(p, p), power)) return false;
+        if (hit == null || RealmRules.tier(hit.getEntity()) > tier || !hit.getEntity().hurt(p.damageSources().indirectMagic(p, p), RealmPower.power(p, power))) return false;
         trail(p, r, hit.getLocation());
         return true;
     }

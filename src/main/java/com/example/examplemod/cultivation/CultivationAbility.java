@@ -11,7 +11,7 @@ public enum CultivationAbility {
         @Override boolean apply(ServerPlayer player) {
             if (player.getHealth() >= player.getMaxHealth() || CultivationConfig.MEND_HEALTH.get() == 0) return false;
             float before = player.getHealth();
-            player.heal(CultivationConfig.MEND_HEALTH.get().floatValue());
+            player.heal(RealmPower.power(player, CultivationConfig.MEND_HEALTH.get()));
             return player.getHealth() > before;
         }
     },

@@ -1,5 +1,7 @@
 package com.example.examplemod.technique;
 
+import com.example.examplemod.cultivation.RealmPower;
+
 import com.example.examplemod.cultivation.RealmRules;
 
 import static com.example.examplemod.DreamRecords.MODID;
@@ -73,6 +75,7 @@ public final class Techniques {
     }
 
     public static Result learn(ServerPlayer player, ResourceLocation id) {
+        if (!Cultivation.inDream(player)) return Result.INACTIVE;
         if (!active(player)) return Result.INACTIVE;
         Technique technique = find(player, id);
         if (technique == null) return Result.UNKNOWN;
@@ -148,7 +151,7 @@ public final class Techniques {
             Cultivation.restoreQi(player, stats.qi());
             return Result.NO_EFFECT;
         }
-        player.setData(DATA, data.cast(id, now, technique.cooldown()));
+        player.setData(DATA, data.cast(id, now, technique.cooldown(), Cultivation.inDream(player)));
         return Result.CAST;
     }
 
@@ -157,7 +160,7 @@ public final class Techniques {
         return switch (technique.effect()) {
             case MEND -> {
                 if (player.getHealth() >= player.getMaxHealth()) yield false;
-                player.heal(power);
+                player.heal(RealmPower.power(player, power));
                 TechniqueVisuals.ring(player, 1.15);
                 yield true;
             }
@@ -172,7 +175,7 @@ public final class Techniques {
                         target -> target instanceof Enemy && target.isAlive() && !player.isAlliedTo(target),
                         start.distanceToSqr(end));
                 if (hit == null || RealmRules.tier(hit.getEntity()) > RealmRules.tier(player)
-                        || !hit.getEntity().hurt(player.damageSources().indirectMagic(player, player), power)) yield false;
+                        || !hit.getEntity().hurt(player.damageSources().indirectMagic(player, player), RealmPower.power(player, power))) yield false;
                 TechniqueVisuals.bolt(player, start, hit.getLocation());
                 yield true;
             }
@@ -200,7 +203,8 @@ public final class Techniques {
                 boolean changed = false;
                 for (var ally : player.serverLevel().getPlayers(p -> p.isAlive() && !p.isSpectator()
                         && p.distanceToSqr(player) <= 25 && (p == player || player.isAlliedTo(p)))) {
-                    changed |= ally.addEffect(new MobEffectInstance(MobEffects.REGENERATION, duration + 10 * power, 0));
+                    int amplifier = Math.min(3, Cultivation.get(ally).rank().realm().ordinal() / 2);
+                    changed |= ally.addEffect(new MobEffectInstance(MobEffects.REGENERATION, duration + 10 * power, amplifier));
                 }
                 if (changed) TechniqueVisuals.ring(player, 5);
                 yield changed;

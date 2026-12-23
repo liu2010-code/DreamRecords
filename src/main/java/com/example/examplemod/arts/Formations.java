@@ -1,5 +1,7 @@
 package com.example.examplemod.arts;
 
+import com.example.examplemod.cultivation.RealmPower;
+
 import com.example.examplemod.cultivation.RealmRules;
 
 import static com.example.examplemod.DreamRecords.MODID;
@@ -141,7 +143,7 @@ public final class Formations {
         switch (field.getString("mode")) {
             case "ATTACK" -> {
                 for (var mob : level.getEntitiesOfClass(Mob.class, area, m -> m instanceof Enemy && !p.isAlliedTo(m) && RealmRules.tier(m) <= RealmRules.tier(p)))
-                    mob.hurt(p.damageSources().indirectMagic(p,p), 2 + power);
+                    mob.hurt(p.damageSources().indirectMagic(p,p), RealmPower.power(p, 2 + power));
             }
             case "GUARD" -> {
                 for (var ally : level.getPlayers(a -> area.contains(a.position()) && (a == p || a.isAlliedTo(p))))

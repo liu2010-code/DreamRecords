@@ -54,7 +54,7 @@ public final class RelicGameTests {
 
     @GameTest(templateNamespace="minecraft", template="empty", batch="arts")
     public static void refineAndInscribe(GameTestHelper h) {
-        var p = GameTestPlayers.join(h);
+        var p = GameTestPlayers.dreamFixture(h);
         try {
             p.setGameMode(GameType.SURVIVAL);
             var key = id("tide_needle");
@@ -84,7 +84,7 @@ public final class RelicGameTests {
 
     @GameTest(templateNamespace="minecraft", template="empty", batch="arts")
     public static void equippedArtsBonuses(GameTestHelper h) {
-        var p = GameTestPlayers.join(h);
+        var p = GameTestPlayers.dreamFixture(h);
         try {
             var key = id("tide_needle");
             var heart = id("warming_breath");
@@ -104,7 +104,7 @@ public final class RelicGameTests {
 
     @GameTest(templateNamespace = "minecraft", template = "empty", batch = "ore_quality")
     public static void craftedPurityAndGrowth(GameTestHelper h) {
-        var p = GameTestPlayers.join(h);
+        var p = GameTestPlayers.dreamFixture(h);
         try {
             var key = id("lotus_lamp");
             var relic = Relics.find(p, key);
@@ -138,7 +138,7 @@ public final class RelicGameTests {
 
     @GameTest(templateNamespace = "minecraft", template = "empty", batch = "relics")
     public static void craftTrainAdvanceAndPersist(GameTestHelper h) {
-        var p = GameTestPlayers.join(h);
+        var p = GameTestPlayers.dreamFixture(h);
         var players = p.server.getPlayerList();
         var needle = id("tide_needle");
         try {
@@ -192,7 +192,7 @@ public final class RelicGameTests {
 
     @GameTest(templateNamespace = "minecraft", template = "empty", batch = "relics")
     public static void allSevenSkills(GameTestHelper h) {
-        var p = GameTestPlayers.join(h);
+        var p = GameTestPlayers.dreamFixture(h);
         var target = EntityType.ZOMBIE.create(h.getLevel());
         try {
             reach(p, 18);

@@ -62,7 +62,7 @@ public final class DreamMineralGameTests {
 
     @GameTest(templateNamespace="minecraft", template="empty")
     public static void dreamRingAndAscension(GameTestHelper helper) {
-        var p = GameTestPlayers.join(helper);
+        var p = GameTestPlayers.dreamFixture(helper);
         try {
             var powder = craft(helper,"elixir_binder","wood_jade","frost_marrow","ember_crystal");
             var medicine = p.level().potionBrewing().mix(powder,new ItemStack(Items.HONEY_BOTTLE));
